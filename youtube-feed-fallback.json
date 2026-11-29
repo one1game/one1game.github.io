@@ -2,6 +2,12 @@
   "ok": true,
   "items": [
     {
+      "videoId": "LFNMRRayBt0",
+      "title": "Выбрал свидание вместо спасения брата в GTA 4",
+      "publishedAt": "2026-11-29T07:34:21+00:00",
+      "thumbnail": "https://i1.ytimg.com/vi/LFNMRRayBt0/hqdefault.jpg"
+    },
+    {
       "videoId": "0gVxvoIIB_Y",
       "title": "кузнец спамит #majesty2",
       "publishedAt": "2026-11-27T08:28:45+00:00",
@@ -30,12 +36,6 @@
       "title": "вонючка и крикун #stateofdecay",
       "publishedAt": "2026-11-26T00:00:27+00:00",
       "thumbnail": "https://i2.ytimg.com/vi/EMkqriBoL2c/hqdefault.jpg"
-    },
-    {
-      "videoId": "I6VaO3RMZT0",
-      "title": "терпимое ранения #зомбимутант",
-      "publishedAt": "2026-11-25T19:00:40+00:00",
-      "thumbnail": "https://i2.ytimg.com/vi/I6VaO3RMZT0/hqdefault.jpg"
     }
   ]
 }
