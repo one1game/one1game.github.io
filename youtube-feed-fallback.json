@@ -2,6 +2,12 @@
   "ok": true,
   "items": [
     {
+      "videoId": "kN8lQ-yoZ00",
+      "title": "1980-е, ночь, Нью-Йорк — синтвейв радио (synthwave / retrowave)",
+      "publishedAt": "2026-11-30T03:14:45+00:00",
+      "thumbnail": "https://i4.ytimg.com/vi/kN8lQ-yoZ00/hqdefault.jpg"
+    },
+    {
       "videoId": "LFNMRRayBt0",
       "title": "Выбрал свидание вместо спасения брата в GTA 4",
       "publishedAt": "2026-11-29T07:34:21+00:00",
@@ -30,12 +36,6 @@
       "title": "пешая прогулка #zombie",
       "publishedAt": "2026-11-26T05:00:36+00:00",
       "thumbnail": "https://i3.ytimg.com/vi/60W1bokuvEk/hqdefault.jpg"
-    },
-    {
-      "videoId": "EMkqriBoL2c",
-      "title": "вонючка и крикун #stateofdecay",
-      "publishedAt": "2026-11-26T00:00:27+00:00",
-      "thumbnail": "https://i2.ytimg.com/vi/EMkqriBoL2c/hqdefault.jpg"
     }
   ]
 }
