@@ -6,16 +6,264 @@
     <atom:link href="https://one1game.org/feed.xml" rel="self" type="application/rss+xml" />
     <description>Игровой портал: обзоры видеоигр, гайды, аналитика индустрии, ИИ и технологии, кино.</description>
     <language>ru-RU</language>
-    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 -0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0000</lastBuildDate>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <generator>generate-feed.py</generator>
     <item>
-      <title>Killing Floor: цена, отзывы и статистика игроков</title>
+      <title>JUNK//GOD: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/junk-god-5482360</link>
+      <guid isPermaLink="true">https://one1game.org/archive/junk-god-5482360</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>JUNK//GOD: актуальная цена (1400.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Pinebrook Ski Resort: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/pinebrook-ski-resort-4960910</link>
+      <guid isPermaLink="true">https://one1game.org/archive/pinebrook-ski-resort-4960910</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Pinebrook Ski Resort: актуальная цена (400.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>ICE TO MEET YOU: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/ice-to-meet-you-5380920</link>
+      <guid isPermaLink="true">https://one1game.org/archive/ice-to-meet-you-5380920</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>ICE TO MEET YOU: актуальная цена (306.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Sector Zero: Freedom: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/sector-zero-freedom-5132810</link>
+      <guid isPermaLink="true">https://one1game.org/archive/sector-zero-freedom-5132810</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Sector Zero: Freedom: актуальная цена (160.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>The Doringbult Detective: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/the-doringbult-detective-5283310</link>
+      <guid isPermaLink="true">https://one1game.org/archive/the-doringbult-detective-5283310</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>The Doringbult Detective: актуальная цена (288.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Christmas VHS Store Tidy Up : цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/christmas-vhs-store-tidy-up-5433930</link>
+      <guid isPermaLink="true">https://one1game.org/archive/christmas-vhs-store-tidy-up-5433930</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Christmas VHS Store Tidy Up : актуальная цена (171.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Cardelis: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/cardelis-4747680</link>
+      <guid isPermaLink="true">https://one1game.org/archive/cardelis-4747680</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Cardelis: актуальная цена (Бесплатно), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Explosive Express: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/explosive-express-5108820</link>
+      <guid isPermaLink="true">https://one1game.org/archive/explosive-express-5108820</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Explosive Express: актуальная цена (357.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>AMEN: The Quiet Exodus: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/amen-the-quiet-exodus-4567020</link>
+      <guid isPermaLink="true">https://one1game.org/archive/amen-the-quiet-exodus-4567020</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>AMEN: The Quiet Exodus: актуальная цена (449.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Drainage: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/drainage-3344910</link>
+      <guid isPermaLink="true">https://one1game.org/archive/drainage-3344910</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Drainage: актуальная цена (Бесплатно), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Christmas TCG Tidy Up Together: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/christmas-tcg-tidy-up-together-5582130</link>
+      <guid isPermaLink="true">https://one1game.org/archive/christmas-tcg-tidy-up-together-5582130</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Christmas TCG Tidy Up Together: актуальная цена (171.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Stormtail: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/stormtail-5531190</link>
+      <guid isPermaLink="true">https://one1game.org/archive/stormtail-5531190</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Stormtail: актуальная цена (153.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Rank Risk: Guess the Order: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/rank-risk-guess-the-order-4818950</link>
+      <guid isPermaLink="true">https://one1game.org/archive/rank-risk-guess-the-order-4818950</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Rank Risk: Guess the Order: актуальная цена (136.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Refract: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/refract-4188380</link>
+      <guid isPermaLink="true">https://one1game.org/archive/refract-4188380</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Refract: актуальная цена (319.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Dinky Derby: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/dinky-derby-5536960</link>
+      <guid isPermaLink="true">https://one1game.org/archive/dinky-derby-5536960</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Dinky Derby: актуальная цена (224.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Nordstones: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/nordstones-5440240</link>
+      <guid isPermaLink="true">https://one1game.org/archive/nordstones-5440240</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Nordstones: актуальная цена (360.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Climbing Gym Manager: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/climbing-gym-manager-5396650</link>
+      <guid isPermaLink="true">https://one1game.org/archive/climbing-gym-manager-5396650</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Climbing Gym Manager: актуальная цена (840.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Kitten Wool Cup: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/kitten-wool-cup-4925600</link>
+      <guid isPermaLink="true">https://one1game.org/archive/kitten-wool-cup-4925600</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Kitten Wool Cup: актуальная цена (217.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Fuji Flip: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/fuji-flip-5466410</link>
+      <guid isPermaLink="true">https://one1game.org/archive/fuji-flip-5466410</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Fuji Flip: актуальная цена (552.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Tidy Up Christmas Shop: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/tidy-up-christmas-shop-5535320</link>
+      <guid isPermaLink="true">https://one1game.org/archive/tidy-up-christmas-shop-5535320</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Tidy Up Christmas Shop: актуальная цена (238.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>That's Not My Cat!: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/that-s-not-my-cat-4256600</link>
+      <guid isPermaLink="true">https://one1game.org/archive/that-s-not-my-cat-4256600</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>That's Not My Cat!: актуальная цена (196.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Kaperfahrt: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/kaperfahrt-4943150</link>
+      <guid isPermaLink="true">https://one1game.org/archive/kaperfahrt-4943150</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Kaperfahrt: актуальная цена (684.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Charly TTS: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/charly-tts-5244020</link>
+      <guid isPermaLink="true">https://one1game.org/archive/charly-tts-5244020</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Charly TTS: актуальная цена (Бесплатно), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Lunnitsa: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/lunnitsa-5535550</link>
+      <guid isPermaLink="true">https://one1game.org/archive/lunnitsa-5535550</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Lunnitsa: актуальная цена (855.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Pirates Life: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/pirates-life-4911910</link>
+      <guid isPermaLink="true">https://one1game.org/archive/pirates-life-4911910</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Pirates Life: актуальная цена (755.34 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Bogosort: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/bogosort-4843100</link>
+      <guid isPermaLink="true">https://one1game.org/archive/bogosort-4843100</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Bogosort: актуальная цена (195.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Heal Me Faster: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/heal-me-faster-5454600</link>
+      <guid isPermaLink="true">https://one1game.org/archive/heal-me-faster-5454600</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Heal Me Faster: актуальная цена (385.96 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Cozy Chess: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/cozy-chess-5586340</link>
+      <guid isPermaLink="true">https://one1game.org/archive/cozy-chess-5586340</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Cozy Chess: актуальная цена (320.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Ice Pond: An Ice Fishing Adventure: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/ice-pond-an-ice-fishing-adventure-4266710</link>
+      <guid isPermaLink="true">https://one1game.org/archive/ice-pond-an-ice-fishing-adventure-4266710</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Ice Pond: An Ice Fishing Adventure: актуальная цена (517.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Bone-Bound: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/bone-bound-3856590</link>
+      <guid isPermaLink="true">https://one1game.org/archive/bone-bound-3856590</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Bone-Bound: актуальная цена (416.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Hela: of Mice &amp; Magic: цена, отзывы и статистика игроков</title>
+      <link>https://one1game.org/archive/hela-of-mice-magic-3161310</link>
+      <guid isPermaLink="true">https://one1game.org/archive/hela-of-mice-magic-3161310</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+      <category>Обзоры</category>
+      <description>Hela: of Mice &amp; Magic: актуальная цена (1190.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+    </item>
+    <item>
+      <title>Killing Floor – кооперативный экшен‑хоррор</title>
       <link>https://one1game.org/archive/killing-floor-1250</link>
       <guid isPermaLink="true">https://one1game.org/archive/killing-floor-1250</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
       <category>Обзоры</category>
-      <description>Killing Floor: актуальная цена (399.00 RUB), 96% положительных отзывов в Steam, статистика владельцев (2,000,000 – 5,000,000). Данные обновляются автоматически.</description>
+      <description>Killing Floor – динамичный кооперативный экшен с элементами хоррора, где команда из шести игроков сражается с ордами мутантов в режиме выживания.</description>
     </item>
     <item>
       <title>Source Filmmaker: цена, отзывы и статистика игроков</title>
@@ -34,28 +282,28 @@
       <description>Call of Duty: World at War: актуальная цена (14.99 USD), 93% положительных отзывов в Steam, статистика владельцев (2,000,000 – 5,000,000). Данные обновляются автоматически.</description>
     </item>
     <item>
-      <title>Total War: EMPIRE – Definitive Edition: цена, отзывы и статистика игроков</title>
+      <title>Total War: EMPIRE – Definitive Edition — обзор стратегии</title>
       <link>https://one1game.org/archive/total-war-empire-definitive-edition-10500</link>
       <guid isPermaLink="true">https://one1game.org/archive/total-war-empire-definitive-edition-10500</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
       <category>Обзоры</category>
-      <description>Total War: EMPIRE – Definitive Edition: актуальная цена (цена не указана), 89% положительных отзывов в Steam, статистика владельцев (2,000,000 – 5,000,000). Данные обновляются автоматически.</description>
+      <description>Total War: EMPIRE – Definitive Edition предлагает масштабные пошаговые сражения на суше и море, управление империями и глубокую дипломатическую систему.</description>
     </item>
     <item>
-      <title>Bully: Scholarship Edition: цена, отзывы и статистика игроков</title>
+      <title>Bully: Scholarship Edition – обзор</title>
       <link>https://one1game.org/archive/bully-scholarship-edition-12200</link>
       <guid isPermaLink="true">https://one1game.org/archive/bully-scholarship-edition-12200</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
       <category>Обзоры</category>
-      <description>Bully: Scholarship Edition: актуальная цена (14.99 USD), 84% положительных отзывов в Steam, статистика владельцев (2,000,000 – 5,000,000). Данные обновляются автоматически.</description>
+      <description>Игра Bully: Scholarship Edition – динамичное приключение в стиле action‑adventure, где игроку предстоит пройти школьные испытания, разыгрывать</description>
     </item>
     <item>
-      <title>SPORE™: цена, отзывы и статистика игроков</title>
+      <title>SPORE™ – игра о развитии жизни от клетки до галактики</title>
       <link>https://one1game.org/archive/spore-17390</link>
       <guid isPermaLink="true">https://one1game.org/archive/spore-17390</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
       <category>Обзоры</category>
-      <description>SPORE™: актуальная цена (3.99 USD), 93% положительных отзывов в Steam, статистика владельцев (2,000,000 – 5,000,000). Данные обновляются автоматически.</description>
+      <description>SPORE™ – одиночное приключение, где игрок создает и эволюционирует существо, управляя им от одноклеточного организма до космического бога, сочетая</description>
     </item>
     <item>
       <title>Mirror's Edge™: цена, отзывы и статистика игроков</title>
@@ -66,268 +314,20 @@
       <description>Mirror's Edge™: актуальная цена (6.99 USD), 88% положительных отзывов в Steam, статистика владельцев (2,000,000 – 5,000,000). Данные обновляются автоматически.</description>
     </item>
     <item>
-      <title>Alice: Madness Returns: цена, отзывы и статистика игроков</title>
+      <title>Alice: Madness Returns — обзор</title>
       <link>https://one1game.org/archive/alice-madness-returns-19680</link>
       <guid isPermaLink="true">https://one1game.org/archive/alice-madness-returns-19680</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
       <category>Обзоры</category>
-      <description>Alice: Madness Returns: актуальная цена (1.99 USD), 91% положительных отзывов в Steam, статистика владельцев (2,000,000 – 5,000,000). Данные обновляются автоматически.</description>
+      <description>Alice: Madness Returns – мрачный экшен‑приключенческий платформер, где вы управляете Алисой, исследуете викторианский Лондон и искажённый Мир чудес,</description>
     </item>
     <item>
-      <title>Alan Wake: цена, отзывы и статистика игроков</title>
+      <title>Alan Wake — мрачный экшен‑приключение</title>
       <link>https://one1game.org/archive/alan-wake-108710</link>
       <guid isPermaLink="true">https://one1game.org/archive/alan-wake-108710</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
       <category>Обзоры</category>
-      <description>Alan Wake: актуальная цена (549.00 RUB), 90% положительных отзывов в Steam, статистика владельцев (2,000,000 – 5,000,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Merry Nightmares: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/merry-nightmares-5356210</link>
-      <guid isPermaLink="true">https://one1game.org/archive/merry-nightmares-5356210</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Merry Nightmares: актуальная цена (169.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Cafe Card: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/cafe-card-4406990</link>
-      <guid isPermaLink="true">https://one1game.org/archive/cafe-card-4406990</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Cafe Card: актуальная цена (156.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Idle Raiders: Second Run: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/idle-raiders-second-run-5267090</link>
-      <guid isPermaLink="true">https://one1game.org/archive/idle-raiders-second-run-5267090</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Idle Raiders: Second Run: актуальная цена (268.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Crystal Core: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/crystal-core-4505410</link>
-      <guid isPermaLink="true">https://one1game.org/archive/crystal-core-4505410</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Crystal Core: актуальная цена (169.34 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>AI Mogul: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/ai-mogul-5584050</link>
-      <guid isPermaLink="true">https://one1game.org/archive/ai-mogul-5584050</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>AI Mogul: актуальная цена (Бесплатно), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>DIGITRE:SUM 10/20: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/digitre-sum-10-20-5106680</link>
-      <guid isPermaLink="true">https://one1game.org/archive/digitre-sum-10-20-5106680</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>DIGITRE:SUM 10/20: актуальная цена (272.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Everlusting Life - Autumn Mascot Ula: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/everlusting-life-autumn-mascot-ula-5654570</link>
-      <guid isPermaLink="true">https://one1game.org/archive/everlusting-life-autumn-mascot-ula-5654570</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Everlusting Life - Autumn Mascot Ula: актуальная цена (1380.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>I Shall Seek Immortality: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/i-shall-seek-immortality-5603920</link>
-      <guid isPermaLink="true">https://one1game.org/archive/i-shall-seek-immortality-5603920</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>I Shall Seek Immortality: актуальная цена (156.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Punch Through: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/punch-through-5474170</link>
-      <guid isPermaLink="true">https://one1game.org/archive/punch-through-5474170</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Punch Through: актуальная цена (196.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Ночь на Лысой горе: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/noch-na-lysoy-gore-4325760</link>
-      <guid isPermaLink="true">https://one1game.org/archive/noch-na-lysoy-gore-4325760</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Ночь на Лысой горе: актуальная цена (130.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Mall Chaos: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/mall-chaos-5596280</link>
-      <guid isPermaLink="true">https://one1game.org/archive/mall-chaos-5596280</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Mall Chaos: актуальная цена (136.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>H.A.M. – Hamster Automated Mining: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/h-a-m-hamster-automated-mining-3784840</link>
-      <guid isPermaLink="true">https://one1game.org/archive/h-a-m-hamster-automated-mining-3784840</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>H.A.M. – Hamster Automated Mining: актуальная цена (Бесплатно), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Tidy Spools: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/tidy-spools-5601690</link>
-      <guid isPermaLink="true">https://one1game.org/archive/tidy-spools-5601690</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Tidy Spools: актуальная цена (320.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Hell Worlds Reinvigorated: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/hell-worlds-reinvigorated-3511850</link>
-      <guid isPermaLink="true">https://one1game.org/archive/hell-worlds-reinvigorated-3511850</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Hell Worlds Reinvigorated: актуальная цена (495.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Sketchy Warfare: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/sketchy-warfare-5278970</link>
-      <guid isPermaLink="true">https://one1game.org/archive/sketchy-warfare-5278970</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Sketchy Warfare: актуальная цена (144.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Crosshairs: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/crosshairs-5589100</link>
-      <guid isPermaLink="true">https://one1game.org/archive/crosshairs-5589100</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Crosshairs: актуальная цена (151.81 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>GoZen: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/gozen-4070440</link>
-      <guid isPermaLink="true">https://one1game.org/archive/gozen-4070440</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>GoZen: актуальная цена (850.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>被甩后，我毁掉前任千亿帝国: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/-5055310</link>
-      <guid isPermaLink="true">https://one1game.org/archive/-5055310</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>被甩后，我毁掉前任千亿帝国: актуальная цена (196.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>XSOverlay: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/xsoverlay-1173510</link>
-      <guid isPermaLink="true">https://one1game.org/archive/xsoverlay-1173510</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>XSOverlay: актуальная цена (259.00 RUB), 86% положительных отзывов в Steam, статистика владельцев (200,000 – 500,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Tidy Up the Grocery Warehouse: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/tidy-up-the-grocery-warehouse-5542070</link>
-      <guid isPermaLink="true">https://one1game.org/archive/tidy-up-the-grocery-warehouse-5542070</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Tidy Up the Grocery Warehouse: актуальная цена (195.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Rolling Toolman 3: Darkness: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/rolling-toolman-3-darkness-5602250</link>
-      <guid isPermaLink="true">https://one1game.org/archive/rolling-toolman-3-darkness-5602250</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Rolling Toolman 3: Darkness: актуальная цена (72.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>HexWorldDefence: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/hexworlddefence-5386090</link>
-      <guid isPermaLink="true">https://one1game.org/archive/hexworlddefence-5386090</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>HexWorldDefence: актуальная цена (Бесплатно), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>文明融合: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/-5547370</link>
-      <guid isPermaLink="true">https://one1game.org/archive/-5547370</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>文明融合: актуальная цена (Бесплатно), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>PERSONAL COMPUTER SOCCER by David Minayo: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/personal-computer-soccer-by-david-minayo-5228390</link>
-      <guid isPermaLink="true">https://one1game.org/archive/personal-computer-soccer-by-david-minayo-5228390</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>PERSONAL COMPUTER SOCCER by David Minayo: актуальная цена (890.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Clicker Inc.～世代交代で目指す巨大企業～: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/clicker-inc-5054850</link>
-      <guid isPermaLink="true">https://one1game.org/archive/clicker-inc-5054850</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Clicker Inc.～世代交代で目指す巨大企業～: актуальная цена (192.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Containment Shift Company: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/containment-shift-company-5461550</link>
-      <guid isPermaLink="true">https://one1game.org/archive/containment-shift-company-5461550</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Containment Shift Company: актуальная цена (360.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Switchroom: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/switchroom-5484060</link>
-      <guid isPermaLink="true">https://one1game.org/archive/switchroom-5484060</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Switchroom: актуальная цена (170.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Папа папы – как его зовут？: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/papa-papy-kak-ego-zovut-4188310</link>
-      <guid isPermaLink="true">https://one1game.org/archive/papa-papy-kak-ego-zovut-4188310</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Папа папы – как его зовут？: актуальная цена (110.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>a sproutingale: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/a-sproutingale-5103030</link>
-      <guid isPermaLink="true">https://one1game.org/archive/a-sproutingale-5103030</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>a sproutingale: актуальная цена (Бесплатно), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Song of Kings: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/song-of-kings-3985280</link>
-      <guid isPermaLink="true">https://one1game.org/archive/song-of-kings-3985280</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Song of Kings: актуальная цена (923.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
-    </item>
-    <item>
-      <title>Winx Club - Moonlight Quest: цена, отзывы и статистика игроков</title>
-      <link>https://one1game.org/archive/winx-club-moonlight-quest-5189950</link>
-      <guid isPermaLink="true">https://one1game.org/archive/winx-club-moonlight-quest-5189950</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 -0000</pubDate>
-      <category>Обзоры</category>
-      <description>Winx Club - Moonlight Quest: актуальная цена (1800.00 RUB), рейтинг обновляется, статистика владельцев (0 – 20,000). Данные обновляются автоматически.</description>
+      <description>Alan Wake — напряжённый экшен‑приключение, где герой сражается с таинственной темной силой в небольшом городе, пытаясь спасти свою возлюбленную и раскрыть</description>
     </item>
   </channel>
 </rss>
