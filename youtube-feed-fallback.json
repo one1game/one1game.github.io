@@ -2,6 +2,12 @@
   "ok": true,
   "items": [
     {
+      "videoId": "Kz4tIdU5HPg",
+      "title": "С чего начинается королевство в Majesty 2",
+      "publishedAt": "2026-12-01T15:00:15+00:00",
+      "thumbnail": "https://i4.ytimg.com/vi/Kz4tIdU5HPg/hqdefault.jpg"
+    },
+    {
       "videoId": "kN8lQ-yoZ00",
       "title": "1980-е, ночь, Нью-Йорк — синтвейв радио (synthwave / retrowave)",
       "publishedAt": "2026-11-30T03:14:45+00:00",
@@ -30,12 +36,6 @@
       "title": "Потратил всю казну на одного героя: Majesty 2",
       "publishedAt": "2026-11-26T14:26:26+00:00",
       "thumbnail": "https://i2.ytimg.com/vi/qoerMEJ-N_4/hqdefault.jpg"
-    },
-    {
-      "videoId": "60W1bokuvEk",
-      "title": "пешая прогулка #zombie",
-      "publishedAt": "2026-11-26T05:00:36+00:00",
-      "thumbnail": "https://i3.ytimg.com/vi/60W1bokuvEk/hqdefault.jpg"
     }
   ]
 }
