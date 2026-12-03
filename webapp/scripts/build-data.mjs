@@ -374,18 +374,22 @@ for (const item of items) {
 // ── бейджи свежести ──
 // DROP — материал опубликован недавно, ОБНОВЛЕНО — у старого обновили текст.
 // Оба живут ровно три календарных дня от своей даты, потом исчезают.
+// Даты в articles-data.js ставятся по календарю автора, а сервер считает дни
+// по UTC, поэтому один день «вперёд» тоже считаем свежим — иначе статья,
+// опубликованная вечером в часовом поясе впереди UTC, осталась бы без бейджа.
 const DAY_MS = 86400000;
 const nowDay = Math.floor(Date.now() / DAY_MS);
 const dayNumber = (iso) => {
   const t = Date.parse(`${iso}T00:00:00Z`);
   return Number.isNaN(t) ? null : Math.floor(t / DAY_MS);
 };
+const isFresh = (diff) => diff >= -1 && diff < 3;
 
 for (const item of items) {
   const pubDiff = item.published ? nowDay - dayNumber(item.published) : Infinity;
   const updDiff = item.updatedISO ? nowDay - dayNumber(item.updatedISO) : Infinity;
-  const isNew = pubDiff >= 0 && pubDiff < 3;
-  const isUpdated = !isNew && item.updatedISO !== item.published && updDiff >= 0 && updDiff < 3;
+  const isNew = isFresh(pubDiff);
+  const isUpdated = !isNew && item.updatedISO !== item.published && isFresh(updDiff);
   item.badge = isNew ? 'new' : isUpdated ? 'updated' : '';
 }
 

@@ -1,6 +1,22 @@
 // articles-data.js
 window.allArticles = [
   {
+    "url": "/archive/igry-gde-personazhi-dumayut-2026",
+    "title": "Игры, в которых персонажи реально думают: 7 необычных проектов с настоящим ИИ",
+    "excerpt": "Семь независимых игр, где персонажи думают, врут и предают благодаря настоящей нейросети: детектив, подземелье, деревня ИИ и даже LLM на Game Boy Advance.",
+    "date": "4 декабря 2026",
+    "readTime": "9 мин",
+    "category": "ИИ и технологии",
+    "updated": "2026-12-04",
+    "image": "https://one1game.org/img/igry-s-ii-personazhi-2026.jpg",
+    "related": [
+      "ii-v-igrodeli-2026-polnyy-razbor",
+      "ii-trendy-2026",
+      "metaverses-ai-2026",
+      "vr-ai-2026"
+    ]
+  },
+  {
     "url": "/archive/classroom-3b-4906410",
     "title": "Classroom 3B — психологический хоррор‑расследование",
     "excerpt": "Classroom 3B — атмосферный приключенческий хоррор, где игрок исследует заброшенную индийскую школу, восстанавливает электроснабжение и собирает улики из",
