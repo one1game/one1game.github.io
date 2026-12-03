@@ -151,13 +151,36 @@ function extractBody(slug) {
   body = body.replace(/<script[\s\S]*?<\/script>/gi, '');
   body = cutBlock(body, 'a', 'av-ad');
   body = cutBlock(body, 'a', 'av-banner');
+  body = cutBlock(body, 'div', 'ad-banner-wrap');
   body = cutBlock(body, 'div', 'newsletter-box');
+  // В части старых статей обёртка newsletter-box потерялась: блок подписки
+  // остался прямо в теле (комментарий <!-- Подписка --> + форма). Вырезаем его
+  // целиком, иначе в приложении показывается форма без стилей.
+  body = body.replace(/<!--\s*Подписка\s*-->[\s\S]*?<div\s+class="newsletter-msg"[^>]*>\s*<\/div>/gi, '');
+  body = cutBlock(body, 'form', 'newsletter-form');
+  body = cutBlock(body, 'div', 'newsletter-msg');
+  body = body.replace(/<p>\s*Аналитика индустрии, редкие цифры[\s\S]*?<\/p>/i, '');
   body = cutBlock(body, 'div', 'related-inline');
   body = cutBlock(body, 'div', 'game-movies');
   body = cutBlock(body, 'div', 'comments-section');
   body = cutBlock(body, 'div', 'reactions-section');
 
+  // Осиротевшие закрывающие </div> (следствие вырезанных блоков) ломают
+  // вёрстку статьи — вычищаем лишние закрывающие теги с конца.
+  for (let excess = countTags(body, 'div'); excess > 0; excess--) {
+    const last = body.lastIndexOf('</div>');
+    if (last === -1) break;
+    body = body.slice(0, last) + body.slice(last + '</div>'.length);
+  }
+
   return (sprite + body.replace(/\n{3,}/g, '\n\n').trim()).trim();
+}
+
+// Сколько закрывающих div лишних: >0 — не хватает открывающих.
+function countTags(html, tag) {
+  const open = (html.match(new RegExp(`<${tag}\\b`, 'gi')) || []).length;
+  const close = (html.match(new RegExp(`</${tag}\\s*>`, 'gi')) || []).length;
+  return close - open;
 }
 
 // Относительные ссылки и картинки в статьях указывают на основной сайт.
