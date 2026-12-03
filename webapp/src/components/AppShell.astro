@@ -208,7 +208,7 @@ const genres = [
   ogType={postData ? 'article' : movieData ? 'video.movie' : 'website'}
   jsonLd={jsonLd}
   bodyData={bodyData}
-  articleMeta={postData ? { published: postData.dateISO, section: postData.category, author: 'One1Game' } : undefined}
+  articleMeta={postData ? { published: postData.published || postData.dateISO, updated: postData.updatedISO || postData.dateISO, section: postData.category, author: 'One1Game' } : undefined}
 >
   <header class="appbar">
     <canvas class="procedural-bg" id="procedural-bg" aria-hidden="true"></canvas>
@@ -709,7 +709,7 @@ const genres = [
         <span class="reader__cat" id="r-cat">{postData?.category}</span>
         <span class="reader__meta" id="r-meta">
           {postData
-            ? <><time datetime={postData.dateISO}>{postData.date}</time> · {postData.read} мин чтения</>
+            ? <><time datetime={postData.published || postData.dateISO}>{postData.date}</time> · {postData.read} мин чтения</>
             : null}
         </span>
       </div>

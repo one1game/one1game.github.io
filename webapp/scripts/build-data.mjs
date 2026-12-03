@@ -304,6 +304,8 @@ for (const item of items) {
     category: item.category,
     date: item.date,
     dateISO: item.dateISO,
+    published: item.published,
+    updatedISO: item.updatedISO,
     image: item.image,
     read: item.read,
     words,

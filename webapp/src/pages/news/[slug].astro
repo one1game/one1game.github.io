@@ -18,6 +18,10 @@ export function getStaticPaths() {
 const { post } = Astro.props as { post: any };
 const url = `${site}${base}/news/${post.slug}/`;
 const description = String(post.excerpt || post.title).slice(0, 160);
+// Публикация и последняя правка — разные поля: поисковику нельзя отдавать
+// дату правки как дату выхода статьи.
+const datePublished = post.published || post.dateISO;
+const dateModified = post.updatedISO || post.dateISO;
 
 // Внутренние ссылки статей ведут на старые адреса сайта — переписываем
 // на страницы приложения, чтобы робот видел один актуальный сайт.
@@ -26,6 +30,20 @@ const body = String(post.html || '')
     /href="(?:https?:\/\/one1game\.org)?\/archive\/([^"?#]+)([^"]*)"/g,
     (_match, slug: string, rest: string) => `href="${base}/news/${slug}/${rest}"`,
   )
+  // Остальные ссылки старого сайта теперь закрыты 301-заглушкой на /app/.
+  // Ведём их сразу в подходящий раздел приложения, чтобы не терять переходы.
+  .replace(/href="((?:https?:\/\/one1game\.org)?\/[^"]*)"/g, (match, href: string) => {
+    const path = href.replace(/^https?:\/\/one1game\.org/, '');
+    if (!path.startsWith('/') || path.startsWith(`${base}/`)) return match;
+    if (/\.(?:avif|css|gif|ico|jpe?g|js|json|mp3|mp4|pdf|png|svg|webp|webm)(?:\?|$)/i.test(path)) return match;
+    if (/^\/oboi(?:\/|$)/.test(path)) return `href="${base}/oboi/"`;
+    if (/^\/music(?:\/|$)/.test(path)) return `href="${base}/music/"`;
+    if (/^\/kino(?:\/|$)/.test(path)) return `href="${base}/movie/"`;
+    if (/^\/(?:igry-|besplatnye-igry|skidki-na-igry|vo-chto-poigrat|potyanet-li|kooperativnye|shuter-|rpg-igry|gonochnye)/.test(path)) {
+      return `href="${base}/nav/"`;
+    }
+    return `href="${base}/"`;
+  })
   // Баннер в тексте статьи: размеры нужны до загрузки, иначе страница «прыгает».
   .replace(/<img\b[^>]*baner2\.webp[^>]*>/g, (tag: string) =>
     /width=/.test(tag) ? tag : tag.replace(/\s*\/?>$/, (end: string) => ` width="2064" height="512"${end}`),
@@ -61,8 +79,8 @@ const jsonLd = [
     headline: post.title,
     description: post.excerpt,
     image: post.image ? [post.image] : undefined,
-    datePublished: post.dateISO,
-    dateModified: post.dateISO,
+    datePublished,
+    dateModified,
     inLanguage: 'ru-RU',
     articleSection: post.category,
     wordCount: post.words || undefined,
