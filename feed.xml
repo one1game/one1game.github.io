@@ -6,9 +6,17 @@
     <atom:link href="https://one1game.org/feed.xml" rel="self" type="application/rss+xml" />
     <description>Игровой портал: обзоры видеоигр, гайды, аналитика индустрии, ИИ и технологии, кино.</description>
     <language>ru-RU</language>
-    <lastBuildDate>Thu, 03 Dec 2026 12:00:00 -0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 12:00:00 -0000</lastBuildDate>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <generator>generate-feed.py</generator>
+    <item>
+      <title>Игры, в которых персонажи реально думают: 7 необычных проектов с настоящим ИИ</title>
+      <link>https://one1game.org/archive/igry-gde-personazhi-dumayut-2026</link>
+      <guid isPermaLink="true">https://one1game.org/archive/igry-gde-personazhi-dumayut-2026</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 -0000</pubDate>
+      <category>ИИ и технологии</category>
+      <description>Семь независимых игр, где персонажи думают, врут и предают благодаря настоящей нейросети: детектив, подземелье, деревня ИИ и даже LLM на Game Boy Advance.</description>
+    </item>
     <item>
       <title>Classroom 3B — психологический хоррор‑расследование</title>
       <link>https://one1game.org/archive/classroom-3b-4906410</link>
@@ -320,14 +328,6 @@
       <pubDate>Thu, 03 Dec 2026 12:00:00 -0000</pubDate>
       <category>Обзоры</category>
       <description>inFlight ATC позволяет управлять связью с авиадиспетчером в симуляторе полётов, используя собственный голос. Поддерживает запросы на руление, вылет и</description>
-    </item>
-    <item>
-      <title>4 игры на телефон, где реально заработать: честный разбор</title>
-      <link>https://one1game.org/archive/igry-zarabotok-na-telefone-2026</link>
-      <guid isPermaLink="true">https://one1game.org/archive/igry-zarabotok-na-telefone-2026</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 -0000</pubDate>
-      <category>Гайды</category>
-      <description>TerraMine, Rucoy Online, Toram Online и World // Zero: где есть официальный вывод денег, а где только перепродажа вещей, риск бана и гора рекламы. Без сказок о миллионах.</description>
     </item>
   </channel>
 </rss>
