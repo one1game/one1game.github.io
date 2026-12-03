@@ -6496,6 +6496,22 @@ window.allArticles = [
     "ai": true
   },
   {
+    "url": "/archive/igry-zarabotok-na-telefone-2026",
+    "title": "4 игры на телефон, где реально заработать: честный разбор",
+    "excerpt": "TerraMine, Rucoy Online, Toram Online и World // Zero: где есть официальный вывод денег, а где только перепродажа вещей, риск бана и гора рекламы. Без сказок о миллионах.",
+    "date": "3 декабря 2026",
+    "readTime": "9 мин",
+    "category": "Гайды",
+    "updated": "2026-12-03",
+    "image": "https://one1game.org/img/igry-zarabotok-na-telefone-2026.webp",
+    "related": [
+      "igry-dlya-dvoih-na-telefone-2026",
+      "luchshie-kartochnye-igry-na-android-2026",
+      "igry-v-telegram-bez-skachivaniya-triad-duel",
+      "igry-dlya-slabyh-noutbukov-2026"
+    ]
+  },
+  {
     "url": "/archive/rossijskie-igry-na-sega-mega-drive",
     "title": "Российские игры на Sega Mega Drive: гид по homebrew",
     "excerpt": "Новые игры для Sega Mega Drive от российских авторов: RetroSouls, Sasha Darko, TLT и Red Miso Studio. 16 проектов, что запустить первым и как играть.",
