@@ -117,7 +117,10 @@ jobs:
                   continue
 
               desc = meta(html, r'<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']')
-              url = f'{BASE}/' + re.sub(r'\.html$', '', path.lstrip("/"))
+              # Публикуем ссылку на страницу приложения: старые /archive/... теперь
+              # отдают 301 на /app/ и ведут не в статью, а на главную.
+              slug = os.path.basename(path)[:-5]
+              url = f'{BASE}/app/news/{slug}/'
 
               text = f'<b>{esc(title)}</b>'
               if desc:
