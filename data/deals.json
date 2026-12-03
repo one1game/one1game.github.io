@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "source": "cheapshark.com",
  "page": "https://one1game.org/skidki-na-igry",
  "currency": "USD",
@@ -10,7 +10,7 @@
    "salePrice": 0.84,
    "normalPrice": 16.99,
    "savingsPercent": 95,
-   "steamRating": 7.9,
+   "steamRating": 7.6,
    "url": "https://www.cheapshark.com/redirect?dealID=%2Fc35V7i5wri0Q6DVGelbBolgLoueRc3LqAd9Ytkh2zU%3D"
   },
   {
@@ -18,15 +18,103 @@
    "salePrice": 0.99,
    "normalPrice": 19.99,
    "savingsPercent": 95,
-   "steamRating": 8.3,
+   "steamRating": 8,
    "url": "https://www.cheapshark.com/redirect?dealID=CnFnxPpXlp1agkQ7yHYxiHfSCQ6GK8s5WlMPZmd4qHg%3D"
+  },
+  {
+   "title": "The Great Axe",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 4,
+   "url": "https://www.cheapshark.com/redirect?dealID=hsntG9QCFxUxaDkekcfn%2BJx4j8Yc2uX%2BRp5fwtWQx0E%3D"
+  },
+  {
+   "title": "One Chance",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=29sAm0jDKGWCGMQ0VrByAb1uASyQ5riRe%2FwnjfK2xfA%3D"
+  },
+  {
+   "title": "Lunatic Taxi Driver",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=n03moVA1WOrD0jLkc5pFo4mED2yAXnOnbyw56c7VTM4%3D"
+  },
+  {
+   "title": "Desert Special Forces",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=EKD%2BYfjZeF87rOcsvwCroEg6g%2FXd3jDFlbq7uIWBslo%3D"
+  },
+  {
+   "title": "Fight till the End!",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=5B3GI6GNs3C3qYu7X2UY9MSBs5Mz2rppponiEF2%2FE%2BU%3D"
+  },
+  {
+   "title": "Wild Animals Transporter",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=dRULLMqXaNmV%2Bh8ElGEx0FXTkQRHKkWKtaejClt0DG4%3D"
+  },
+  {
+   "title": "Animals vs Animals",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=OoiT8set11PqRe90hjADQLlM9UH3nM4FEjDuXTy9SMs%3D"
+  },
+  {
+   "title": "Falco Tunes",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=B4KDT84Qk4tTkfE3z0CzLBSaXwPbPJ1LEWyfxoinUyE%3D"
+  },
+  {
+   "title": "Fox Golf",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 4,
+   "url": "https://www.cheapshark.com/redirect?dealID=%2BqIJDVTR25MhDQqcAyEKLbkmtU2U2LN5PGSxCOJ7R8E%3D"
+  },
+  {
+   "title": "BotMobile",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=JsNVpfDzGMFCkYDQPeKvMLIMG2nBZ0pUW8reXXvMrWg%3D"
+  },
+  {
+   "title": "The Mythical City 2",
+   "salePrice": 0.99,
+   "normalPrice": 19.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=laqj1jCVrvhVfr6hkm02KwM6vslvXoWjymYXTgl5tLo%3D"
   },
   {
    "title": "Neon Space",
    "salePrice": 1.24,
    "normalPrice": 24.99,
    "savingsPercent": 95,
-   "steamRating": 7.8,
+   "steamRating": 7.5,
    "url": "https://www.cheapshark.com/redirect?dealID=%2BL8OwNPYtK%2FSaaruoGVf5ORfsCe0CQa2520IA9GdgLA%3D"
   },
   {
@@ -34,7 +122,7 @@
    "salePrice": 1.24,
    "normalPrice": 24.99,
    "savingsPercent": 95,
-   "steamRating": 7.8,
+   "steamRating": 7.5,
    "url": "https://www.cheapshark.com/redirect?dealID=bb7ihjpuRiffzVzcmjajnygtfPsbg1I7jkMVNmTqwxc%3D"
   },
   {
@@ -42,7 +130,7 @@
    "salePrice": 1.24,
    "normalPrice": 24.99,
    "savingsPercent": 95,
-   "steamRating": 7.8,
+   "steamRating": 7.5,
    "url": "https://www.cheapshark.com/redirect?dealID=MWOIDL3tb9WqPEXUjfM4bmOENpwQiJUH119orjRuZSM%3D"
   },
   {
@@ -50,7 +138,7 @@
    "salePrice": 1.24,
    "normalPrice": 24.99,
    "savingsPercent": 95,
-   "steamRating": 7.8,
+   "steamRating": 7.5,
    "url": "https://www.cheapshark.com/redirect?dealID=jRm1Y0%2FJPim7aZCHrgB3FIERwXmxBvv2iX0bp7c0vbs%3D"
   },
   {
@@ -58,7 +146,7 @@
    "salePrice": 1.24,
    "normalPrice": 24.99,
    "savingsPercent": 95,
-   "steamRating": 7.8,
+   "steamRating": 7.5,
    "url": "https://www.cheapshark.com/redirect?dealID=a9nfTjKR7cHPQgtXb0FYjnG8u8sBqkiiGS%2BOfavqUHU%3D"
   },
   {
@@ -66,7 +154,7 @@
    "salePrice": 1.24,
    "normalPrice": 24.99,
    "savingsPercent": 95,
-   "steamRating": 7.8,
+   "steamRating": 7.5,
    "url": "https://www.cheapshark.com/redirect?dealID=EN6Cz9ieC18Ritx4WEP8C3JV9Cv2WIrm5%2F7E8taw424%3D"
   },
   {
@@ -74,7 +162,7 @@
    "salePrice": 1.24,
    "normalPrice": 24.99,
    "savingsPercent": 95,
-   "steamRating": 7.8,
+   "steamRating": 7.5,
    "url": "https://www.cheapshark.com/redirect?dealID=%2BHx%2FJbCalHfU3gIqeeoyOsEzX59KK44QG0SbhmAfZPs%3D"
   },
   {
@@ -86,27 +174,51 @@
    "url": "https://www.cheapshark.com/redirect?dealID=%2Fk8PA8v9cduOBy2%2FwMptxvudUVO1YTNgLYjzRD2jva0%3D"
   },
   {
+   "title": "In a search of a new home",
+   "salePrice": 1.24,
+   "normalPrice": 24.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=%2F1vvuAF%2FImWewH5MLbcrmYZPrLBuUxGcI5ihxYU%2FbV4%3D"
+  },
+  {
    "title": "Sausage Hunter",
    "salePrice": 1.24,
    "normalPrice": 24.99,
    "savingsPercent": 95,
-   "steamRating": 6.8,
+   "steamRating": 6.5,
    "url": "https://www.cheapshark.com/redirect?dealID=WEYRPu4KfK3vKp1g5%2FNa0iyPxNyqeqe8ygrovKUamro%3D"
+  },
+  {
+   "title": "Space Route",
+   "salePrice": 1.24,
+   "normalPrice": 24.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=8tPyUVKI7sdPR3rfn%2FDorkqx%2BoRNfw8HCWw3JvkYpVE%3D"
   },
   {
    "title": "LiM Beyond One-on-One Basketball",
    "salePrice": 1.24,
    "normalPrice": 24.99,
    "savingsPercent": 95,
-   "steamRating": 2.5,
+   "steamRating": 2.3,
    "url": "https://www.cheapshark.com/redirect?dealID=OpvDfJbpRRWpDdu2s2cXdLAQCtw9nznPKp%2FkEnZrd2o%3D"
+  },
+  {
+   "title": "Not a Masterpece",
+   "salePrice": 1.24,
+   "normalPrice": 24.99,
+   "savingsPercent": 95,
+   "steamRating": 3.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=7Gn8d0aJAvit%2BWrrlWVbFIcDfhsQIgoQRBlnyCv4KjU%3D"
   },
   {
    "title": "Memories of A Vagabond",
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 3.8,
+   "steamRating": 3.5,
    "url": "https://www.cheapshark.com/redirect?dealID=vZVii%2BMDLTSKDqPsQ2QzQUCl2zuybHOT79lR3eHYFRA%3D"
   },
   {
@@ -114,7 +226,7 @@
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 7.8,
+   "steamRating": 7.5,
    "url": "https://www.cheapshark.com/redirect?dealID=X8Ry0321yg0TikTIPvrAjjknrXD1IOTjxvcWAh9NTsQ%3D"
   },
   {
@@ -122,7 +234,7 @@
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 7.8,
+   "steamRating": 7.5,
    "url": "https://www.cheapshark.com/redirect?dealID=9QB5AJK%2FikPz4Z2nW2z0Dnes%2Bz7cHMeaSXLH%2FCd4TWs%3D"
   },
   {
@@ -130,7 +242,7 @@
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 7.8,
+   "steamRating": 7.5,
    "url": "https://www.cheapshark.com/redirect?dealID=Yd1zCCILo2XAA9OcMJKS8iHW%2F8bTo3jiIrk0zT4Ak8M%3D"
   },
   {
@@ -138,15 +250,31 @@
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 6.8,
+   "steamRating": 6.5,
    "url": "https://www.cheapshark.com/redirect?dealID=geA6UAC56cztvo3EIE%2BdxDc%2BLzvccekCbeNeQF2EFS0%3D"
+  },
+  {
+   "title": "HERO DEFENSE",
+   "salePrice": 1.49,
+   "normalPrice": 29.99,
+   "savingsPercent": 95,
+   "steamRating": 7.8,
+   "url": "https://www.cheapshark.com/redirect?dealID=%2F18TkMABdLOS%2BzjvHhw7Bsj2Z01B9rKxeJDy4qTwhgI%3D"
+  },
+  {
+   "title": "Truberbrook / Truberbrook",
+   "salePrice": 1.49,
+   "normalPrice": 29.99,
+   "savingsPercent": 95,
+   "steamRating": 8,
+   "url": "https://www.cheapshark.com/redirect?dealID=f0eFZhQv%2FzZO72RVBKRBPXunpWjKyCl6qvLM9cnrMnc%3D"
   },
   {
    "title": "Era of Miracles",
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 6.8,
+   "steamRating": 6.5,
    "url": "https://www.cheapshark.com/redirect?dealID=PQtuxkgpasTlg4fn3zkjCEU7lps5yQqakxpGk6ti0jU%3D"
   },
   {
@@ -154,7 +282,7 @@
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 6.8,
+   "steamRating": 6.5,
    "url": "https://www.cheapshark.com/redirect?dealID=QUvysklUqtXU36Vs6bBF%2FaWjWZzQMLc6OxSPtf4SFNk%3D"
   },
   {
@@ -162,7 +290,7 @@
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 6.8,
+   "steamRating": 6.5,
    "url": "https://www.cheapshark.com/redirect?dealID=TL%2FTgr0YmrsYTNeo7LV5TICDyrWeO7sMkTJBf5l34Pc%3D"
   },
   {
@@ -170,7 +298,7 @@
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 6.7,
+   "steamRating": 6.4,
    "url": "https://www.cheapshark.com/redirect?dealID=X8mn5oShaKIN%2BfJh8YCF4TRLtCGXoAqDm6slE4j3fYY%3D"
   },
   {
@@ -178,7 +306,7 @@
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 6.7,
+   "steamRating": 6.4,
    "url": "https://www.cheapshark.com/redirect?dealID=9ocMXEiYAwoyvXnqzJ78Xyv0aaNWxAHYQhUftf4pjsE%3D"
   },
   {
@@ -186,7 +314,7 @@
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 6.7,
+   "steamRating": 6.4,
    "url": "https://www.cheapshark.com/redirect?dealID=m5BxgkXYgkxECDYWXaSsWwkEn754T9omUW56NMLApEE%3D"
   },
   {
@@ -194,136 +322,8 @@
    "salePrice": 1.49,
    "normalPrice": 29.99,
    "savingsPercent": 95,
-   "steamRating": 2.7,
+   "steamRating": 2.4,
    "url": "https://www.cheapshark.com/redirect?dealID=8Zd7qbNN0irTNlAASfp6jyoaA4ltKQDPRK%2BzSMltYEU%3D"
-  },
-  {
-   "title": "Cemetery Warrior 4",
-   "salePrice": 1.49,
-   "normalPrice": 29.99,
-   "savingsPercent": 95,
-   "steamRating": 2.7,
-   "url": "https://www.cheapshark.com/redirect?dealID=OTICLPREuo%2FlsEgt6STa2DeWenYL48YGFMpfzi2NCC8%3D"
-  },
-  {
-   "title": "Nanali in another world",
-   "salePrice": 1.49,
-   "normalPrice": 29.99,
-   "savingsPercent": 95,
-   "steamRating": 2.7,
-   "url": "https://www.cheapshark.com/redirect?dealID=oYkAPD%2FXnoMjKdTnTzHvxNs3vVZhdxyTv6bm5Ju3ccs%3D"
-  },
-  {
-   "title": "Paranoia: Happiness is Mandatory",
-   "salePrice": 1.49,
-   "normalPrice": 29.99,
-   "savingsPercent": 95,
-   "steamRating": 3.4,
-   "url": "https://www.cheapshark.com/redirect?dealID=NARLJOy92S%2FWeCjTEPOLLAkF1InEdBx78V6GzVzznUM%3D"
-  },
-  {
-   "title": "Backrooms Cats and Lava",
-   "salePrice": 1.49,
-   "normalPrice": 29.99,
-   "savingsPercent": 95,
-   "steamRating": 6.7,
-   "url": "https://www.cheapshark.com/redirect?dealID=yv4lXZLNtFhC4nbVxWpzd%2FOicRLOudcbgPH1tRgdIeQ%3D"
-  },
-  {
-   "title": "Cube Runner 2",
-   "salePrice": 1.49,
-   "normalPrice": 29.99,
-   "savingsPercent": 95,
-   "steamRating": 3.8,
-   "url": "https://www.cheapshark.com/redirect?dealID=jJ%2B0aB%2FofDjbcqyJl5EPHOnEOSMlFp%2FnASTdi%2F%2FOeH0%3D"
-  },
-  {
-   "title": "Realm",
-   "salePrice": 1.49,
-   "normalPrice": 29.99,
-   "savingsPercent": 95,
-   "steamRating": 5.4,
-   "url": "https://www.cheapshark.com/redirect?dealID=Syr9EfdAxy7HoD41V%2BoqJeKmL%2FyKILE3Wx94sNYBWms%3D"
-  },
-  {
-   "title": "Endless mahjong",
-   "salePrice": 1.74,
-   "normalPrice": 34.99,
-   "savingsPercent": 95,
-   "steamRating": 2.7,
-   "url": "https://www.cheapshark.com/redirect?dealID=MgekwO1hG%2BJ51WavvdykOtdxIzMNxakewg%2FHu1K9D8s%3D"
-  },
-  {
-   "title": "LEGO The Incredibles",
-   "salePrice": 1.99,
-   "normalPrice": 39.99,
-   "savingsPercent": 95,
-   "steamRating": 6.8,
-   "url": "https://www.cheapshark.com/redirect?dealID=iLyOOl%2FU2SSJX%2F6bQKO0yiED8bR4L0%2BLjxALyPvYb0A%3D"
-  },
-  {
-   "title": "Battlefield 1",
-   "salePrice": 1.99,
-   "normalPrice": 39.99,
-   "savingsPercent": 95,
-   "steamRating": 8.8,
-   "url": "https://www.cheapshark.com/redirect?dealID=ICV0L0NmwniVHpc4NjfQsDO5gRILOIkqPz05jfxFtCM%3D"
-  },
-  {
-   "title": "Battlefield 4",
-   "salePrice": 1.99,
-   "normalPrice": 39.99,
-   "savingsPercent": 95,
-   "steamRating": 8.3,
-   "url": "https://www.cheapshark.com/redirect?dealID=jorrBw%2B6tBsGXOvIN8XZmHUu3u3GwkMbrIugL3Qo4rE%3D"
-  },
-  {
-   "title": "Battlefield 3",
-   "salePrice": 1.99,
-   "normalPrice": 39.99,
-   "savingsPercent": 95,
-   "steamRating": 8.9,
-   "url": "https://www.cheapshark.com/redirect?dealID=FhBKK4XJ0dmqH9xN1YideiIrjTWPk6dXxgGVFlJzO7s%3D"
-  },
-  {
-   "title": "Battlefield Hardline",
-   "salePrice": 1.99,
-   "normalPrice": 39.99,
-   "savingsPercent": 95,
-   "steamRating": 7.8,
-   "url": "https://www.cheapshark.com/redirect?dealID=OsUSZuoIkuUAYaVA5nTsnE6DUo5kTEgIQKSyHDsINTA%3D"
-  },
-  {
-   "title": "Slash It 2",
-   "salePrice": 1.99,
-   "normalPrice": 39.99,
-   "savingsPercent": 95,
-   "steamRating": 7.8,
-   "url": "https://www.cheapshark.com/redirect?dealID=fHna3lya0ALtzqaST8SxfDfslj1I57nk1qGpafLWVx8%3D"
-  },
-  {
-   "title": "Cube Runner",
-   "salePrice": 1.99,
-   "normalPrice": 39.99,
-   "savingsPercent": 95,
-   "steamRating": 7.8,
-   "url": "https://www.cheapshark.com/redirect?dealID=HGs1gPW%2BPCUKnKU%2BsswMZYX8BEP3rqullTeF93m9xbE%3D"
-  },
-  {
-   "title": "Slash It",
-   "salePrice": 1.99,
-   "normalPrice": 39.99,
-   "savingsPercent": 95,
-   "steamRating": 7.8,
-   "url": "https://www.cheapshark.com/redirect?dealID=qFKaJ3bBe87AnobTK%2FdQocXeeZmGrsf94C4NiylYfJk%3D"
-  },
-  {
-   "title": "Battlefield V",
-   "salePrice": 2.49,
-   "normalPrice": 49.99,
-   "savingsPercent": 95,
-   "steamRating": 8.2,
-   "url": "https://www.cheapshark.com/redirect?dealID=O7Yl3vwvEd6Ol0inPOrUwMbigxJLR0xB%2BnoCjQcTCP8%3D"
   }
  ]
 }
