@@ -942,10 +942,33 @@ const genres = [
         <span class="player__title" id="p-title"></span>
         <span class="player__artist" id="p-artist"></span>
       </span>
-      <button class="player__btn" id="p-toggle" type="button" aria-label="Пауза">❚❚</button>
-      <button class="player__btn player__btn--close" id="p-close" type="button" aria-label="Остановить">×</button>
+      <label class="player__vol">
+        <span aria-hidden="true">🔊</span>
+        <input type="range" id="p-vol" min="0" max="1" step="0.01" value="0.9" aria-label="Громкость" />
+      </label>
+      <div class="player__scrub-wrap">
+        <span class="player__time" id="p-cur">0:00</span>
+        <div
+          class="player__scrub"
+          id="p-scrub"
+          role="slider"
+          tabindex="0"
+          aria-label="Перемотка трека"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span class="player__bar"><i id="p-progress"></i></span>
+        </div>
+        <span class="player__time" id="p-dur">0:00</span>
+      </div>
+      <div class="player__controls">
+        <button class="player__btn" id="p-prev" type="button" aria-label="Предыдущий трек">⏮</button>
+        <button class="player__btn player__btn--play" id="p-toggle" type="button" aria-label="Пауза">❚❚</button>
+        <button class="player__btn" id="p-next" type="button" aria-label="Следующий трек">⏭</button>
+      </div>
+      <button class="player__btn player__btn--close" id="p-close" type="button" aria-label="Закрыть плеер">×</button>
     </div>
-    <div class="player__progress"><i id="p-progress"></i></div>
   </div>
 
   <div class="progress" id="progress" hidden><i id="progress-fill"></i></div>
@@ -2724,10 +2747,37 @@ const genres = [
     const pArtist = document.getElementById('p-artist') as HTMLElement;
     const pToggle = document.getElementById('p-toggle') as HTMLButtonElement;
     const pClose = document.getElementById('p-close') as HTMLButtonElement;
+    const pPrev = document.getElementById('p-prev') as HTMLButtonElement;
+    const pNext = document.getElementById('p-next') as HTMLButtonElement;
     const pProgress = document.getElementById('p-progress') as HTMLElement;
+    const pScrub = document.getElementById('p-scrub') as HTMLElement;
+    const pCur = document.getElementById('p-cur') as HTMLElement;
+    const pDur = document.getElementById('p-dur') as HTMLElement;
+    const pVol = document.getElementById('p-vol') as HTMLInputElement;
     const audio = new Audio();
     audio.preload = 'none';
     let playing = '';
+    let seeking = false;
+
+    const VOLUME_KEY = 'one1game-music-volume';
+    try {
+      const saved = Number(localStorage.getItem(VOLUME_KEY));
+      audio.volume = Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0.9;
+    } catch {
+      audio.volume = 0.9;
+    }
+    pVol.value = String(audio.volume);
+
+    function paintProgress() {
+      const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+      const current = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+      const ratio = duration > 0 ? Math.min(1, current / duration) : 0;
+      pProgress.style.width = `${ratio * 100}%`;
+      pCur.textContent = fmtTime(current);
+      pDur.textContent = duration > 0 ? fmtTime(duration) : '0:00';
+      pScrub.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+      pScrub.setAttribute('aria-valuetext', `${fmtTime(current)} из ${duration > 0 ? fmtTime(duration) : '0:00'}`);
+    }
 
     function setPlayState(on: boolean) {
       pToggle.textContent = on ? '❚❚' : '▶';
@@ -2746,44 +2796,74 @@ const genres = [
       audio.removeAttribute('src');
       audio.load();
       pProgress.style.width = '0';
+      pCur.textContent = '0:00';
+      pDur.textContent = '0:00';
+      pScrub.setAttribute('aria-valuenow', '0');
       player.hidden = true;
       document.body.classList.remove('has-player');
       setPlayState(false);
     }
 
-    function playTrack(card: HTMLElement) {
-      const id = card.dataset.id || '';
-      if (!id) return;
+    function startTrack(track: { id: string; title?: string; artist?: string; art?: string }) {
+      if (!track.id) return;
 
-      if (playing === id) {
-        if (audio.paused) audio.play().catch(() => {});
-        else audio.pause();
-        return;
-      }
-
-      playing = id;
-      audio.src = `${AUDIUS.base}/tracks/${encodeURIComponent(id)}/stream?app_name=${encodeURIComponent(AUDIUS.app)}`;
+      playing = track.id;
+      audio.src = `${AUDIUS.base}/tracks/${encodeURIComponent(track.id)}/stream?app_name=${encodeURIComponent(AUDIUS.app)}`;
       audio.play().catch(() => {});
 
-      pTitle.textContent = card.dataset.title || '';
-      pArtist.textContent = card.dataset.artist || '';
+      pTitle.textContent = track.title || '';
+      pArtist.textContent = track.artist || '';
       pArt.textContent = '';
-      if (card.dataset.art) {
+      if (track.art) {
         const img = document.createElement('img');
-        img.src = card.dataset.art;
+        img.src = track.art;
         img.alt = '';
         img.addEventListener('error', () => { img.src = FALLBACK_ART; }, { once: true });
         pArt.appendChild(img);
       }
       pProgress.style.width = '0';
+      pCur.textContent = '0:00';
+      pDur.textContent = '0:00';
       player.hidden = false;
       document.body.classList.add('has-player');
       setPlayState(true);
     }
 
+    function playCard(card: HTMLElement) {
+      const id = card.dataset.id || '';
+      if (!id) return;
+      if (playing === id) {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+        return;
+      }
+      startTrack({
+        id,
+        title: card.dataset.title,
+        artist: card.dataset.artist,
+        art: card.dataset.art,
+      });
+    }
+
+    function currentTrackIndex() {
+      return musicState.items.findIndex((track) => String(track.id) === playing);
+    }
+
+    // Переключение по загруженному списку: с последнего — на первый и обратно.
+    function stepTrack(dir: number) {
+      const list = musicState.items;
+      if (!list.length) return;
+      let index = currentTrackIndex();
+      if (index === -1) index = dir > 0 ? 0 : list.length - 1;
+      else index = (index + dir + list.length) % list.length;
+      const track = list[index];
+      if (!track) return;
+      startTrack({ id: String(track.id), title: track.title, artist: track.artist, art: track.art });
+    }
+
     musicGrid.addEventListener('click', (e) => {
       const card = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-track]');
-      if (card) playTrack(card);
+      if (card) playCard(card);
     });
 
     pToggle.addEventListener('click', () => {
@@ -2791,14 +2871,72 @@ const genres = [
       if (audio.paused) audio.play().catch(() => {});
       else audio.pause();
     });
+    pPrev.addEventListener('click', () => stepTrack(-1));
+    pNext.addEventListener('click', () => stepTrack(1));
     pClose.addEventListener('click', stopTrack);
+
+    // Перемотка: клик и перетаскивание по полоске, стрелки на клавиатуре.
+    function seekTo(clientX: number) {
+      const duration = audio.duration;
+      if (!Number.isFinite(duration) || duration <= 0) return;
+      const rect = pScrub.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * duration;
+      paintProgress();
+    }
+
+    pScrub.addEventListener('pointerdown', (e) => {
+      if (!audio.duration) return;
+      seeking = true;
+      pScrub.setPointerCapture(e.pointerId);
+      seekTo(e.clientX);
+    });
+    pScrub.addEventListener('pointermove', (e) => {
+      if (seeking) seekTo(e.clientX);
+    });
+    pScrub.addEventListener('pointerup', () => { seeking = false; });
+    pScrub.addEventListener('pointercancel', () => { seeking = false; });
+    pScrub.addEventListener('keydown', (e) => {
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+        paintProgress();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        audio.currentTime = Math.max(0, audio.currentTime - 5);
+        paintProgress();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        audio.currentTime = 0;
+        paintProgress();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        audio.currentTime = audio.duration;
+        paintProgress();
+      }
+    });
+
+    pVol.addEventListener('input', () => {
+      audio.volume = Number(pVol.value);
+      try {
+        localStorage.setItem(VOLUME_KEY, pVol.value);
+      } catch {}
+    });
+
     audio.addEventListener('play', () => setPlayState(true));
     audio.addEventListener('pause', () => setPlayState(false));
+    audio.addEventListener('loadedmetadata', paintProgress);
     audio.addEventListener('timeupdate', () => {
-      const value = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-      pProgress.style.width = `${value}%`;
+      if (!seeking) paintProgress();
     });
-    audio.addEventListener('ended', () => setPlayState(false));
+    audio.addEventListener('ended', () => {
+      if (musicState.items.length > 1 && currentTrackIndex() !== -1) stepTrack(1);
+      else {
+        setPlayState(false);
+        pProgress.style.width = '0';
+      }
+    });
 
     // ── загрузка тел материалов ────────────────────────────────────
     // Один файл на материал: при старте тянем только индекс, тело —

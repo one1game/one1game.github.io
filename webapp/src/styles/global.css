@@ -924,7 +924,7 @@ h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
 
 .track--skeleton .skel-line:nth-child(2) { width: 62%; }
 
-/* ── мини-плеер ──────────────────────────────────────────────────── */
+/* ── музыкальный плеер ───────────────────────────────────────────── */
 .player {
   position: fixed;
   left: 0;
@@ -935,18 +935,20 @@ h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
   border-top: 1px solid var(--line-hi);
 }
 
+/* Одна строка на десктопе: обложка, трек, громкость, перемотка, кнопки. */
 .player__row {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(180px, 1.3fr) auto auto;
+  grid-template-areas: "art info vol scrub controls close";
   align-items: center;
-  gap: 12px;
-  padding-top: 9px;
-  padding-bottom: 9px;
+  gap: 14px;
+  padding: 10px 0;
 }
 
 .player__art {
-  flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
+  grid-area: art;
+  width: 48px;
+  height: 48px;
   overflow: hidden;
   border-radius: 8px;
   background: var(--panel-2);
@@ -955,14 +957,15 @@ h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
 .player__art img { width: 100%; height: 100%; object-fit: cover; }
 
 .player__info {
+  grid-area: info;
   display: flex;
-  flex: 1;
   flex-direction: column;
   min-width: 0;
 }
 
 .player__title {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -976,50 +979,159 @@ h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
   text-overflow: ellipsis;
 }
 
-.player__btn {
+.player__vol {
+  grid-area: vol;
   display: flex;
-  flex: 0 0 auto;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgba(125, 255, 155, 0.38);
-  border-radius: 50%;
-  background: linear-gradient(180deg, rgba(125, 255, 155, 0.2), rgba(125, 255, 155, 0.07));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 20px -14px rgba(125, 255, 155, 0.5);
-  color: var(--acid);
-  font: inherit;
+  gap: 6px;
+  color: var(--text-faint);
   font-size: 12px;
-  line-height: 1;
+}
+
+.player__vol input {
+  width: 84px;
+  accent-color: var(--acid);
   cursor: pointer;
 }
 
-.player__btn--close {
-  border-color: var(--line);
+.player__scrub-wrap {
+  grid-area: scrub;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Высокая зона нажатия: по полоске легко попасть пальцем. */
+.player__scrub {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.player__scrub:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.player__bar {
+  display: block;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.player__bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--acid);
+  transition: width 0.15s linear;
+}
+
+.player__time {
+  flex: 0 0 auto;
+  min-width: 34px;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: center;
+}
+
+.player__controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.player__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
   background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.player__btn:hover {
+  color: var(--acid);
+  border-color: var(--line-hi);
+}
+
+.player__btn--play {
+  width: 42px;
+  height: 42px;
+  border-color: var(--acid);
+  background: var(--acid);
+  color: #03140a;
+  font-size: 15px;
+}
+
+.player__btn--play:hover {
+  color: #03140a;
+  filter: brightness(1.06);
+}
+
+.player__btn--close {
+  grid-area: close;
+  width: 30px;
+  height: 30px;
+  border-color: transparent;
   color: var(--text-faint);
   font-size: 18px;
 }
 
 .player__btn--close:hover { color: var(--text); }
 
-.player__progress {
-  height: 2px;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.player__progress i {
-  display: block;
-  width: 0;
-  height: 100%;
-  background: var(--acid);
-  transition: width 0.2s linear;
-}
-
 /* Плеер перекрывает низ — добавляем место, пока он на экране. */
 body.has-player #view-list,
 body.has-player .reader {
-  padding-bottom: calc(var(--tabbar-h) + 76px + var(--safe-bottom));
+  padding-bottom: calc(var(--tabbar-h) + 118px + var(--safe-bottom));
+}
+
+/* Телефон: обложка и трек сверху, перемотка отдельной строкой. */
+@media (max-width: 760px) {
+  .player__row {
+    grid-template-columns: 44px minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "art info controls close"
+      "scrub scrub scrub scrub";
+    gap: 6px 10px;
+    padding: 8px 0 6px;
+  }
+
+  .player__vol { display: none; }
+  .player__art { width: 44px; height: 44px; }
+  .player__scrub-wrap { gap: 6px; }
+  .player__scrub { height: 30px; }
+  .player__btn { width: 34px; height: 34px; }
+  .player__btn--play { width: 42px; height: 42px; }
+  .player__btn--close { width: 28px; height: 28px; }
+
+  body.has-player #view-list,
+  body.has-player .reader {
+    padding-bottom: calc(var(--tabbar-h) + 132px + var(--safe-bottom));
+  }
+}
+
+@media (max-width: 380px) {
+  .player__time { min-width: 28px; font-size: 9px; }
+  .player__controls { gap: 4px; }
 }
 
 /* ── игровой навигатор ───────────────────────────────────────────── */
