@@ -692,25 +692,25 @@ const genres = [
     style={postData?.image ? `--reader-img:url("${postData.image}")` : undefined}
   >
     <div class="wrap">
-      {postData && (
-        <nav class="crumbs" aria-label="Хлебные крошки">
-          <a href={`${base}/`}>Главная</a>
-          <span aria-hidden="true">/</span>
-          <a href={`${base}/`}>Публикации</a>
-          <span aria-hidden="true">/</span>
-          <span>{postData.title}</span>
-        </nav>
-      )}
       <div class="reader__top">
         <button class="back" id="back" type="button">
           <span aria-hidden="true">←</span> Назад
         </button>
-        <span class="reader__cat" id="r-cat">{postData?.category}</span>
-        <span class="reader__meta" id="r-meta">
-          {postData
-            ? <><time datetime={postData.published || postData.dateISO}>{postData.date}</time> · {postData.read} мин чтения</>
-            : null}
-        </span>
+        {postData && (
+          <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href={`${base}/`}>Главная</a>
+            <span aria-hidden="true">/</span>
+            <a href={`${base}/`}>Публикации</a>
+          </nav>
+        )}
+        <div class="reader__aside">
+          <span class="reader__cat" id="r-cat">{postData?.category}</span>
+          <span class="reader__meta" id="r-meta">
+            {postData
+              ? <><time datetime={postData.published || postData.dateISO}>{postData.date}</time> · {postData.read} мин</>
+              : null}
+          </span>
+        </div>
       </div>
 
       <header class="reader__head">
@@ -778,23 +778,23 @@ const genres = [
     data-pre={movieData ? '1' : undefined}
   >
     <div class="wrap">
-      {movieData && (
-        <nav class="crumbs" aria-label="Хлебные крошки">
-          <a href={`${base}/`}>Главная</a>
-          <span aria-hidden="true">/</span>
-          <a href={`${base}/movie/`}>Фильмы по играм</a>
-          <span aria-hidden="true">/</span>
-          <span>{movieData.title}</span>
-        </nav>
-      )}
       <div class="reader__top">
         <button class="back" id="movie-back" type="button">
           <span aria-hidden="true">←</span> Назад
         </button>
-        <span class="reader__cat" id="m-cat">
-          {movieData ? (movieData.section === 'upcoming' ? 'Скоро на экранах' : 'Фильм по игре') : 'Фильм по игре'}
-        </span>
-        <span class="reader__meta" id="m-meta">{movieData?.date}</span>
+        {movieData && (
+          <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href={`${base}/`}>Главная</a>
+            <span aria-hidden="true">/</span>
+            <a href={`${base}/movie/`}>Фильмы по играм</a>
+          </nav>
+        )}
+        <div class="reader__aside">
+          <span class="reader__cat" id="m-cat">
+            {movieData ? (movieData.section === 'upcoming' ? 'Скоро на экранах' : 'Фильм по игре') : 'Фильм по игре'}
+          </span>
+          <span class="reader__meta" id="m-meta">{movieData?.date}</span>
+        </div>
       </div>
       <div class="movie-detail">
         <div class="movie-detail__hero">
@@ -2859,7 +2859,7 @@ const genres = [
       progress.hidden = false;
 
       rCat.textContent = meta.category;
-      rMeta.textContent = `${meta.date} · ${meta.read} мин чтения`;
+      rMeta.textContent = `${meta.date} · ${meta.read} мин`;
       rTitle.textContent = meta.title;
       rLead.textContent = meta.excerpt;
       rBody.innerHTML = skeleton();
@@ -2890,7 +2890,7 @@ const genres = [
         rBody.innerHTML = data.html || '';
         rTitle.textContent = data.title || meta.title;
         rLead.textContent = data.excerpt || meta.excerpt;
-        rMeta.textContent = `${data.date} · ${data.read} мин чтения`;
+        rMeta.textContent = `${data.date} · ${data.read} мин`;
         if (data.image && !meta.image) {
           rCover.innerHTML = `<img src="${data.image}" alt="${escText(data.title || meta.title)} — обложка" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />`;
           rCover.hidden = false;

@@ -1524,50 +1524,82 @@ body.has-player .reader {
 
 .reader .wrap { width: min(680px, 100% - 32px); }
 
+/* Верхняя строка читалки: назад, крошки и метаданные в одну спокойную линию. */
 .reader__top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
-  padding-bottom: 16px;
-  margin-bottom: 22px;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
   border-bottom: 1px solid var(--line);
 }
 
 .back {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface-1);
-  box-shadow: var(--inset-hi);
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
   color: var(--text-dim);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: color 0.15s ease;
 }
 
-.back:hover {
-  color: var(--text);
-  border-color: var(--line-hi);
-  background: var(--surface-2);
+.back:hover { color: var(--acid); }
+
+.reader__top .crumbs {
+  padding: 0;
+  gap: 6px;
+  color: var(--text-faint);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.reader__top .crumbs a { color: var(--text-faint); }
+.reader__top .crumbs a:hover { color: var(--text-dim); }
+
+.reader__aside {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-left: auto;
 }
 
 .reader__cat {
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--acid);
+  white-space: nowrap;
+}
+
+.reader__cat::after {
+  content: "·";
+  margin-left: 10px;
+  color: var(--text-faint);
 }
 
 .reader__meta {
-  margin-left: auto;
   color: var(--text-faint);
   font-size: 11px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .reader__top { gap: 10px; padding-bottom: 10px; margin-bottom: 16px; }
+  .reader__top .crumbs { display: none; }
+}
+
+@media (max-width: 400px) {
+  .reader__aside { flex-direction: column; align-items: flex-end; gap: 2px; }
+  .reader__cat::after { display: none; }
 }
 
 .reader__head { position: relative; z-index: 0; }
