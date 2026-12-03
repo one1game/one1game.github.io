@@ -1857,6 +1857,16 @@ body.has-player .reader {
 
 .article-body li::marker { color: rgba(125, 255, 155, 0.6); }
 
+/* Инлайн-иконки статьи: спрайт <symbol> приезжает вместе с HTML,
+   а сами <svg class="icon"> ссылаются на него через <use href="#i-…">. */
+.article-body .icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  flex: none;
+}
+
 .article-body img {
   border-radius: 12px;
   border: 1px solid var(--line);

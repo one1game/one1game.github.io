@@ -111,8 +111,40 @@ function extractBody(slug) {
   const m = openRe.exec(page);
   if (!m) return '';
 
+  // В статьях иконки подключены через спрайт в <head>:
+  //   <svg style="display:none"><symbol id="i-…">…</symbol></svg>
+  // Тело статьи ссылается на них как <use href="#i-warning"/>. Без спрайта
+  // ссылки остаются битыми, поэтому переносим symbols внутрь тела.
+  const symbols = Array.from(page.matchAll(/<symbol\b[^>]*id="[^"]+"[^>]*>[\s\S]*?<\/symbol>/gi))
+    .map((match) => match[0])
+    .join('');
+  const sprite = symbols
+    ? `<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">${symbols}</svg>`
+    : '';
+
   const from = m.index + m[0].length;
-  const to = page.indexOf('</article>', from);
+  // Внутри article-body встречаются вложенные <article> (карточки фильмов
+  // с id-якорями). Простой indexOf('</article>') обрывал тело на первой
+  // карточке и терял остальную статью, поэтому ищем закрывающий тег
+  // с учётом вложенности.
+  let to = -1;
+  {
+    const scan = /<article\b|<\/article\s*>/gi;
+    scan.lastIndex = from;
+    let depth = 1;
+    let t;
+    while ((t = scan.exec(page))) {
+      if (t[0][1] === '/') {
+        depth--;
+        if (depth === 0) {
+          to = t.index;
+          break;
+        }
+      } else if (!/\/>$/.test(t[0])) {
+        depth++;
+      }
+    }
+  }
   if (to === -1) return '';
   let body = page.slice(from, to);
 
@@ -125,7 +157,7 @@ function extractBody(slug) {
   body = cutBlock(body, 'div', 'comments-section');
   body = cutBlock(body, 'div', 'reactions-section');
 
-  return body.replace(/\n{3,}/g, '\n\n').trim();
+  return (sprite + body.replace(/\n{3,}/g, '\n\n').trim()).trim();
 }
 
 // Относительные ссылки и картинки в статьях указывают на основной сайт.
