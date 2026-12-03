@@ -10,11 +10,11 @@
   --text-dim: #8f99a6;
   --text-faint: #75808d;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
-  /* Интерфейс — системный гротеск без веб-шрифтов: быстрее и не выглядит
-     как дефолтный шаблон. Заголовки и текст статей — редакционная антиква. */
-  --font-ui: "Segoe UI", "Helvetica Neue", Arial, system-ui, -apple-system, sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
-  --font-reading: Georgia, "Iowan Old Style", "Palatino Linotype", Cambria, "Times New Roman", serif;
+  /* Один человеческий гротеск на весь сайт: Golos Text — спокойные формы
+     и полная кириллица, одинаково читается в заголовках и в тексте. */
+  --font-ui: "Golos Text Variable", "Golos Text", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-display: var(--font-ui);
+  --font-reading: var(--font-ui);
   /* Плоские поверхности: без «стекла», свечения и градиентных заливок. */
   --surface-1: rgba(255, 255, 255, 0.045);
   --surface-2: rgba(255, 255, 255, 0.07);
@@ -1285,26 +1285,6 @@ body.has-player .reader {
   padding: 16px 0 48px;
 }
 
-/* Редакционный ритм: первый материал шире остальных — как ведущая статья,
-   а не ровная сетка одинаковых плиток. */
-@media (min-width: 1000px) {
-  .grid > .card:first-of-type { grid-column: span 2; }
-
-  .grid > .card:first-of-type .card__thumb { aspect-ratio: 21 / 9; }
-
-  .grid > .card:first-of-type .card__title {
-    font-size: 1.34rem;
-    -webkit-line-clamp: 3;
-  }
-
-  .grid > .card:first-of-type .card__excerpt {
-    font-size: 0.9rem;
-    -webkit-line-clamp: 3;
-  }
-
-  .grid > .card:first-of-type .card__body { padding: 18px 20px 20px; }
-}
-
 .card {
   position: relative;
   display: flex;
@@ -1642,9 +1622,9 @@ body.has-player .reader {
   margin-top: 28px;
   color: #d3dbe4;
   font-family: var(--font-reading);
-  font-size: 1.125rem;
-  line-height: 1.8;
-  letter-spacing: 0;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  letter-spacing: 0.002em;
   text-wrap: pretty;
 }
 
@@ -1684,16 +1664,6 @@ body.has-player .reader {
 .article-body h3:first-child { margin-top: 0; }
 
 .article-body p { margin: 0; }
-
-/* Буквица в первом абзаце — приём печатной вёрстки, а не карточка из шаблона. */
-.article-body > p:first-of-type::first-letter {
-  float: left;
-  margin: 5px 9px 0 0;
-  font-family: var(--font-display);
-  font-size: 3.2em;
-  line-height: 0.8;
-  color: var(--acid);
-}
 
 .article-body a {
   color: #b9ffca;
