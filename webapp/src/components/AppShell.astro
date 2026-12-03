@@ -721,6 +721,13 @@ const genres = [
         <p class="reader__lead" id="r-lead">{postData?.excerpt}</p>
       </header>
 
+      {/* Рекламный баннер в начале статьи — сразу под заголовком. */}
+      {postData && (
+        <div class="reader__banner">
+          <NeuroBanner />
+        </div>
+      )}
+
       <div class="reader__cover" id="r-cover" hidden={!postData?.image}>
         {postData?.image && (
           <img src={postData.image} alt={`${postData.title} — обложка`} width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />
@@ -754,6 +761,13 @@ const genres = [
           ))}
         </div>
       </section>
+
+      {/* И тот же баннер в конце статьи. */}
+      {postData && (
+        <div class="reader__banner reader__banner--bottom">
+          <NeuroBanner />
+        </div>
+      )}
     </div>
   </article>
 
@@ -3363,5 +3377,8 @@ const genres = [
     .status { margin: 14px 0 0; }
     /* Плотная сетка как в журнале: на широком экране пять карточек в ряд. */
     #grid { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 16px; }
+    /* Баннеры в статье: один под заголовком, второй в самом низу. */
+    .reader__banner { margin: 26px 0; }
+    .reader__banner--bottom { margin-top: 34px; margin-bottom: 0; }
   </style>
 </Base>
