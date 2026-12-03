@@ -14,6 +14,15 @@ const postModules = import.meta.glob('../../public/posts/*.json', { eager: true 
 >;
 const posts = Object.values(postModules).map((mod) => mod.default ?? mod);
 
+// Страницы фильмов собираются из тех же JSON, что и getStaticPaths.
+// В sitemap попадает только то, что реально собрано в /app/movie/.
+const movieModules = import.meta.glob('../../public/movies/*.json', { eager: true }) as Record<
+  string,
+  { default: any }
+>;
+const moviePages = Object.values(movieModules).map((mod) => mod.default ?? mod);
+const moviePageIds = new Set(moviePages.map((movie) => String(movie.id)));
+
 const escape = (value: string) =>
   value
     .replace(/&/g, '&amp;')
@@ -46,7 +55,7 @@ for (const post of posts) {
   });
 }
 
-for (const movie of movies.items) {
+for (const movie of movies.items.filter((movie: any) => moviePageIds.has(String(movie.id)))) {
   entries.push({
     loc: `${site}${base}/movie/${movie.id}/`,
     lastmod: movies.updated,
