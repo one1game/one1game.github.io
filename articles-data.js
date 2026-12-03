@@ -8,7 +8,7 @@ window.allArticles = [
     "readTime": "9 мин",
     "category": "ИИ и технологии",
     "updated": "2026-12-04",
-    "image": "https://one1game.org/img/igry-s-ii-personazhi-2026.jpg",
+    "image": "https://one1game.org/img/igry-s-ii-personazhi-2026.webp",
     "related": [
       "ii-v-igrodeli-2026-polnyy-razbor",
       "ii-trendy-2026",
