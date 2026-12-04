@@ -1072,12 +1072,19 @@ const genres = [
     let playerMeta: { title: string; artist: string; art: string } | null = null;
     let playerQueue: Track[] = [];
 
-    try {
-      const raw = localStorage.getItem(VOLUME_KEY);
-      const saved = raw === null ? NaN : Number(raw);
-      audio.volume = Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0.9;
-    } catch {
-      audio.volume = 0.9;
+    // На телефоне регулятора нет: громкость всегда максимальная, а тише
+    // делают кнопки самого устройства. На десктопе помним выбор пользователя.
+    const mobilePlayer = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+    if (mobilePlayer) {
+      audio.volume = 1;
+    } else {
+      try {
+        const raw = localStorage.getItem(VOLUME_KEY);
+        const saved = raw === null ? NaN : Number(raw);
+        audio.volume = Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0.9;
+      } catch {
+        audio.volume = 0.9;
+      }
     }
 
     interface PlayerUi {

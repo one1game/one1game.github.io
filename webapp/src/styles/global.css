@@ -1135,6 +1135,11 @@ body.has-player .reader {
   }
 }
 
+/* Планшеты с тачем: регулятор тоже не нужен — громкость задаёт устройство. */
+@media (pointer: coarse) {
+  .player__vol { display: none; }
+}
+
 @media (max-width: 380px) {
   .player__time { min-width: 28px; font-size: 9px; }
   .player__controls { gap: 4px; }
