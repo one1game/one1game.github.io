@@ -2,6 +2,12 @@
   "ok": true,
   "items": [
     {
+      "videoId": "cDrZY44uNbg",
+      "title": "Не бойся ночи, ветер рядом… А вокруг одни зомби! | State of Decay 2",
+      "publishedAt": "2026-12-04T18:56:05+00:00",
+      "thumbnail": "https://i4.ytimg.com/vi/cDrZY44uNbg/hqdefault.jpg"
+    },
+    {
       "videoId": "TYUyeKzJ2Ek",
       "title": "паУзЫ и потеря тачки #sod2 #зомби",
       "publishedAt": "2026-12-03T12:55:49+00:00",
@@ -30,12 +36,6 @@
       "title": "Выбрал свидание вместо спасения брата в GTA 4",
       "publishedAt": "2026-11-29T07:34:21+00:00",
       "thumbnail": "https://i1.ytimg.com/vi/LFNMRRayBt0/hqdefault.jpg"
-    },
-    {
-      "videoId": "0gVxvoIIB_Y",
-      "title": "кузнец спамит #majesty2",
-      "publishedAt": "2026-11-27T08:28:45+00:00",
-      "thumbnail": "https://i1.ytimg.com/vi/0gVxvoIIB_Y/hqdefault.jpg"
     }
   ]
 }
