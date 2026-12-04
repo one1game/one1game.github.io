@@ -19,7 +19,7 @@ const { category } = Astro.props as { category: any };
 const url = `${site}${base}/oboi/${category.key}/`;
 const walls = (archive.items[category.key] || []).slice(0, 24);
 const description =
-  `Обои ${category.label.toLowerCase()} для рабочего стола и телефона: ${category.count.toLocaleString('ru-RU')} изображений в 4K и Full HD. Скачивание без регистрации и водяных знаков.`;
+  `Обои ${category.label.toLowerCase()} для рабочего стола и телефона: подборка в 4K и Full HD. Скачивание без регистрации и водяных знаков.`;
 
 const jsonLd = [
   {

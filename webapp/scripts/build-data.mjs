@@ -1070,6 +1070,55 @@ if (fs.existsSync(KINO_HUB)) {
     }), 'utf8');
   }
 
+  // Страницы, которые уже собраны в public/movies/, но пропали из секций хаба:
+  // не теряем их — добавляем в каталог из сохранённых деталей, иначе они
+  // остаются сиротами вне сетки и sitemap.
+  const knownIds = new Set(items.map((movie) => movie.id));
+  for (const file of fs.readdirSync(MOVIE_DETAILS)) {
+    if (!file.endsWith('.json')) continue;
+    const id = file.replace(/\.json$/, '');
+    if (knownIds.has(id)) continue;
+    try {
+      const detail = JSON.parse(fs.readFileSync(path.join(MOVIE_DETAILS, file), 'utf8'));
+      if (!detail?.title) continue;
+      const facts = Array.isArray(detail.facts) ? detail.facts : [];
+      items.push({
+        id: String(detail.id || id),
+        slug: detail.slug || '',
+        title: detail.title,
+        date: detail.date || '',
+        poster: detail.poster || '',
+        overview: detail.overview || '',
+        section: detail.section === 'upcoming' ? 'upcoming' : 'released',
+        genres: ((facts.find((fact) => /^Жанры:/i.test(fact)) || '').replace(/^Жанры:\s*/i, '')),
+        rating: ((facts.find((fact) => /^Рейтинг:/i.test(fact)) || '').replace(/^Рейтинг:\s*/i, '')),
+      });
+      knownIds.add(id);
+    } catch {
+      // Битый JSON не должен ломать каталог.
+    }
+  }
+
+  // Дата решает секцию: премьера, которая уже прошла, переезжает в «Уже вышли».
+  const now = new Date();
+  const todayISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  for (const movie of items) {
+    movie.dateISO = movie.dateISO || toISO(movie.date);
+    if (movie.section === 'upcoming' && movie.dateISO && movie.dateISO < todayISO) {
+      movie.section = 'released';
+    }
+    const rating = String(movie.rating || '').match(/(\d+(?:[.,]\d+)?)/);
+    movie.ratingNum = rating ? Number(rating[1].replace(',', '.')) : 0;
+  }
+
+  // Порядок по умолчанию: ближайшие премьеры сверху, вышедшие — от новых к старым.
+  items.sort((a, b) => {
+    if (a.section !== b.section) return a.section === 'upcoming' ? -1 : 1;
+    const da = a.dateISO || '';
+    const db = b.dateISO || '';
+    return a.section === 'upcoming' ? da.localeCompare(db) : db.localeCompare(da);
+  });
+
   const sections = [
     { key: 'upcoming', label: 'Скоро на экранах' },
     { key: 'released', label: 'Уже вышли' },

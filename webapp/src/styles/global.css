@@ -2437,6 +2437,17 @@ body.is-viewing-wall { overflow: hidden; }
   background: linear-gradient(180deg, rgba(125, 255, 155, 0.27), rgba(125, 255, 155, 0.1));
 }
 
+.wall-viewer__src {
+  color: var(--text-dim);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.wall-viewer__src:hover {
+  color: var(--acid);
+  text-decoration: underline;
+}
+
 .wall-viewer__nav {
   position: absolute;
   top: 50%;
@@ -2491,6 +2502,74 @@ body.is-viewing-wall { overflow: hidden; }
 .movie-block__count {
   color: var(--text-faint);
   font-size: 11px;
+}
+
+/* Фильтр по жанру рядом с сортировкой: нативный select в стиле чипов. */
+.movie-filter select {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-1);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: var(--inset-hi);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.movie-filter select:hover {
+  color: var(--text);
+  border-color: var(--line-hi);
+  background: var(--surface-2);
+}
+
+.movie-hub__src,
+.movie-detail__src {
+  margin: 12px 0 0;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.movie-detail__src { margin: 14px 0 0; }
+
+.movie-hub__src a,
+.movie-detail__src a {
+  color: var(--text-dim);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.movie-hub__src a:hover,
+.movie-detail__src a:hover { color: var(--acid); }
+
+/* Плейсхолдер постера: буква названия вместо пустой плашки. */
+.movie-card .card__thumb .movie-card__poster.movie-card__poster--empty {
+  width: 62%;
+  height: 100%;
+  font-size: 44px;
+}
+
+.movie-card__poster--empty,
+.movie-detail__poster-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(130% 120% at 18% 0%, rgba(125, 255, 155, 0.16), transparent 58%),
+    linear-gradient(160deg, #131c26, #0a0f16);
+  color: rgba(125, 255, 155, 0.6);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.movie-detail__poster-empty {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  font-size: 76px;
 }
 
 /* Карточка та же, что и в других вкладках: обложка 16:9, тот же низ. */

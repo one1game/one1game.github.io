@@ -7,6 +7,7 @@ import navigator from '../data/navigator.json';
 import oboi from '../data/oboi.json';
 import movies from '../data/movies.json';
 import { historyByDay } from '../data/gaming-history';
+import { FALLBACK_ART } from '../data/fallback-art';
 
 type Mode = 'news' | 'music' | 'nav' | 'oboi' | 'movie';
 
@@ -84,6 +85,18 @@ const movieMeta = JSON.stringify(
     id, title, section, date, overview, poster, rating,
   })),
 );
+
+// Жанры для фильтра собираем из каталога: значения общие для всех карточек.
+const movieGenres = Array.from(
+  new Set(
+    movies.items.flatMap((movie: any) =>
+      String(movie.genres || '')
+        .split(',')
+        .map((genre: string) => genre.trim())
+        .filter(Boolean),
+    ),
+  ),
+).sort((a, b) => a.localeCompare(b, 'ru'));
 
 const relatedItems = postData?.related
   ? postData.related
@@ -358,7 +371,7 @@ const genres = [
           aria-label={`Слушать ${track.title}`}
         >
           <span class="track__art">
-            {track.art && <img src={track.art} alt="" loading="lazy" decoding="async" width="480" height="480" />}
+            <img src={track.art || FALLBACK_ART} alt="" loading="lazy" decoding="async" width="480" height="480" />
             <span class="track__play" aria-hidden="true"><span class="track__icon">▶</span></span>
           </span>
           <span class="track__body">
@@ -633,8 +646,24 @@ const genres = [
     <section class="movie-hub" id="movie-grid" hidden={mode !== 'movie'} aria-label="Фильмы по играм">
       <p class="movie-hub__lead">
         Каталог фильмов и сериалов по мотивам видеоигр: что уже вышло и что скоро
-        на экранах. Жми на постер — откроются факты, сюжет, актёры и трейлер.
+        на экранах. Жми на постер — откроются факты, сюжет и актёры, а где есть — трейлер.
       </p>
+
+      <div class="music-tools" id="movie-tools" hidden={mode !== 'movie'}>
+        <div class="sorts" id="movie-sorts" role="group" aria-label="Сортировка фильмов">
+          <button class="sort" type="button" data-movie-sort="date" aria-pressed="true">По дате</button>
+          <button class="sort" type="button" data-movie-sort="rating" aria-pressed="false">По рейтингу</button>
+        </div>
+        <label class="movie-filter">
+          <span class="sr-only">Жанр</span>
+          <select id="movie-genre">
+            <option value="all">Все жанры</option>
+            {movieGenres.map((genre) => <option value={genre.toLowerCase()}>{genre}</option>)}
+          </select>
+        </label>
+        <span class="music-tools__src">Данные · TMDB</span>
+      </div>
+
       {showMovies && movies.sections.map((section) => (
         <div class="movie-block" data-movie-block={section.key} hidden={!!movieSection && movieSection !== section.key}>
           <div class="movie-block__head">
@@ -647,6 +676,9 @@ const genres = [
                 class="card movie-card"
                 data-movie={movie.id}
                 data-section={movie.section}
+                data-date-iso={movie.dateISO || ''}
+                data-rating={movie.ratingNum || ''}
+                data-genres={String(movie.genres || '').toLowerCase()}
                 data-hay={`${movie.title} ${movie.date} ${movie.overview} ${movie.genres}`.toLowerCase()}
               >
                 <a
@@ -655,11 +687,15 @@ const genres = [
                   data-movie-open={movie.id}
                   aria-label={`Открыть «${movie.title}»`}
                 >
-                  {movie.poster && (
+                  {movie.poster ? (
                     <>
                       <img class="movie-card__bg" src={movie.poster} alt="" aria-hidden="true" width="300" height="169" loading="lazy" decoding="async" />
                       <img class="movie-card__poster" src={movie.poster} alt={`${movie.title} — постер`} width="300" height="450" loading="lazy" decoding="async" />
                     </>
+                  ) : (
+                    <span class="movie-card__poster movie-card__poster--empty" aria-hidden="true">
+                      {String(movie.title || '?').trim().charAt(0).toUpperCase()}
+                    </span>
                   )}
                   {movie.rating && <span class="movie-card__rating">{movie.rating.replace(/^★\s*/, '')}</span>}
                 </a>
@@ -674,6 +710,11 @@ const genres = [
           </div>
         </div>
       ))}
+
+      <p class="movie-hub__src">
+        Постеры, рейтинги и описания —
+        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener nofollow">TMDB</a>.
+      </p>
     </section>
 
     </section>
@@ -799,7 +840,7 @@ const genres = [
       <div class="movie-detail">
         <div class="movie-detail__hero">
           <div class="movie-detail__poster" id="m-poster">
-            {movieData?.poster && (
+            {movieData?.poster ? (
               <img
                 src={movieData.poster}
                 alt={`${movieData.title} — постер`}
@@ -808,7 +849,11 @@ const genres = [
                 loading="eager"
                 decoding="async"
               />
-            )}
+            ) : movieData ? (
+              <span class="movie-detail__poster-empty" aria-hidden="true">
+                {String(movieData.title || '?').trim().charAt(0).toUpperCase()}
+              </span>
+            ) : null}
           </div>
           <div class="movie-detail__info">
             {movieData
@@ -825,6 +870,10 @@ const genres = [
             </div>
           </div>
         </div>
+        <p class="movie-detail__src">
+          Данные и постер —
+          <a href="https://www.themoviedb.org/" target="_blank" rel="noopener nofollow">TMDB</a>.
+        </p>
         <div class="article-body" id="m-body">
           {movieData?.trailer && (
             <>
@@ -884,6 +933,7 @@ const genres = [
     </figure>
     <div class="wall-viewer__foot">
       <span class="wall-viewer__res" id="wall-res"></span>
+      <a class="wall-viewer__src" id="wall-source" href="#" target="_blank" rel="noopener nofollow">Источник: Wallhaven</a>
       <a class="wall-viewer__btn" id="wall-download" href="#" download>Скачать</a>
     </div>
     <button class="wall-viewer__nav wall-viewer__nav--prev" id="wall-prev" type="button" aria-label="Предыдущие">‹</button>
@@ -977,10 +1027,354 @@ const genres = [
   {isMovieItem && <script type="application/json" id="app-movies" set:html={movieMeta} />}
 
   <script>
+    import { FALLBACK_ART } from '../data/fallback-art';
+
     // ClientRouter меняет только содержимое страницы, поэтому инициализацию
     // повторяем на каждый переход: для человека это приложение без
     // перезагрузок, для поисковика — обычный статический HTML.
     let bootCtrl: AbortController | null = null;
+
+    // ── общее состояние вне boot() ────────────────────────────────
+    // Модуль живёт между переходами, а разметка подменяется. Поэтому трек,
+    // громкость и очередь храним здесь: музыка не обрывается, а пульт после
+    // смены страницы просто заново привязывается к новым узлам.
+    const AUDIUS = {
+      app: 'One1Game',
+      base: 'https://api.audius.co/v1',
+      // Первая страница меньше: вкладка открывается быстрее, «ещё» добирает.
+      first: 24,
+      page: 40,
+      cacheTtl: 10 * 60 * 1000,
+    };
+
+    const fmtTime = (total: number) => {
+      const s = Math.max(0, Math.round(total));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    };
+
+    interface Track {
+      id: string;
+      title: string;
+      artist: string;
+      genre: string;
+      duration: number;
+      art: string;
+      plays: number;
+      date: string;
+      groups?: string[];
+    }
+
+    const VOLUME_KEY = 'one1game-music-volume';
+    const audio = new Audio();
+    audio.preload = 'none';
+    let playing = '';
+    let seeking = false;
+    let playerMeta: { title: string; artist: string; art: string } | null = null;
+    let playerQueue: Track[] = [];
+
+    try {
+      const raw = localStorage.getItem(VOLUME_KEY);
+      const saved = raw === null ? NaN : Number(raw);
+      audio.volume = Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0.9;
+    } catch {
+      audio.volume = 0.9;
+    }
+
+    interface PlayerUi {
+      root: HTMLElement;
+      art: HTMLElement;
+      title: HTMLElement;
+      artist: HTMLElement;
+      toggle: HTMLButtonElement;
+      progress: HTMLElement;
+      scrub: HTMLElement;
+      cur: HTMLElement;
+      dur: HTMLElement;
+      vol: HTMLInputElement;
+    }
+
+    let ui: PlayerUi | null = null;
+
+    function paintProgress() {
+      if (!ui) return;
+      const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+      const current = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+      const ratio = duration > 0 ? Math.min(1, current / duration) : 0;
+      ui.progress.style.width = `${ratio * 100}%`;
+      ui.cur.textContent = fmtTime(current);
+      ui.dur.textContent = duration > 0 ? fmtTime(duration) : '0:00';
+      ui.scrub.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+      ui.scrub.setAttribute('aria-valuetext', `${fmtTime(current)} из ${duration > 0 ? fmtTime(duration) : '0:00'}`);
+    }
+
+    function setPlayState(on: boolean) {
+      const ms = (navigator as any).mediaSession;
+      if (ms) ms.playbackState = playing ? (on ? 'playing' : 'paused') : 'none';
+      if (!ui) return;
+      ui.toggle.textContent = on ? '❚❚' : '▶';
+      ui.toggle.setAttribute('aria-label', on ? 'Пауза' : 'Продолжить');
+      const grid = document.getElementById('music-grid');
+      if (!grid) return;
+      for (const card of grid.querySelectorAll<HTMLElement>('[data-track]')) {
+        const active = card.dataset.id === playing;
+        card.classList.toggle('is-active', active);
+        const icon = card.querySelector<HTMLElement>('.track__icon');
+        if (icon) icon.textContent = active && on ? '❚❚' : '▶';
+      }
+    }
+
+    function paintMeta() {
+      if (!ui) return;
+      ui.title.textContent = playerMeta?.title || '';
+      ui.artist.textContent = playerMeta?.artist || '';
+      ui.art.replaceChildren();
+      const img = document.createElement('img');
+      img.src = playerMeta?.art || FALLBACK_ART;
+      img.alt = '';
+      img.addEventListener('error', () => { img.src = FALLBACK_ART; }, { once: true });
+      ui.art.appendChild(img);
+    }
+
+    function updateMediaSession() {
+      const ms = (navigator as any).mediaSession;
+      if (!ms) return;
+      try {
+        ms.metadata = playerMeta && typeof MediaMetadata !== 'undefined'
+          ? new MediaMetadata({
+              title: playerMeta.title,
+              artist: playerMeta.artist,
+              album: 'One1Game',
+              artwork: playerMeta.art ? [{ src: playerMeta.art, sizes: '480x480' }] : [],
+            })
+          : null;
+      } catch {
+        // Старый браузер без MediaMetadata — пульт системы просто не появится.
+      }
+    }
+
+    function startTrack(track: { id: string; title?: string; artist?: string; art?: string }) {
+      if (!track.id) return;
+      playing = track.id;
+      playerMeta = { title: track.title || '', artist: track.artist || '', art: track.art || '' };
+      if (ui) {
+        ui.root.hidden = false;
+        ui.progress.style.width = '0';
+        ui.cur.textContent = '0:00';
+        ui.dur.textContent = '0:00';
+        ui.scrub.setAttribute('aria-valuenow', '0');
+        paintMeta();
+      }
+      document.body.classList.add('has-player');
+      updateMediaSession();
+      // Кнопка пока «продолжить»: паузу нарисует событие play, когда поток
+      // действительно начнётся, а не сразу после клика.
+      setPlayState(false);
+
+      const id = track.id;
+      audio.src = `${AUDIUS.base}/tracks/${encodeURIComponent(id)}/stream?app_name=${encodeURIComponent(AUDIUS.app)}`;
+      audio.play().catch(() => {
+        if (playing !== id) return;
+        setPlayState(false);
+      });
+    }
+
+    function stopTrack() {
+      playing = '';
+      playerMeta = null;
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      if (ui) {
+        ui.root.hidden = true;
+        ui.progress.style.width = '0';
+        ui.cur.textContent = '0:00';
+        ui.dur.textContent = '0:00';
+        ui.scrub.setAttribute('aria-valuenow', '0');
+        ui.art.replaceChildren();
+      }
+      document.body.classList.remove('has-player');
+      setPlayState(false);
+      updateMediaSession();
+    }
+
+    function stepTrack(dir: number) {
+      const list = playerQueue;
+      if (!list.length) return;
+      let index = list.findIndex((track) => String(track.id) === playing);
+      if (index === -1) index = dir > 0 ? 0 : list.length - 1;
+      else index = (index + dir + list.length) % list.length;
+      const track = list[index];
+      if (!track) return;
+      startTrack({ id: String(track.id), title: track.title, artist: track.artist, art: track.art });
+    }
+
+    function playCard(card: HTMLElement) {
+      const id = card.dataset.id || '';
+      if (!id) return;
+      if (playing === id) {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+        return;
+      }
+      startTrack({
+        id,
+        title: card.dataset.title,
+        artist: card.dataset.artist,
+        art: card.dataset.art,
+      });
+    }
+
+    audio.addEventListener('play', () => setPlayState(true));
+    audio.addEventListener('pause', () => setPlayState(false));
+    audio.addEventListener('loadedmetadata', paintProgress);
+    audio.addEventListener('timeupdate', () => {
+      if (!seeking) paintProgress();
+    });
+    audio.addEventListener('error', () => {
+      if (!playing || !ui) return;
+      setPlayState(false);
+      ui.artist.textContent = 'Не удалось воспроизвести · попробуйте другой трек';
+    });
+    audio.addEventListener('ended', () => {
+      if (playerQueue.length > 1) stepTrack(1);
+      else {
+        setPlayState(false);
+        if (ui) ui.progress.style.width = '0';
+      }
+    });
+
+    // Системный пульт: наушники, экран блокировки, медиа-клавиши.
+    {
+      const ms = (navigator as any).mediaSession;
+      if (ms) {
+        const bind = (action: string, handler: (details?: any) => void) => {
+          try {
+            ms.setActionHandler(action, handler);
+          } catch {
+            // Экшен не поддерживается в этом браузере.
+          }
+        };
+        bind('play', () => { if (playing) audio.play().catch(() => {}); });
+        bind('pause', () => audio.pause());
+        bind('previoustrack', () => stepTrack(-1));
+        bind('nexttrack', () => stepTrack(1));
+        bind('seekto', (details) => {
+          if (details && typeof details.seekTime === 'number') audio.currentTime = details.seekTime;
+        });
+      }
+    }
+
+    // Привязка пульта к разметке текущей страницы. Вызывается из boot()
+    // после каждого перехода: сами обработчики живут вместе с DOM.
+    function bindPlayer(signal: AbortSignal) {
+      const root = document.getElementById('player') as HTMLElement | null;
+      if (!root) return;
+      ui = {
+        root,
+        art: document.getElementById('p-art') as HTMLElement,
+        title: document.getElementById('p-title') as HTMLElement,
+        artist: document.getElementById('p-artist') as HTMLElement,
+        toggle: document.getElementById('p-toggle') as HTMLButtonElement,
+        progress: document.getElementById('p-progress') as HTMLElement,
+        scrub: document.getElementById('p-scrub') as HTMLElement,
+        cur: document.getElementById('p-cur') as HTMLElement,
+        dur: document.getElementById('p-dur') as HTMLElement,
+        vol: document.getElementById('p-vol') as HTMLInputElement,
+      };
+      ui.vol.value = String(audio.volume);
+      seeking = false;
+
+      // Трек мог играть до перехода — возвращаем пульт в актуальном виде.
+      root.hidden = !playing;
+      document.body.classList.toggle('has-player', !!playing);
+      if (playing) {
+        paintMeta();
+        paintPlayStateFromAudio();
+        paintProgress();
+      }
+
+      const grid = document.getElementById('music-grid');
+      if (!playerQueue.length && grid) {
+        playerQueue = Array.from(grid.querySelectorAll<HTMLElement>('[data-track]'))
+          .map((card) => ({
+            id: card.dataset.id || '',
+            title: card.dataset.title || '',
+            artist: card.dataset.artist || '',
+            genre: '',
+            duration: 0,
+            art: card.dataset.art || '',
+            plays: 0,
+            date: '',
+          }))
+          .filter((track) => track.id);
+      }
+
+      grid?.addEventListener('click', (e) => {
+        const card = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-track]');
+        if (card) playCard(card);
+      }, { signal });
+
+      const seekTo = (clientX: number) => {
+        const duration = audio.duration;
+        if (!Number.isFinite(duration) || duration <= 0 || !ui) return;
+        const rect = ui.scrub.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * duration;
+        paintProgress();
+      };
+
+      ui.scrub.addEventListener('pointerdown', (e) => {
+        if (!audio.duration) return;
+        seeking = true;
+        ui?.scrub.setPointerCapture(e.pointerId);
+        seekTo(e.clientX);
+      }, { signal });
+      ui.scrub.addEventListener('pointermove', (e) => {
+        if (seeking) seekTo(e.clientX);
+      }, { signal });
+      ui.scrub.addEventListener('pointerup', () => { seeking = false; }, { signal });
+      ui.scrub.addEventListener('pointercancel', () => { seeking = false; }, { signal });
+      ui.scrub.addEventListener('keydown', (e) => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+          paintProgress();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          audio.currentTime = Math.max(0, audio.currentTime - 5);
+          paintProgress();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          audio.currentTime = 0;
+          paintProgress();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          audio.currentTime = audio.duration;
+          paintProgress();
+        }
+      }, { signal });
+
+      ui.toggle.addEventListener('click', () => {
+        if (!playing) return;
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      }, { signal });
+      document.getElementById('p-prev')?.addEventListener('click', () => stepTrack(-1), { signal });
+      document.getElementById('p-next')?.addEventListener('click', () => stepTrack(1), { signal });
+      document.getElementById('p-close')?.addEventListener('click', stopTrack, { signal });
+
+      ui.vol.addEventListener('input', () => {
+        audio.volume = Number(ui?.vol.value);
+        try {
+          localStorage.setItem(VOLUME_KEY, ui?.vol.value || '0.9');
+        } catch {}
+      }, { signal });
+    }
+
+    function paintPlayStateFromAudio() {
+      setPlayState(!audio.paused);
+    }
 
     function boot() {
       bootCtrl?.abort();
@@ -1022,6 +1416,8 @@ const genres = [
     const movieGrid = document.getElementById('movie-grid') as HTMLElement;
     const movieBlocks = Array.from(document.querySelectorAll<HTMLElement>('[data-movie-block]'));
     const movieCards = Array.from(document.querySelectorAll<HTMLElement>('[data-movie]'));
+    const movieSorts = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-movie-sort]'));
+    const movieGenre = document.getElementById('movie-genre') as HTMLSelectElement | null;
     const movieReader = document.getElementById('movie-reader') as HTMLElement;
     const movieBack = document.getElementById('movie-back') as HTMLButtonElement;
     const mCat = document.getElementById('m-cat') as HTMLElement;
@@ -1125,40 +1521,8 @@ const genres = [
 
     // ── музыка: Audius API ────────────────────────────────────────
     // Документация: https://docs.audius.org/developers/api
-    // app_name обязателен в каждом запросе. Тренды и новинки — отдельные
-    // эндпоинты с limit/offset, поиск идёт по всей базе с sort_method.
-    const AUDIUS = {
-      app: 'One1Game',
-      base: 'https://api.audius.co/v1',
-      // Первая страница меньше: вкладка открывается быстрее, «ещё» добирает.
-      first: 24,
-      page: 40,
-      cacheTtl: 10 * 60 * 1000,
-    };
-
-    // Заглушка вместо битой обложки: узлы-валидаторы Audius иногда
-    // отдают 403 или обрывают соединение — карточка не должна пустовать.
-    const FALLBACK_ART = 'data:image/svg+xml,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480">' +
-      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#1a2433"/><stop offset="1" stop-color="#0a0f16"/></linearGradient></defs>' +
-      '<rect width="480" height="480" fill="url(#g)"/>' +
-      '<path d="M200 330V190l120-28v140a44 44 0 1 1-24-39V188l-72 17v125a44 44 0 1 1-24-39z" fill="#7dff9b" opacity=".7"/>' +
-      '</svg>'
-    );
-
-    interface Track {
-      id: string;
-      title: string;
-      artist: string;
-      genre: string;
-      duration: number;
-      art: string;
-      plays: number;
-      date: string;
-      groups?: string[];
-    }
-
+    // AUDIUS, Track и FALLBACK_ART объявлены выше: они нужны и плееру,
+    // который переживает переходы между страницами.
     const musicState = {
       genre: 'all',
       sort: 'trending' as 'trending' | 'popular' | 'new',
@@ -1177,13 +1541,10 @@ const genres = [
     let navCat = 'all';
     let oboiCat = 'all';
     let movieCat = 'all';
+    let movieSort: 'date' | 'rating' = 'date';
+    let movieGenreFilter = 'all';
     let movieCurrent = '';
     let current = '';
-
-    const fmtTime = (total: number) => {
-      const s = Math.max(0, Math.round(total));
-      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    };
 
     const chipsOf = (m: Mode) => Array.from(chipRows[m].querySelectorAll<HTMLButtonElement>('.chip'));
 
@@ -1377,7 +1738,8 @@ const genres = [
       size?: number;
     }
 
-    const WALL_API = 'https://one1game.org/api/wallhaven';
+    // Прокси своего домена: без CORS и без привязки к продакшен-хосту.
+    const WALL_API = '/api/wallhaven';
     const OBOI_CACHE = 'oboi-items-v1';
     // Ответы API кэшируем на 10 минут: возврат на тот же раздел не тратит
     // лимит Wallhaven (45 запросов в минуту на IP прокси).
@@ -1396,6 +1758,7 @@ const genres = [
     const wallPrev = document.getElementById('wall-prev') as HTMLButtonElement;
     const wallNext = document.getElementById('wall-next') as HTMLButtonElement;
     const wallClose = document.getElementById('wall-close') as HTMLButtonElement;
+    const wallSource = document.getElementById('wall-source') as HTMLAnchorElement;
 
     type WallSort = 'favorites' | 'toplist' | 'date_added' | 'random';
 
@@ -1860,21 +2223,51 @@ const genres = [
       }
     }
 
+    function syncMovieSorts() {
+      for (const btn of movieSorts) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.movieSort === movieSort));
+      }
+    }
+
+    function sortMovieCards() {
+      for (const gridEl of document.querySelectorAll<HTMLElement>('.movie-grid')) {
+        const block = gridEl.closest<HTMLElement>('[data-movie-block]');
+        const upcoming = block?.dataset.movieBlock === 'upcoming';
+        const items = Array.from(gridEl.querySelectorAll<HTMLElement>('[data-movie]'));
+        items.sort((a, b) => {
+          if (movieSort === 'rating') {
+            return Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0);
+          }
+          const cmp = String(a.dataset.dateIso || '').localeCompare(String(b.dataset.dateIso || ''));
+          // Ближайшие премьеры — сверху, вышедшие — от новых к старым.
+          return upcoming ? cmp : -cmp;
+        });
+        for (const card of items) gridEl.appendChild(card);
+      }
+    }
+
     function applyMovies(save = true) {
       const q = input.value.trim().toLowerCase();
       let shown = 0;
       for (const card of movieCards) {
         const okCat = movieCat === 'all' || card.dataset.section === movieCat;
         const okText = !q || (card.dataset.hay || '').includes(q);
-        const ok = okCat && okText;
+        const okGenre = movieGenreFilter === 'all'
+          || (card.dataset.genres || '').split(',').map((genre) => genre.trim()).includes(movieGenreFilter);
+        const ok = okCat && okText && okGenre;
         card.hidden = !ok;
         if (ok) shown++;
       }
+      sortMovieCards();
       for (const block of movieBlocks) {
-        block.hidden = !block.querySelector<HTMLElement>('[data-movie]:not([hidden])');
+        const inBlock = Array.from(block.querySelectorAll<HTMLElement>('[data-movie]'));
+        const visible = inBlock.filter((card) => !card.hidden).length;
+        const count = block.querySelector<HTMLElement>('.movie-block__count');
+        if (count) count.textContent = visible === inBlock.length ? String(inBlock.length) : `${visible} из ${inBlock.length}`;
+        block.hidden = visible === 0;
       }
       clear.hidden = !q;
-      status.textContent = q || movieCat !== 'all'
+      status.textContent = q || movieCat !== 'all' || movieGenreFilter !== 'all'
         ? `Найдено ${shown} из ${movieCards.length}`
         : `${movieCards.length} экранизаций`;
       empty.hidden = shown !== 0;
@@ -1888,15 +2281,30 @@ const genres = [
       if (movieReader.hidden) scrollTop();
     }
 
+    for (const btn of movieSorts) {
+      btn.addEventListener('click', () => {
+        const value = btn.dataset.movieSort;
+        if (value !== 'date' && value !== 'rating') return;
+        movieSort = value;
+        syncMovieSorts();
+        applyMovies();
+      }, { signal });
+    }
+    movieGenre?.addEventListener('change', () => {
+      movieGenreFilter = movieGenre.value || 'all';
+      applyMovies();
+    }, { signal });
+
     function paintMovieHero(data: any) {
       mCat.textContent = data.section === 'upcoming' ? 'Скоро на экранах' : 'Фильм по игре';
       mMeta.textContent = data.date || '';
       mTitle.textContent = data.title || '';
       mTagline.textContent = data.tagline || '';
       mTagline.hidden = !data.tagline;
+      const initial = escText(String(data.title || '?').trim().charAt(0).toUpperCase());
       mPoster.innerHTML = data.poster
         ? `<img src="${escText(data.poster)}" alt="${escText(data.title)} — постер" width="500" height="750" loading="eager" decoding="async">`
-        : '';
+        : `<span class="movie-detail__poster-empty" aria-hidden="true">${initial}</span>`;
       mFacts.innerHTML = (data.facts || [])
         .map((fact: string) => {
           const idx = fact.indexOf(':');
@@ -1949,7 +2357,7 @@ const genres = [
       mTagline.hidden = true;
       mPoster.innerHTML = poster
         ? `<img src="${escText(poster)}" alt="${escText(title)} — постер" width="300" height="450" loading="eager" decoding="async">`
-        : '';
+        : `<span class="movie-detail__poster-empty" aria-hidden="true">${escText(String(title || '?').trim().charAt(0).toUpperCase())}</span>`;
       mFacts.innerHTML = '';
       mBody.innerHTML = '<p class="movie-loading">Загрузка…</p>';
       document.title = `${title} — One1Game`;
@@ -2010,31 +2418,34 @@ const genres = [
       setMovieCat(chip.dataset.cat || 'all');
     });
 
-    // Просмотр: сначала превью, затем оригинал — переход без белого экрана.
+    // Просмотр: в полноэкранном окне только превью (~1280 px), а оригинал
+    // на 4K весит до 15 МБ и качается лишь кнопкой «Скачать».
     function paintWall() {
       const wall = wallList[wallIndex];
       if (!wall) return;
       const res = wall.res.replace('x', '×');
       wallImg.alt = `Обои ${res}`;
+      if (wall.w) wallImg.width = wall.w;
+      if (wall.h) wallImg.height = wall.h;
       wallImg.src = wall.thumb;
-      const full = new Image();
-      full.addEventListener('load', () => {
-        if (wallList[wallIndex] === wall) wallImg.src = wall.full;
-      }, { once: true });
-      full.src = wall.full;
       wallCount.textContent = `${wallIndex + 1} / ${wallList.length}`;
       wallRes.textContent = res;
       wallDownload.href = `${base}/download?url=${encodeURIComponent(wall.full)}`;
       wallDownload.dataset.full = wall.full;
       wallDownload.dataset.id = wall.id;
+      wallSource.href = wall.page || `https://wallhaven.cc/w/${encodeURIComponent(wall.id)}`;
     }
+
+    let wallReturnFocus: HTMLElement | null = null;
 
     function openWall(index: number) {
       if (!wallList.length) return;
       wallIndex = (index + wallList.length) % wallList.length;
+      if (wallViewer.hidden) wallReturnFocus = document.activeElement as HTMLElement | null;
       wallViewer.hidden = false;
       document.body.classList.add('is-viewing-wall');
       paintWall();
+      wallClose.focus();
     }
 
     function closeWall() {
@@ -2042,6 +2453,10 @@ const genres = [
       document.body.classList.remove('is-viewing-wall');
       wallImg.removeAttribute('src');
       wallIndex = -1;
+      if (wallReturnFocus?.isConnected) {
+        wallReturnFocus.focus();
+        wallReturnFocus = null;
+      }
     }
 
     function stepWall(delta: number) {
@@ -2218,6 +2633,9 @@ const genres = [
         frag.appendChild(trackCard(track));
       }
       musicGrid.appendChild(frag);
+      // Очередь плеера — та же выдача: следующий/предыдущий работают и после
+      // перехода на другую страницу, и при смене жанра.
+      playerQueue = musicState.items;
     }
 
     function renderMusic(save = true) {
@@ -2451,12 +2869,21 @@ const genres = [
     }
 
     // Снимок каталога нужен только как страховка: сеть/Audius недоступны.
+    // В снимке треки собраны по восьми группам, поэтому каждый жанр Audius
+    // приводим к ближайшей группе — иначе редкий жанр остался бы пустым.
     const GENRE_KEYS: Record<string, string> = {
-      'Lo-Fi': 'lofi',
-      Electronic: 'electronic',
-      'Hip-Hop/Rap': 'hip-hop',
-      Rock: 'rock',
-      Ambient: 'chill',
+      'Lo-Fi': 'lofi', Electronic: 'electronic', 'Hip-Hop/Rap': 'hip-hop', Rock: 'rock', Ambient: 'chill',
+      Pop: 'electronic', House: 'electronic', Techno: 'electronic', Trap: 'hip-hop',
+      'Drum & Bass': 'electronic', Dubstep: 'electronic', 'R&B/Soul': 'chill', Jazz: 'chill',
+      Classical: 'chill', Reggae: 'chill', Latin: 'chill', Metal: 'rock', Alternative: 'rock',
+      Punk: 'rock', Folk: 'chill', Acoustic: 'chill', Funk: 'electronic', Blues: 'chill',
+      Country: 'chill', World: 'chill', Soundtrack: 'gaming', Experimental: 'electronic',
+      Downtempo: 'lofi', Trance: 'electronic', Hardstyle: 'electronic', Hyperpop: 'electronic',
+      Vaporwave: 'lofi', Disco: 'electronic', Electro: 'electronic', Jungle: 'electronic',
+      'Glitch Hop': 'electronic', 'Future Bass': 'electronic', Moombahton: 'electronic',
+      Dancehall: 'chill', 'Deep House': 'electronic', 'Tech House': 'electronic',
+      'Progressive House': 'electronic', 'Future House': 'electronic', 'Tropical House': 'chill',
+      'Jersey Club': 'electronic',
     };
 
     async function loadFallback(q: string, signal?: AbortSignal) {
@@ -2466,7 +2893,6 @@ const genres = [
         if (!res.ok) throw new Error(String(res.status));
         const data = await res.json();
         if (signal?.aborted) return;
-        const key = GENRE_KEYS[musicState.genre];
 
         let list: Track[] = (data.tracks || []).map((raw: any) => ({
           id: String(raw.id || ''),
@@ -2481,8 +2907,11 @@ const genres = [
         })).filter((track: Track) => track.id);
 
         if (musicState.genre !== 'all') {
-          list = list.filter((track) => track.genre.toLowerCase() === musicState.genre.toLowerCase()
+          const key = GENRE_KEYS[musicState.genre];
+          const filtered = list.filter((track) => track.genre.toLowerCase() === musicState.genre.toLowerCase()
             || (key ? (track.groups || []).includes(key) : false));
+          // Жанра нет в снимке — лучше показать весь кэш, чем пустую вкладку.
+          if (filtered.length) list = filtered;
         }
         if (q) {
           const needle = q.toLowerCase();
@@ -2740,203 +3169,9 @@ const genres = [
     });
 
     // ── плеер ─────────────────────────────────────────────────────
-    // Полный трек не кладём в приложение: Audius отдаёт поток по id.
-    const player = document.getElementById('player') as HTMLElement;
-    const pArt = document.getElementById('p-art') as HTMLElement;
-    const pTitle = document.getElementById('p-title') as HTMLElement;
-    const pArtist = document.getElementById('p-artist') as HTMLElement;
-    const pToggle = document.getElementById('p-toggle') as HTMLButtonElement;
-    const pClose = document.getElementById('p-close') as HTMLButtonElement;
-    const pPrev = document.getElementById('p-prev') as HTMLButtonElement;
-    const pNext = document.getElementById('p-next') as HTMLButtonElement;
-    const pProgress = document.getElementById('p-progress') as HTMLElement;
-    const pScrub = document.getElementById('p-scrub') as HTMLElement;
-    const pCur = document.getElementById('p-cur') as HTMLElement;
-    const pDur = document.getElementById('p-dur') as HTMLElement;
-    const pVol = document.getElementById('p-vol') as HTMLInputElement;
-    const audio = new Audio();
-    audio.preload = 'none';
-    let playing = '';
-    let seeking = false;
-
-    const VOLUME_KEY = 'one1game-music-volume';
-    try {
-      const saved = Number(localStorage.getItem(VOLUME_KEY));
-      audio.volume = Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0.9;
-    } catch {
-      audio.volume = 0.9;
-    }
-    pVol.value = String(audio.volume);
-
-    function paintProgress() {
-      const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-      const current = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
-      const ratio = duration > 0 ? Math.min(1, current / duration) : 0;
-      pProgress.style.width = `${ratio * 100}%`;
-      pCur.textContent = fmtTime(current);
-      pDur.textContent = duration > 0 ? fmtTime(duration) : '0:00';
-      pScrub.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
-      pScrub.setAttribute('aria-valuetext', `${fmtTime(current)} из ${duration > 0 ? fmtTime(duration) : '0:00'}`);
-    }
-
-    function setPlayState(on: boolean) {
-      pToggle.textContent = on ? '❚❚' : '▶';
-      pToggle.setAttribute('aria-label', on ? 'Пауза' : 'Продолжить');
-      for (const card of musicGrid.querySelectorAll<HTMLElement>('[data-track]')) {
-        const active = card.dataset.id === playing;
-        card.classList.toggle('is-active', active);
-        const icon = card.querySelector<HTMLElement>('.track__icon');
-        if (icon) icon.textContent = active && on ? '❚❚' : '▶';
-      }
-    }
-
-    function stopTrack() {
-      playing = '';
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-      pProgress.style.width = '0';
-      pCur.textContent = '0:00';
-      pDur.textContent = '0:00';
-      pScrub.setAttribute('aria-valuenow', '0');
-      player.hidden = true;
-      document.body.classList.remove('has-player');
-      setPlayState(false);
-    }
-
-    function startTrack(track: { id: string; title?: string; artist?: string; art?: string }) {
-      if (!track.id) return;
-
-      playing = track.id;
-      audio.src = `${AUDIUS.base}/tracks/${encodeURIComponent(track.id)}/stream?app_name=${encodeURIComponent(AUDIUS.app)}`;
-      audio.play().catch(() => {});
-
-      pTitle.textContent = track.title || '';
-      pArtist.textContent = track.artist || '';
-      pArt.textContent = '';
-      if (track.art) {
-        const img = document.createElement('img');
-        img.src = track.art;
-        img.alt = '';
-        img.addEventListener('error', () => { img.src = FALLBACK_ART; }, { once: true });
-        pArt.appendChild(img);
-      }
-      pProgress.style.width = '0';
-      pCur.textContent = '0:00';
-      pDur.textContent = '0:00';
-      player.hidden = false;
-      document.body.classList.add('has-player');
-      setPlayState(true);
-    }
-
-    function playCard(card: HTMLElement) {
-      const id = card.dataset.id || '';
-      if (!id) return;
-      if (playing === id) {
-        if (audio.paused) audio.play().catch(() => {});
-        else audio.pause();
-        return;
-      }
-      startTrack({
-        id,
-        title: card.dataset.title,
-        artist: card.dataset.artist,
-        art: card.dataset.art,
-      });
-    }
-
-    function currentTrackIndex() {
-      return musicState.items.findIndex((track) => String(track.id) === playing);
-    }
-
-    // Переключение по загруженному списку: с последнего — на первый и обратно.
-    function stepTrack(dir: number) {
-      const list = musicState.items;
-      if (!list.length) return;
-      let index = currentTrackIndex();
-      if (index === -1) index = dir > 0 ? 0 : list.length - 1;
-      else index = (index + dir + list.length) % list.length;
-      const track = list[index];
-      if (!track) return;
-      startTrack({ id: String(track.id), title: track.title, artist: track.artist, art: track.art });
-    }
-
-    musicGrid.addEventListener('click', (e) => {
-      const card = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-track]');
-      if (card) playCard(card);
-    });
-
-    pToggle.addEventListener('click', () => {
-      if (!playing) return;
-      if (audio.paused) audio.play().catch(() => {});
-      else audio.pause();
-    });
-    pPrev.addEventListener('click', () => stepTrack(-1));
-    pNext.addEventListener('click', () => stepTrack(1));
-    pClose.addEventListener('click', stopTrack);
-
-    // Перемотка: клик и перетаскивание по полоске, стрелки на клавиатуре.
-    function seekTo(clientX: number) {
-      const duration = audio.duration;
-      if (!Number.isFinite(duration) || duration <= 0) return;
-      const rect = pScrub.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-      audio.currentTime = ratio * duration;
-      paintProgress();
-    }
-
-    pScrub.addEventListener('pointerdown', (e) => {
-      if (!audio.duration) return;
-      seeking = true;
-      pScrub.setPointerCapture(e.pointerId);
-      seekTo(e.clientX);
-    });
-    pScrub.addEventListener('pointermove', (e) => {
-      if (seeking) seekTo(e.clientX);
-    });
-    pScrub.addEventListener('pointerup', () => { seeking = false; });
-    pScrub.addEventListener('pointercancel', () => { seeking = false; });
-    pScrub.addEventListener('keydown', (e) => {
-      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
-        paintProgress();
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        audio.currentTime = Math.max(0, audio.currentTime - 5);
-        paintProgress();
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        audio.currentTime = 0;
-        paintProgress();
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        audio.currentTime = audio.duration;
-        paintProgress();
-      }
-    });
-
-    pVol.addEventListener('input', () => {
-      audio.volume = Number(pVol.value);
-      try {
-        localStorage.setItem(VOLUME_KEY, pVol.value);
-      } catch {}
-    });
-
-    audio.addEventListener('play', () => setPlayState(true));
-    audio.addEventListener('pause', () => setPlayState(false));
-    audio.addEventListener('loadedmetadata', paintProgress);
-    audio.addEventListener('timeupdate', () => {
-      if (!seeking) paintProgress();
-    });
-    audio.addEventListener('ended', () => {
-      if (musicState.items.length > 1 && currentTrackIndex() !== -1) stepTrack(1);
-      else {
-        setPlayState(false);
-        pProgress.style.width = '0';
-      }
-    });
+    // audio и очередь живут в модуле выше — здесь только заново привязываем
+    // пульт к разметке после перехода и возвращаем состояние трека.
+    bindPlayer(signal);
 
     // ── загрузка тел материалов ────────────────────────────────────
     // Один файл на материал: при старте тянем только индекс, тело —
@@ -3162,6 +3397,23 @@ const genres = [
           e.preventDefault();
           closeWall();
           return;
+        }
+        // Фокус не должен уходить на страницу под полноэкранным просмотром.
+        if (e.key === 'Tab') {
+          const focusable = Array.from(
+            wallViewer.querySelectorAll<HTMLElement>('button, a[href], [tabindex]:not([tabindex="-1"])'),
+          ).filter((node) => node.offsetParent !== null && !node.hasAttribute('disabled'));
+          if (focusable.length) {
+            const first = focusable[0];
+            const lastEl = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              lastEl.focus();
+            } else if (!e.shiftKey && document.activeElement === lastEl) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
         }
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
           e.preventDefault();

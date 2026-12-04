@@ -1,6 +1,5 @@
 ---
 import AppShell from '../../components/AppShell.astro';
-import oboi from '../../data/oboi.json';
 import archive from '../../../public/oboi.json';
 
 const site = 'https://one1game.org';
@@ -8,7 +7,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = `${site}${base}/oboi/`;
 const walls = (archive.items.all || []).slice(0, 24);
 const description =
-  `Обои для рабочего стола и телефона: игры, неон, киберпанк, аниме, тёмные и минималистичные. ${oboi.total.toLocaleString('ru-RU')} изображений в 4K и Full HD — скачивание в один клик.`;
+  'Обои для рабочего стола и телефона: игры, неон, киберпанк, аниме, тёмные и минималистичные. Тысячи изображений в 4K и Full HD — скачивание в один клик.';
 
 const jsonLd = [
   {
