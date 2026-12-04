@@ -2,6 +2,18 @@
   "ok": true,
   "items": [
     {
+      "videoId": "TYUyeKzJ2Ek",
+      "title": "паУзЫ и потеря тачки #sod2 #зомби",
+      "publishedAt": "2026-12-03T12:55:49+00:00",
+      "thumbnail": "https://i1.ytimg.com/vi/TYUyeKzJ2Ek/hqdefault.jpg"
+    },
+    {
+      "videoId": "SG6kRgy_fJ8",
+      "title": "Забыл снять паузу и потерял тачку в State of Decay 2",
+      "publishedAt": "2026-12-03T11:00:21+00:00",
+      "thumbnail": "https://i4.ytimg.com/vi/SG6kRgy_fJ8/hqdefault.jpg"
+    },
+    {
       "videoId": "Kz4tIdU5HPg",
       "title": "С чего начинается королевство в Majesty 2",
       "publishedAt": "2026-12-01T15:00:15+00:00",
@@ -24,18 +36,6 @@
       "title": "кузнец спамит #majesty2",
       "publishedAt": "2026-11-27T08:28:45+00:00",
       "thumbnail": "https://i1.ytimg.com/vi/0gVxvoIIB_Y/hqdefault.jpg"
-    },
-    {
-      "videoId": "68PWhIZ9DaI",
-      "title": "бомбит #majesty2 #стратегии",
-      "publishedAt": "2026-11-26T14:47:37+00:00",
-      "thumbnail": "https://i3.ytimg.com/vi/68PWhIZ9DaI/hqdefault.jpg"
-    },
-    {
-      "videoId": "qoerMEJ-N_4",
-      "title": "Потратил всю казну на одного героя: Majesty 2",
-      "publishedAt": "2026-11-26T14:26:26+00:00",
-      "thumbnail": "https://i2.ytimg.com/vi/qoerMEJ-N_4/hqdefault.jpg"
     }
   ]
 }
