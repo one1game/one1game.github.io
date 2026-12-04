@@ -3088,6 +3088,9 @@ const genres = [
       musicState.genre = chip.dataset.cat || 'all';
       syncMusicChips();
       loadMusic(true);
+      // Док всегда на экране: жанр могли выбрать с середины длинного списка,
+      // а новая выдача должна открыться с начала.
+      scrollTop();
     });
 
     chipRows.nav.addEventListener('click', (e) => {
@@ -3640,6 +3643,9 @@ const genres = [
       const ctx = canvas?.getContext('2d');
       if (!canvas || !header || !ctx) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // На телефонах декоративные частицы под липкой шапкой только греют
+      // батарею и мешают скроллу — оставляем спокойный фон.
+      if (window.matchMedia('(pointer: coarse)').matches) return;
 
       let width = 0;
       let height = 0;

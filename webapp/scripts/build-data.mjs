@@ -173,6 +173,13 @@ function extractBody(slug) {
     body = body.slice(0, last) + body.slice(last + '</div>'.length);
   }
 
+  // Широкие таблицы на телефоне обрезались бы по краю: оборачиваем каждую
+  // таблицу без готовой обёртки в прокручиваемый .table-wrap.
+  body = body.replace(
+    /(<div class="table-wrap">\s*<table\b[\s\S]*?<\/table>\s*<\/div>)|(<table\b[\s\S]*?<\/table>)/gi,
+    (all, wrapped, bare) => wrapped || `<div class="table-wrap">${bare}</div>`,
+  );
+
   return (sprite + body.replace(/\n{3,}/g, '\n\n').trim()).trim();
 }
 
