@@ -235,15 +235,15 @@ function appLinks(html, appSlugs) {
     } else if (clean === '/archive' || clean === '/archive.html') {
       target = '/app/';
     } else if (clean === '/skidki-na-igry' || clean === '/skidki-na-igry.html') {
-      target = '/app/nav/deals/';
+      target = '/app/nav/?cat=deals';
     } else if (clean === '/vo-chto-poigrat' || clean === '/vo-chto-poigrat.html') {
-      target = '/app/nav/random/';
+      target = '/app/nav/?cat=random';
     } else if (clean === '/triad-duel' || clean === '/triad-duel.html') {
       target = '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
     } else if (clean === '/go') {
       target = '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
     } else if (/^\/(?:igry-dlya-[^/]+|igry-bez-videokarty|besplatnye-igry-dlya-slabyh-pk|kooperativnye-igry-dlya-slabyh-pk|gonochnye-igry-dlya-slabyh-noutbukov|rpg-igry-dlya-slabyh-noutbukov|shuter-igry-dlya-slabyh-noutbukov|potyanet-li-[^/]+)(?:\.html)?$/.test(clean)) {
-      target = '/app/nav/lowend/';
+      target = '/app/nav/?cat=lowend';
     } else {
       const category = clean.match(/^\/category\/([^/]+)$/);
       if (category && LEGACY_CATEGORIES[category[1]]) {

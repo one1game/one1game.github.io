@@ -1,40 +1,9 @@
-User-agent: *
-Allow: /
-
-# Поисковые роботы
-User-agent: YandexBot
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-# ИИ-краулеры (GEO/AEO): контент можно индексировать и цитировать.
-# Отдельные правила ниже — для наглядности: директива User-agent: * уже всё разрешает.
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
 # Единственная публичная версия сайта — приложение /app/.
 # Всё остальное закрыто на уровне Cloudflare Pages Functions
-# (functions/_middleware.js): любой старый адрес отдаёт 301 на /app/,
-# поэтому робот видит постоянный редирект, а не старую страницу.
-# Карта сайта одна: прямой список URL в корне. /app/sitemap.xml остаётся
-# доступным, но в robots не дублируется — меньше поводов для ошибок обхода.
+# (functions/_middleware.js): старый адрес отдаёт 301 на /app/.
+# Витрина мини-игр /go/ живёт для людей, но в поиске ей не место.
+User-agent: *
+Allow: /
+Disallow: /go
+
 Sitemap: https://one1game.org/sitemap.xml

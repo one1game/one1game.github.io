@@ -8,8 +8,9 @@ import oboi from '../data/oboi.json';
 import movies from '../data/movies.json';
 import { historyByDay } from '../data/gaming-history';
 import { FALLBACK_ART } from '../data/fallback-art';
+import { BROWSER_GAMES, BROWSER_GAME_FILTERS } from '../data/games';
 
-type Mode = 'news' | 'music' | 'nav' | 'oboi' | 'movie';
+type Mode = 'news' | 'music' | 'nav' | 'oboi' | 'movie' | 'games';
 
 interface Props {
   mode?: Mode;
@@ -55,6 +56,7 @@ const showMusic = variant === 'app' || (variant === 'section' && mode === 'music
 const showNav = variant === 'app' || (variant === 'section' && mode === 'nav');
 const showOboi = variant === 'app' || (variant === 'section' && mode === 'oboi');
 const showMovies = variant === 'app' || (variant === 'section' && mode === 'movie');
+const showGames = variant === 'app' || (variant === 'section' && mode === 'games');
 
 const catLabel = oboi.categories.find((c) => c.key === cat)?.label || cat;
 const navKey = ['giveaways', 'deals', 'lowend', 'random'].includes(cat) ? cat : '';
@@ -72,7 +74,9 @@ const h1 = postData
           ? cat && cat !== 'all' ? `Обои: ${catLabel}` : 'Обои для рабочего стола и телефона'
           : mode === 'movie'
             ? 'Фильмы по играм: экранизации и новинки'
-            : 'One1Game — новости игр, гайды, обзоры и обои';
+            : mode === 'games'
+              ? 'Браузерные игры — играть онлайн без установки'
+              : 'One1Game — новости игр, гайды, обзоры и обои';
 
 const catalogMeta = JSON.stringify(
   items.map(({ slug, title, excerpt, category, date, read, image }) => ({
@@ -129,7 +133,9 @@ const listTitle =
         ? 'Обои и подборки'
         : mode === 'movie'
           ? 'Фильмы по играм'
-          : 'Свежие материалы';
+          : mode === 'games'
+            ? 'Браузерные игры'
+            : 'Свежие материалы';
 
 const plural = (n: number, one: string, few: string, many: string) => {
   const m10 = n % 10;
@@ -331,6 +337,10 @@ const genres = [
         <svg class="mode__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.6"/><path d="M8 5v14M16 5v14M3.5 9.7h4.5M3.5 14.3h4.5M16 9.7h4.5M16 14.3h4.5"/></svg>
         <span class="mode__label">Фильмы по играм</span>
       </a>
+      <a class="mode" href={`${base}/games/`} data-mode="games" aria-label="Браузерные игры" aria-pressed={String(mode === 'games')} aria-current={mode === 'games' ? 'page' : undefined}>
+        <svg class="mode__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="7.2" width="18.4" height="10" rx="4.4"/><path d="M7.4 10.4v4M5.4 12.4h4"/><circle cx="16.1" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.6" r="1" fill="currentColor" stroke="none"/></svg>
+        <span class="mode__label">Браузерные игры</span>
+      </a>
     </div>
   </nav>
 
@@ -340,7 +350,7 @@ const genres = [
     <div class="list-head">
       <h2 class="list-head__title">{listTitle}</h2>
       <span class="list-head__line" aria-hidden="true"></span>
-      <p class="status" id="status" aria-live="polite">{stats.total} материалов</p>
+      <p class="status" id="status" aria-live="polite">{mode === 'games' ? `${BROWSER_GAMES.length} ${plural(BROWSER_GAMES.length, 'игра', 'игры', 'игр')}` : `${stats.total} материалов`}</p>
     </div>
 
     <!-- Сортировка музыки: тренды недели, всё время, свежие загрузки. -->
@@ -717,6 +727,41 @@ const genres = [
       </p>
     </section>
 
+    <!-- Браузерные игры: витрина мини-игр /go/, запускаются без установки. -->
+    <section class="games-hub" id="games-grid" hidden={mode !== 'games'} aria-label="Браузерные игры">
+      <p class="games-lead">
+        Короткие игры прямо в браузере — без установки и регистрации. Выбери игру
+        и нажми «Играть»: откроется отдельная страница, где всё уже готово.
+      </p>
+
+      <div class="grid games-grid" id="games-list">
+        {showGames && BROWSER_GAMES.map((game) => (
+          <a
+            class="game-card"
+            href={game.href}
+            data-game={game.slug}
+            data-genres={game.genres.join(',')}
+            data-hay={`${game.title} ${game.desc} ${game.genres.join(' ')}`.toLowerCase()}
+            data-astro-reload
+            style={`--c1:${game.colors[0]};--c2:${game.colors[1]}`}
+          >
+            <span class="game-card__cover" aria-hidden="true">
+              {game.badge && <span class="game-card__badge">{game.badge}</span>}
+              <span class="game-card__emoji">{game.emoji}</span>
+            </span>
+            <span class="game-card__body">
+              <span class="game-card__title">{game.title}</span>
+              <span class="game-card__desc">{game.desc}</span>
+              <span class="game-card__meta">{game.genres.join(' · ')}</span>
+              <span class="game-card__play">Играть</span>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <p class="games-note">Все игры открываются на one1game.org/go/ и работают на телефоне.</p>
+    </section>
+
     </section>
 
     <div class="empty" id="empty" hidden>
@@ -980,6 +1025,11 @@ const genres = [
       <button class="chip" type="button" data-cat="all" aria-pressed={String(activeCat === 'all')}>Все</button>
       {movies.sections.map((section) => (
         <button class="chip" type="button" data-cat={section.key} aria-pressed={String(activeCat === section.key)}>{section.label}</button>
+      ))}
+    </div>
+    <div class="wrap chips" data-chips="games" hidden={mode !== 'games'}>
+      {BROWSER_GAME_FILTERS.map((filter) => (
+        <button class="chip" type="button" data-cat={filter.key} aria-pressed={String(activeCat === filter.key)}>{filter.label}</button>
       ))}
     </div>
   </nav>
@@ -1421,6 +1471,8 @@ const genres = [
     const oboiView = document.getElementById('oboi-view') as HTMLElement;
     const oboiGrid = document.getElementById('oboi-grid') as HTMLElement;
     const movieGrid = document.getElementById('movie-grid') as HTMLElement;
+    const gamesGrid = document.getElementById('games-grid') as HTMLElement;
+    const gameCards = Array.from(document.querySelectorAll<HTMLElement>('[data-game]'));
     const movieBlocks = Array.from(document.querySelectorAll<HTMLElement>('[data-movie-block]'));
     const movieCards = Array.from(document.querySelectorAll<HTMLElement>('[data-movie]'));
     const movieSorts = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-movie-sort]'));
@@ -1443,6 +1495,7 @@ const genres = [
       nav: document.querySelector<HTMLElement>('[data-chips="nav"]')!,
       oboi: document.querySelector<HTMLElement>('[data-chips="oboi"]')!,
       movie: document.querySelector<HTMLElement>('[data-chips="movie"]')!,
+      games: document.querySelector<HTMLElement>('[data-chips="games"]')!,
     };
 
     const reader = document.getElementById('reader') as HTMLElement;
@@ -1542,12 +1595,13 @@ const genres = [
       seen: new Set<string>(),
     };
 
-    type Mode = 'news' | 'music' | 'nav' | 'oboi' | 'movie';
+    type Mode = 'news' | 'music' | 'nav' | 'oboi' | 'movie' | 'games';
     let mode: Mode = 'news';
     let newsCat = 'all';
     let navCat = 'all';
     let oboiCat = 'all';
     let movieCat = 'all';
+    let gamesCat = 'all';
     let movieSort: 'date' | 'rating' = 'date';
     let movieGenreFilter = 'all';
     let movieCurrent = '';
@@ -1569,6 +1623,7 @@ const genres = [
       if (mode === 'nav') return `${base}/nav/`;
       if (mode === 'oboi') return oboiCat && oboiCat !== 'all' ? `${base}/oboi/${oboiCat}/` : `${base}/oboi/`;
       if (mode === 'movie') return movieCurrent ? `${base}/movie/${movieCurrent}/` : `${base}/movie/`;
+      if (mode === 'games') return `${base}/games/`;
       if (current) return `${base}/news/${current}/`;
       return `${base}/`;
     }
@@ -1589,6 +1644,7 @@ const genres = [
       if (mode === 'nav' && navCat !== 'all') p.set('cat', navCat);
       if (mode === 'movie' && movieCat !== 'all') p.set('cat', movieCat);
       if (mode === 'oboi' && wallState.sort !== 'favorites') p.set('sort', wallState.sort);
+      if (mode === 'games' && gamesCat !== 'all') p.set('cat', gamesCat);
       const q = input.value.trim();
       if (q) p.set('q', q);
       const qs = p.toString();
@@ -1608,6 +1664,7 @@ const genres = [
       if (seg[0] === 'music') return { mode: 'music', cat: params.get('cat') || '' };
       if (seg[0] === 'nav') return { mode: 'nav', cat: params.get('cat') || '' };
       if (seg[0] === 'oboi') return { mode: 'oboi', cat: seg[1] || '' };
+      if (seg[0] === 'games') return { mode: 'games', cat: params.get('cat') || '' };
       return { mode: 'news', cat: params.get('cat') || '' };
     }
 
@@ -2294,6 +2351,52 @@ const genres = [
       applyMovies();
       if (movieReader.hidden) scrollTop();
     }
+
+    // ── браузерные игры ───────────────────────────────────────────
+    // Карточки статические: фильтруем по жанру и поисковой строке здесь,
+    // без сети. Жанры дублируют нижнюю панель.
+    function gameCount(n: number) {
+      const m10 = n % 10;
+      const m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return `${n} игра`;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return `${n} игры`;
+      return `${n} игр`;
+    }
+
+    function applyGames(save = true) {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const card of gameCards) {
+        const okCat = gamesCat === 'all'
+          || (card.dataset.genres || '').split(',').includes(gamesCat);
+        const okText = !q || (card.dataset.hay || '').includes(q);
+        const ok = okCat && okText;
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      clear.hidden = !q;
+      status.textContent = q || gamesCat !== 'all'
+        ? `Найдено ${shown} из ${gameCards.length}`
+        : gameCount(gameCards.length);
+      empty.hidden = shown !== 0;
+      for (const chip of chipsOf('games')) {
+        const active = chip.dataset.cat === gamesCat;
+        chip.setAttribute('aria-pressed', String(active));
+      }
+      if (save) saveUrl();
+    }
+
+    function setGamesCat(value: string) {
+      gamesCat = value;
+      applyGames();
+      scrollTop();
+    }
+
+    chipRows.games.addEventListener('click', (e) => {
+      const chip = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.chip');
+      if (!chip) return;
+      setGamesCat(chip.dataset.cat || 'all');
+    });
 
     for (const btn of movieSorts) {
       btn.addEventListener('click', () => {
@@ -2988,6 +3091,7 @@ const genres = [
       oboiView.hidden = value !== 'oboi';
       oboiTools.hidden = value !== 'oboi';
       movieGrid.hidden = value !== 'movie';
+      gamesGrid.hidden = value !== 'games';
       if (value !== 'music') moreWrap.hidden = true;
       if (value !== 'oboi') oboiMoreWrap.hidden = true;
       if (value !== 'nav') {
@@ -3000,13 +3104,16 @@ const genres = [
       chipRows.nav.hidden = value !== 'nav';
       chipRows.oboi.hidden = value !== 'oboi';
       chipRows.movie.hidden = value !== 'movie';
+      chipRows.games.hidden = value !== 'games';
       input.placeholder = value === 'news'
         ? 'Игра, гайд…'
         : value === 'music'
           ? 'Трек, артист, жанр…'
           : value === 'oboi'
             ? 'Неон, киберпанк, 4K…'
-            : value === 'movie' ? 'Фильм, игра…' : 'Игра, подборка…';
+            : value === 'movie'
+              ? 'Фильм, игра…'
+              : value === 'games' ? 'Игра, жанр…' : 'Игра, подборка…';
 
       if (!reader.hidden && !prePost) closePost(false, false);
 
@@ -3033,6 +3140,8 @@ const genres = [
       } else if (value === 'movie') {
         syncMovieChips();
         applyMovies(save);
+      } else if (value === 'games') {
+        applyGames(save);
       } else {
         for (const chip of chipsOf('nav')) {
           chip.setAttribute('aria-pressed', String(chip.dataset.cat === navCat));
@@ -3060,7 +3169,7 @@ const genres = [
         // Ctrl/Cmd-клик должен открыть раздел в новой вкладке.
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         const value = btn.dataset.mode;
-        const next: Mode = value === 'music' ? 'music' : value === 'nav' ? 'nav' : value === 'oboi' ? 'oboi' : value === 'movie' ? 'movie' : 'news';
+        const next: Mode = value === 'music' ? 'music' : value === 'nav' ? 'nav' : value === 'oboi' ? 'oboi' : value === 'movie' ? 'movie' : value === 'games' ? 'games' : 'news';
         if (variant !== 'app') return;
         if (next === mode) {
           e.preventDefault();
@@ -3164,6 +3273,8 @@ const genres = [
         }, 400);
       } else if (mode === 'movie') {
         applyMovies();
+      } else if (mode === 'games') {
+        applyGames();
       } else {
         applyNews();
       }
@@ -3175,6 +3286,7 @@ const genres = [
       else if (mode === 'nav') applyNav();
       else if (mode === 'oboi') loadWalls(true);
       else if (mode === 'movie') applyMovies();
+      else if (mode === 'games') applyGames();
       else applyNews();
       input.focus();
     });
@@ -3194,6 +3306,8 @@ const genres = [
         setOboiCat('all');
       } else if (mode === 'movie') {
         setMovieCat('all');
+      } else if (mode === 'games') {
+        setGamesCat('all');
       } else {
         setNewsCat('all');
       }
@@ -3426,6 +3540,13 @@ const genres = [
     window.addEventListener('popstate', () => {
       const route = routeFromPath();
       if (route.mode !== mode) setMode(route.mode, false);
+      if (route.mode === 'games') {
+        const nextCat = route.cat || 'all';
+        if (nextCat !== gamesCat) {
+          gamesCat = nextCat;
+          applyGames(false);
+        }
+      }
 
       if (route.mode === 'news' && route.post && bySlug.has(route.post)) {
         openPost(route.post, false);
@@ -3612,6 +3733,9 @@ const genres = [
       } else if (initialMode === 'movie') {
         const movieChips = Array.from(chipRows.movie.querySelectorAll<HTMLElement>('.chip'));
         if (initialCat === 'all' || movieChips.some((chip) => chip.dataset.cat === initialCat)) movieCat = initialCat;
+      } else if (initialMode === 'games') {
+        const gameChips = Array.from(chipRows.games.querySelectorAll<HTMLElement>('.chip'));
+        if (initialCat === 'all' || gameChips.some((chip) => chip.dataset.cat === initialCat)) gamesCat = initialCat;
       } else if (initialCat === 'all' || categories.includes(initialCat)) {
         newsCat = initialCat;
       }

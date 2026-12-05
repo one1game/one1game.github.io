@@ -10,9 +10,18 @@
 //
 // Исключения из правила 1 — только то, без чего не живёт приложение:
 // статика (картинки /img/..., css, js, json, шрифты, медиа), /api/,
-// robots.txt, sitemap.xml, manifest, sw.js и подтверждения поисковиков.
+// robots.txt, sitemap.xml, favicon, sw.js, подтверждения поисковиков
+// и витрина мини-игр /go/.
 
 const APP_HOME = 'https://one1game.org/app/';
+
+// Никаких новых страниц: ниже только те адреса, которые уже собраны в /app/.
+// Файл обновляется при каждой сборке (webapp/scripts/publish.mjs).
+import APP_PAGES from './_app-pages.js';
+
+const APP_ARTICLES = new Set(APP_PAGES.articles);
+const APP_MOVIES = new Set(APP_PAGES.movies);
+const APP_OBOI = new Set(APP_PAGES.oboi);
 
 const ASSET_EXT =
   /\.(?:avif|bmp|csv|css|gif|ico|jpe?g|js|json|map|mjs|mp3|mp4|ogg|otf|pdf|png|svg|ttf|txt|wav|webm|webmanifest|webp|woff2?|xml)$/i;
@@ -21,14 +30,7 @@ const KEEP = new Set([
   '/robots.txt',
   '/sitemap.xml',
   '/favicon.ico',
-  '/manifest.webmanifest',
-  '/site.webmanifest',
   '/sw.js',
-  // Юридические страницы остаются доступными: на них ссылаются старые
-  // публикации и поиск. Дизайн старый, но текст и контакты — актуальные.
-  '/privacy.html',
-  '/terms.html',
-  '/advertising.html',
   '/googlee56722acc2e581a3.html',
   '/yandex_9af622e1d1878e9b.html',
   '/yandex_c55eb898fbfaf74b.html',
@@ -76,35 +78,35 @@ function legacyTarget(pathname) {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 
   // Статьи и обзоры игр: /archive/<slug> или /news/<slug>.
+  // Ведём только на реально собранные страницы приложения.
   const article = path.match(/^\/(?:archive|news)\/([^/]+)$/);
-  if (article) return `/app/news/${article[1]}/`;
+  if (article && APP_ARTICLES.has(article[1])) return `/app/news/${article[1]}/`;
 
   // Обои, музыка, кино.
   if (path === '/oboi') return '/app/oboi/';
   const oboi = path.match(/^\/oboi\/([^/]+)$/);
-  if (oboi) return `/app/oboi/${oboi[1]}/`;
+  if (oboi) return APP_OBOI.has(oboi[1]) ? `/app/oboi/${oboi[1]}/` : '/app/oboi/';
   if (path === '/music' || /^\/music\/[^/]+$/.test(path)) return '/app/music/';
   if (path === '/kino') return '/app/movie/';
   const kino = path.match(/^\/kino\/([^/]+)$/);
   if (kino) {
     const slug = kino[1].replace(/\.html$/, '');
     const id = (slug.match(/-(\d+)$/) || [])[1];
-    return id ? `/app/movie/${id}/` : '/app/movie/';
+    return id && APP_MOVIES.has(id) ? `/app/movie/${id}/` : '/app/movie/';
   }
 
   // Разделы старого сайта.
   if (path === '/archive' || path === '/archive.html') return '/app/';
-  if (path === '/skidki-na-igry' || path === '/skidki-na-igry.html') return '/app/nav/deals/';
-  if (path === '/vo-chto-poigrat' || path === '/vo-chto-poigrat.html') return '/app/nav/random/';
+  if (path === '/skidki-na-igry' || path === '/skidki-na-igry.html') return '/app/nav/?cat=deals';
+  if (path === '/vo-chto-poigrat' || path === '/vo-chto-poigrat.html') return '/app/nav/?cat=random';
   if (path === '/triad-duel' || path === '/triad-duel.html') {
     return '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
   }
-  if (path === '/go') return '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
-  if (path === '/besplatnye-igry' || path === '/besplatnye-igry.html') return '/app/nav/giveaways/';
+  if (path === '/besplatnye-igry' || path === '/besplatnye-igry.html') return '/app/nav/?cat=giveaways';
 
   // Подборки игр для слабых ПК.
   if (/^\/(?:igry-dlya-[^/]+|igry-bez-videokarty|besplatnye-igry-dlya-slabyh-pk|kooperativnye-igry-dlya-slabyh-pk|gonochnye-igry-dlya-slabyh-noutbukov|rpg-igry-dlya-slabyh-noutbukov|shuter-igry-dlya-slabyh-noutbukov|potyanet-li-[^/]+)(?:\.html)?$/.test(path)) {
-    return '/app/nav/lowend/';
+    return '/app/nav/?cat=lowend';
   }
 
   const category = path.match(/^\/category\/([^/]+)$/);
@@ -143,6 +145,9 @@ export async function onRequest(context) {
   if (KEEP.has(path)) return context.next();
   if (path.startsWith('/api/')) return context.next();
   if (ASSET_EXT.test(path)) return context.next();
+
+  // Мини-игры /go/ — отдельная витрина, она остаётся рабочей.
+  if (path === '/go' || path.startsWith('/go/')) return context.next();
 
   const legacy = legacyTarget(path);
   if (legacy) return Response.redirect(`https://one1game.org${legacy}`, 301);

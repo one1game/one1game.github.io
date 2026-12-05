@@ -34,4 +34,19 @@ if (fs.existsSync(SITEMAP_SRC)) {
   console.log('sitemap.xml обновлён в корне сайта');
 }
 
+// Список реально собранных страниц для functions/_middleware.js: старые URL
+// ведём только туда, что существует в /app/. Никаких новых страниц не создаём.
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'catalog.json'), 'utf8'));
+const movies = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'movies.json'), 'utf8'));
+const oboi = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'oboi.json'), 'utf8'));
+const appPages = {
+  articles: catalog.items.map((item) => item.slug),
+  movies: movies.items.map((movie) => String(movie.id)),
+  oboi: oboi.categories.filter((category) => category.key !== 'all').map((category) => category.key),
+};
+fs.writeFileSync(
+  path.resolve(ROOT, '..', 'functions', '_app-pages.js'),
+  `// Сгенерировано webapp/scripts/publish.mjs. Не редактировать вручную.\nexport default ${JSON.stringify(appPages, null, 2)};\n`,
+);
+
 console.log(`опубликовано в app/: ${files} записей верхнего уровня, ${kb} КБ всего`);

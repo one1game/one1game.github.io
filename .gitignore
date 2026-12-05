@@ -1,27 +1,19 @@
-# AI-генератор: скрипт и промпты не пушим (там токены API)
-/img/ai/*
-# Но картинки в output/ — пушим (они нужны статьям)
-!/img/ai/output/
-
-# Serverless API secrets and local tooling
-serverless-api/.dev.vars
-serverless-api/.env*
-serverless-api/node_modules/
-
 # Зависимости и мусор ОС
 node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
 
+# Артефакты IDE
+.trae-html-share-packages/
+.screenshots/
+
 # Локальный тулинг Wrangler
 .wrangler/
 
-# Кэш Python
+# Кэш Python / Node
 __pycache__/
-
-# Локальная SEO-лаборатория (анализ тем и запросов)
-seo-lab/
+webapp/.cache/
 
 # PWA: сборка webapp → app/ публикуется как сайт
 webapp/dist/

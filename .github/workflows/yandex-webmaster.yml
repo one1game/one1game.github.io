@@ -130,15 +130,7 @@ jobs:
           # страницы: переобход — единственный канал, который ставит URL в
           # очередь обхода сразу, не дожидаясь обычного цикла.
           PRIORITY = [
-              '/', '/archive', '/potyanet-li-igra',
-              '/igry-bez-videokarty', '/besplatnye-igry-dlya-slabyh-pk',
-              '/igry-dlya-slabyh-noutbukov-4gb-ozu', '/kooperativnye-igry-dlya-slabyh-pk',
-              '/shuter-igry-dlya-slabyh-noutbukov', '/rpg-igry-dlya-slabyh-noutbukov',
-              '/gonochnye-igry-dlya-slabyh-noutbukov', '/igry-dlya-slabyh-noutbukov-onlajn',
-              '/igry-dlya-slabyh-noutbukov-s-gejmpadom',
-              '/category/obzory', '/category/gajdy', '/category/ii-i-tehnologii',
-              '/besplatnye-igry', '/skidki-na-igry', '/vo-chto-poigrat',
-              '/triad-duel', '/l2/', '/kino/', '/go/',
+              '/', '/app/', '/app/music/', '/app/oboi/', '/app/movie/', '/app/nav/',
           ]
 
           if EVENT != 'push':

@@ -25,12 +25,7 @@ LOCK = 'scripts/data/gsc-index.json'
 LIMIT = 60  # квота API — 2000 запросов в сутки
 
 PRIORITY = [
-    '/', '/archive', '/potyanet-li-igra', '/igry-bez-videokarty',
-    '/besplatnye-igry-dlya-slabyh-pk', '/igry-dlya-slabyh-noutbukov-4gb-ozu',
-    '/kooperativnye-igry-dlya-slabyh-pk', '/shuter-igry-dlya-slabyh-noutbukov',
-    '/rpg-igry-dlya-slabyh-noutbukov', '/igry-dlya-slabyh-noutbukov-onlajn',
-    '/category/obzory', '/category/gajdy', '/besplatnye-igry',
-    '/skidki-na-igry', '/vo-chto-poigrat',
+    '/', '/app/', '/app/music/', '/app/oboi/', '/app/movie/', '/app/nav/',
 ]
 
 

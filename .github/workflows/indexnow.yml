@@ -9,14 +9,8 @@ on:
     paths:
       - '**.html'
   # Пуш из workflow сделан GITHUB_TOKEN, а такой пуш не запускает другие
-  # workflow. Событие workflow_run срабатывает всегда, поэтому новые игры
-  # попадают в IndexNow и без секрета с личным токеном.
-  workflow_run:
-    workflows:
-      - "Обновление страниц игр (Steam + SteamSpy)"
-      - "Обновление данных всех игр (Steam)"
-      - "Generate Sitemap & Home"
-    types: [completed]
+  # workflow. Отдельные события workflow_run больше не нужны: страницы
+  # приложения собираются вручную (npm run build), а не ботами.
   workflow_dispatch:
 
 permissions:
