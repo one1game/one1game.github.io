@@ -4,11 +4,17 @@
 <script>if(location.hostname==='one1game.github.io'){location.replace('https://one1game.org'+location.pathname+location.search+location.hash);}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050810">
+<meta name="description" content="Утки — браузерная аркада: сбивай уток, не дай им обкакать пушку. Играй на компьютере и телефоне без установки.">
 <title>Утки</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 body{overflow:hidden;background:#050810;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;overscroll-behavior:none}
 canvas{display:block}
+/* Невидимый зонд: через него получаем реальные safe-area отступы для canvas-кнопок */
+#safe-probe{position:fixed;left:0;bottom:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media (pointer:fine){canvas{cursor:crosshair}}
 
 #hud{
   position:fixed;
@@ -57,6 +63,25 @@ canvas{display:block}
 .lives-bar .seg.empty{background:rgba(255,255,255,.12);box-shadow:none}
 
 #hud-left{display:flex;flex-direction:column;align-items:center}
+#hud-right{display:flex;align-items:center;gap:8px;pointer-events:none}
+
+/* Кнопки звука и паузы: всегда доступны во время игры */
+.hud-btn{
+  pointer-events:auto;
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  padding:0;
+  border:1.5px solid rgba(120,180,255,.35);
+  border-radius:12px;
+  background:rgba(8,12,24,.72);
+  color:#fff;
+  font-size:17px;line-height:1;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:transform .1s ease,background .15s ease;
+}
+.hud-btn:active{transform:scale(.92);background:rgba(20,32,54,.9)}
+.hud-btn:focus-visible{outline:2px solid #5fd3ff;outline-offset:2px}
 
 #level-banner{
   position:fixed;
@@ -97,7 +122,9 @@ canvas{display:block}
   align-items:center;justify-content:center;
   background:radial-gradient(ellipse at center,rgba(20,35,70,.95) 0%,rgba(5,8,16,.98) 100%);
   color:#fff;text-align:center;
-  z-index:100;padding:20px;gap:8px;
+  z-index:100;
+  padding: calc(20px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));
+  gap:8px;
 }
 .screen.hidden{display:none}
 .screen h1{
@@ -122,6 +149,7 @@ canvas{display:block}
   transform:translateY(4px);
   box-shadow:0 2px 0 #b8401a,0 4px 12px rgba(255,107,53,.5);
 }
+.screen button:focus-visible{outline:2px solid #5fd3ff;outline-offset:3px}
 .screen .stats{display:flex;gap:16px;margin:10px 0 18px;flex-wrap:wrap;justify-content:center}
 .screen .stat{
   background:rgba(255,255,255,.06);
@@ -139,6 +167,23 @@ canvas{display:block}
 }
 #gameover .stat .value{color:#ff6b6b}
 
+.screen .hint{
+  max-width:540px;
+  margin-top:14px;
+  display:flex;flex-direction:column;gap:5px;
+  color:rgba(255,255,255,.55);
+  font-size:12.5px;line-height:1.5;
+  letter-spacing:.2px;
+}
+.screen .hint b{color:rgba(255,255,255,.82);font-weight:700}
+
+#pause h1{
+  background:linear-gradient(180deg,#fff 0%,#5fd3ff 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 22px rgba(95,211,255,.65));
+}
+
 #rotate-hint{
   position:fixed;inset:0;
   display:none;flex-direction:column;
@@ -146,7 +191,7 @@ canvas{display:block}
   background:#050810;color:#fff;
   z-index:200;gap:16px;text-align:center;padding:20px;
 }
-@media (orientation:portrait){
+@media (orientation:portrait) and (pointer:coarse){
   #rotate-hint{display:flex}
   #hud,.screen{display:none!important}
 }
@@ -155,9 +200,10 @@ canvas{display:block}
 #rotate-hint h2{color:#ff6b35;font-size:22px}
 #rotate-hint p{color:rgba(255,255,255,.6);font-size:14px}
 </style>
-  <script defer src="/player.js?v=3"></script>
 </head>
 <body>
+
+<div id="safe-probe" aria-hidden="true"></div>
 
 <div id="rotate-hint">
   <div class="ico">📱</div>
@@ -165,7 +211,7 @@ canvas{display:block}
   <p>Игра работает горизонтально</p>
 </div>
 
-<canvas id="c"></canvas>
+<canvas id="c" aria-label="Игровое поле: утки"></canvas>
 
 <div id="hud">
   <div id="hud-left">
@@ -176,7 +222,9 @@ canvas{display:block}
       <div class="seg"></div><div class="seg"></div><div class="seg"></div>
     </div>
   </div>
-  <div>
+  <div id="hud-right">
+    <button class="hud-btn" id="btn-mute" type="button" aria-label="Выключить звук" title="Звук (M)">🔊</button>
+    <button class="hud-btn" id="btn-pause" type="button" aria-label="Пауза" title="Пауза (P)" hidden>⏸</button>
     <div class="hud-pill" id="hud-level">
       <span class="icon">🌊</span><span class="val" id="lv">1</span>
     </div>
@@ -188,6 +236,15 @@ canvas{display:block}
 <div id="start" class="screen">
   <h1>🦆 УТКИ 💩</h1>
   <button id="play" style="margin-top:20px">ИГРАТЬ</button>
+  <p class="hint">
+    <span><b>ПК:</b> мышь — прицел · ЛКМ или Пробел — выстрел · A/D или ←/→ — движение · P — пауза</span>
+    <span><b>Телефон:</b> левая часть экрана — джойстик, кнопка 🔥 справа — огонь</span>
+  </p>
+</div>
+
+<div id="pause" class="screen hidden">
+  <h1>ПАУЗА</h1>
+  <button id="resume" style="margin-top:20px">ПРОДОЛЖИТЬ</button>
 </div>
 
 <div id="gameover" class="screen hidden">
@@ -203,6 +260,7 @@ canvas{display:block}
     </div>
   </div>
   <button id="rb">ЗАНОВО</button>
+  <p class="hint"><span>Пробел или Enter — начать заново</span></p>
 </div>
 
 <script>
@@ -221,6 +279,11 @@ const $go=document.getElementById('gameover');
 const $fs=document.getElementById('fs');
 const $fl=document.getElementById('fl');
 const $rb=document.getElementById('rb');
+const $pause=document.getElementById('pause');
+const $resume=document.getElementById('resume');
+const $btnPause=document.getElementById('btn-pause');
+const $btnMute=document.getElementById('btn-mute');
+const $probe=document.getElementById('safe-probe');
 
 let W,H,T=0;
 // aberration (ctx.drawImage(cv,…) — рисование канваса в себя) убран: это readback всего
@@ -248,7 +311,18 @@ let vigGrad=null,bloomGrad=null;      // полноэкранные эффект
 const fireGrads={};
 let poopGrad=null;
 let camShake=0,camX=0,camY=0;
-let score=0,lives=3,running=true,level=1,nextLevelAt=20;
+let score=0,lives=3,running=false,paused=false,level=1,nextLevelAt=20;
+// Управление: мышь/клавиатура на ПК, джойстик + кнопка огня на телефоне.
+// touchMode переключается автоматически: коснулись экрана — тач-режим,
+// повели мышью — режим прицела.
+let touchMode=matchMedia('(pointer:coarse)').matches;
+const mouse={x:0,y:0,active:false};
+const keys=new Set();
+let keyFire=false,mF=false;
+let SAFE_B=0,SAFE_L=0,SAFE_R=0;
+// Короткая неуязвимость после попадания: несколько какашек в одном кадре
+// не должны снимать сразу две-три жизни.
+let invulnUntil=0;
 
 const AMMO_COOLDOWN=500;
 let ammoReadyAt=0;
@@ -257,12 +331,28 @@ let ammoProgress=1;
 // ============ АУДИО ============
 let AC=null,masterGain=null,musicGain=null,sfxGain=null;
 let musicPlaying=false,musicTimer=null,audioReady=false;
+let muted=false;
+try{muted=localStorage.getItem('utki.muted')==='1';}catch(e){}
+
+function applyMute(){
+  if(masterGain)masterGain.gain.value=muted?0:.9;
+  if($btnMute){
+    $btnMute.textContent=muted?'🔇':'🔊';
+    $btnMute.setAttribute('aria-label',muted?'Включить звук':'Выключить звук');
+  }
+}
+function toggleMute(){
+  muted=!muted;
+  try{localStorage.setItem('utki.muted',muted?'1':'0');}catch(e){}
+  applyMute();
+  if(!muted&&!paused&&AC&&AC.state==='suspended')AC.resume().catch(()=>{});
+}
 
 function initAudio(){
   if(AC)return;
   try {
     AC=new (window.AudioContext||window.webkitAudioContext)();
-    masterGain=AC.createGain();masterGain.gain.value=.9;
+    masterGain=AC.createGain();masterGain.gain.value=muted?0:.9;
     const comp=AC.createDynamicsCompressor();
     comp.threshold.value=-20;comp.knee.value=25;comp.ratio.value=4;
     comp.attack.value=.005;comp.release.value=.3;
@@ -274,6 +364,7 @@ function initAudio(){
     sfxGain=AC.createGain();sfxGain.gain.value=.6;sfxGain.connect(masterGain);
     audioReady=true;
   } catch(e) { console.warn('Audio init failed:', e); }
+  applyMute();
 }
 function makePanner(x){
   if(!AC) return null;
@@ -473,36 +564,124 @@ function scheduleMusic(){
   }
   musicTimer=setTimeout(scheduleMusic,250);
 }
-function startMusic(){if(musicPlaying)return;musicPlaying=true;melodyIdx=0;chordIdx=0;noteStartTime=AC.currentTime+.15;scheduleMusic();}
+function startMusic(){if(!AC||!audioReady||musicPlaying)return;musicPlaying=true;melodyIdx=0;chordIdx=0;noteStartTime=AC.currentTime+.15;scheduleMusic();}
 function stopMusic(){musicPlaying=false;if(musicTimer){clearTimeout(musicTimer);musicTimer=null;}}
 
-// Свёрнутая вкладка/погашенный экран: гасим музыку и усыпляем звук,
-// иначе в фоне продолжали создаваться аудио-узлы и грелась батарея
+// ============ СОСТОЯНИЕ И ЭКРАНЫ ============
+// Игра не идёт до нажатия «Играть»: раньше утки спавнились за стартовым
+// экраном и могли снять жизни до первого выстрела.
+function resetControls(){
+  fire.on=false;fire.id=null;
+  joy.on=false;joy.id=null;joy.v=0;joy.kx=joy.bx;joy.ky=joy.by;
+  mF=false;keyFire=false;keys.clear();
+}
+
+function startGame(){
+  initAudio();
+  if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});
+  score=0;lives=3;level=1;nextLevelAt=20;
+  ducks.length=0;bullets.length=0;parts.length=0;smoke.length=0;poops.length=0;splats.length=0;
+  spawnT=0;ammoReadyAt=0;ammoProgress=1;
+  gun.recoil=0;gun.hitFlash=0;fire.flash=0;
+  camShake=0;camX=camY=0;
+  invulnUntil=0;
+  resetControls();
+  mouse.active=false;
+  recalcDifficulty();
+  gun.x=W/2;
+  layoutControls();
+  $s.textContent='0';$lv.textContent='1';
+  updateLives();
+  $banner.classList.remove('show');
+  $start.classList.add('hidden');
+  $go.classList.add('hidden');
+  $pause.classList.add('hidden');
+  running=true;paused=false;
+  $btnPause.hidden=false;
+  if(AC&&audioReady)startMusic();
+  prevT=performance.now();acc=0;
+}
+
+function pauseGame(){
+  if(!running||paused)return;
+  paused=true;
+  resetControls();
+  $pause.classList.remove('hidden');
+  $btnPause.hidden=true;
+  if(AC&&AC.state==='running')AC.suspend().catch(()=>{});
+}
+
+function resumeGame(){
+  if(!running||!paused)return;
+  paused=false;
+  $pause.classList.add('hidden');
+  $btnPause.hidden=false;
+  if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});
+  prevT=performance.now();acc=0;
+}
+
+// Свёрнутая вкладка/погашенный экран: ставим игру на паузу, а не теряем жизни.
 document.addEventListener('visibilitychange',()=>{
-  if(!AC)return;
-  try{
-    if(document.hidden){
-      stopMusic();
-      if(AC.state==='running')AC.suspend().catch(()=>{});
-    }else{
-      if(AC.state==='suspended')AC.resume().catch(()=>{});
-      if(audioReady&&!$start.classList.contains('hidden'))startMusic();
-    }
-  }catch(e){}
+  if(document.hidden){
+    if(running&&!paused)pauseGame();
+    else if(AC&&AC.state==='running')AC.suspend().catch(()=>{});
+  }else if(!paused&&audioReady&&$start.classList.contains('hidden')){
+    if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});
+    startMusic();
+  }
 });
 
-$play.addEventListener('click', (e) => {
-  e.preventDefault();e.stopPropagation();
-  initAudio();if(AC&&AC.state==='suspended')AC.resume();
-  if(AC&&audioReady)startMusic();
-  $start.classList.add('hidden');
+// Потеря фокуса окна (Alt+Tab, клик по другому монитору) — пауза.
+addEventListener('blur',()=>{
+  mF=false;keys.clear();keyFire=false;
+  if(running&&!paused&&!document.hidden)pauseGame();
 });
-$play.addEventListener('touchstart', (e) => {
-  e.preventDefault();e.stopPropagation();
-  initAudio();if(AC&&AC.state==='suspended')AC.resume();
-  if(AC&&audioReady)startMusic();
-  $start.classList.add('hidden');
-}, {passive: false});
+
+// Портретный режим на телефоне: играть нельзя, ставим паузу,
+// чтобы утки не снимали жизни за «Поверни телефон».
+const portraitMQ=matchMedia('(orientation:portrait) and (pointer:coarse)');
+const onPortrait=()=>{if(portraitMQ.matches&&running&&!paused)pauseGame();};
+if(portraitMQ.addEventListener)portraitMQ.addEventListener('change',onPortrait);
+else if(portraitMQ.addListener)portraitMQ.addListener(onPortrait);
+
+const onPlayTap=(e)=>{
+  if(e){e.preventDefault();e.stopPropagation();}
+  startGame();
+};
+$play.addEventListener('click',onPlayTap);
+$play.addEventListener('touchstart',onPlayTap,{passive:false});
+$rb.addEventListener('click',startGame);
+$resume.addEventListener('click',resumeGame);
+$btnPause.addEventListener('click',()=>{paused?resumeGame():pauseGame();});
+$btnMute.addEventListener('click',toggleMute);
+
+// ── Клавиатура: ПК-раскладка ──────────────────────────────────────
+addEventListener('keydown',(e)=>{
+  const k=e.code;
+  if(k==='KeyM'){e.preventDefault();toggleMute();return;}
+  if(!$start.classList.contains('hidden')){
+    if(k==='Enter'||k==='Space'){e.preventDefault();startGame();}
+    return;
+  }
+  if(!$go.classList.contains('hidden')){
+    if(k==='Enter'||k==='Space'){e.preventDefault();startGame();}
+    return;
+  }
+  if(k==='KeyP'||k==='Escape'){e.preventDefault();paused?resumeGame():pauseGame();return;}
+  if(paused){
+    if(k==='Space'||k==='Enter'){e.preventDefault();resumeGame();}
+    return;
+  }
+  if(k==='ArrowLeft'||k==='KeyA'){e.preventDefault();keys.add('left');mouse.active=false;}
+  else if(k==='ArrowRight'||k==='KeyD'){e.preventDefault();keys.add('right');mouse.active=false;}
+  else if(k==='Space'){e.preventDefault();keyFire=true;}
+});
+addEventListener('keyup',(e)=>{
+  const k=e.code;
+  if(k==='ArrowLeft'||k==='KeyA')keys.delete('left');
+  else if(k==='ArrowRight'||k==='KeyD')keys.delete('right');
+  else if(k==='Space')keyFire=false;
+});
 
 // ============ СЛОЖНОСТЬ ============
 const BASE={spawnInterval:140,duckSpeedMin:1.0,duckSpeedMax:1.8,poopChance:0.15,poopIntervalMin:180,poopIntervalMax:360};
@@ -510,8 +689,10 @@ const PER_LEVEL={spawnIntervalMul:0.85,speedMul:1.15,poopChanceAdd:0.12,poopInte
 const P={...BASE};
 function recalcDifficulty(){
   P.spawnInterval=Math.max(30,BASE.spawnInterval*Math.pow(PER_LEVEL.spawnIntervalMul,level-1));
-  P.duckSpeedMin=BASE.duckSpeedMin*Math.pow(PER_LEVEL.speedMul,level-1);
-  P.duckSpeedMax=BASE.duckSpeedMax*Math.pow(PER_LEVEL.speedMul,level-1);
+  // Скорость уток растёт, но с потолком: иначе на высоких уровнях
+  // они превращаются в неубиваемые струны.
+  P.duckSpeedMin=Math.min(5.2,BASE.duckSpeedMin*Math.pow(PER_LEVEL.speedMul,level-1));
+  P.duckSpeedMax=Math.min(6.5,BASE.duckSpeedMax*Math.pow(PER_LEVEL.speedMul,level-1));
   P.poopChance=Math.min(0.9,BASE.poopChance+PER_LEVEL.poopChanceAdd*(level-1));
   P.poopIntervalMin=Math.max(40,BASE.poopIntervalMin*Math.pow(PER_LEVEL.poopIntervalMul,level-1));
   P.poopIntervalMax=Math.max(80,BASE.poopIntervalMax*Math.pow(PER_LEVEL.poopIntervalMul,level-1));
@@ -521,7 +702,7 @@ function levelUp(){
   recalcDifficulty();
   $lv.textContent=level;
   $levelPill.classList.remove('bump');void $levelPill.offsetWidth;$levelPill.classList.add('bump');
-  $banner.innerHTML=`УРОВЕНЬ ${level}<span class="sub">УМНЕЕ</span>`;
+  $banner.innerHTML=`УРОВЕНЬ ${level}<span class="sub">СЛОЖНЕЕ</span>`;
   $banner.classList.remove('show');void $banner.offsetWidth;$banner.classList.add('show');
   levelUpSfx();
 }
@@ -606,12 +787,15 @@ class Sheep{
     ctx.beginPath(); ctx.moveTo(5*s, 0); ctx.lineTo(5*s + legSwing2, 9*s); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(8*s, 0); ctx.lineTo(8*s + legSwing, 9*s); ctx.stroke();
     
-    // ТЕЛО (пушистое облако)
-    const bodyGrad = ctx.createRadialGradient(-3*s, -3*s, 2*s, 0, 0, 14*s);
-    bodyGrad.addColorStop(0, '#ffffff');
-    bodyGrad.addColorStop(.6, '#f0eee8');
-    bodyGrad.addColorStop(1, '#d8d4c8');
-    ctx.fillStyle = bodyGrad;
+    // ТЕЛО (пушистое облако). Градиент зависит только от размера овцы,
+    // поэтому строим его один раз, а не каждый кадр.
+    if(!this.bodyGrad){
+      this.bodyGrad = ctx.createRadialGradient(-3*s, -3*s, 2*s, 0, 0, 14*s);
+      this.bodyGrad.addColorStop(0, '#ffffff');
+      this.bodyGrad.addColorStop(.6, '#f0eee8');
+      this.bodyGrad.addColorStop(1, '#d8d4c8');
+    }
+    ctx.fillStyle = this.bodyGrad;
     // Несколько кругов для "пушистости"
     ctx.beginPath();
     ctx.arc(-8*s, -2*s, 6*s, 0, 6.28);
@@ -685,6 +869,18 @@ function setBuffer(){
   cv.style.width=W+'px';cv.style.height=H+'px';
   ctx.setTransform(d,0,0,d,0,0);
 }
+function readSafeAreas(){
+  const cs=getComputedStyle($probe);
+  SAFE_B=parseFloat(cs.paddingBottom)||0;
+  SAFE_L=parseFloat(cs.paddingLeft)||0;
+  SAFE_R=parseFloat(cs.paddingRight)||0;
+}
+// Позиции экранных кнопок: отступы плюс safe-area, чтобы джойстик и огонь
+// не уезжали под домашний индикатор iPhone.
+function layoutControls(){
+  joy.bx=30+joy.r+SAFE_L;joy.by=H-30-joy.r-SAFE_B;joy.kx=joy.bx;joy.ky=joy.by;
+  fire.x=W-30-fire.r-SAFE_R;fire.y=H-30-fire.r-SAFE_B;
+}
 function applyResize(){
   if(W===innerWidth&&H===innerHeight)return;   // размер тот же — не пересобираем фон и звёзды
   const dpr=window.devicePixelRatio||1;
@@ -693,8 +889,8 @@ function applyResize(){
   RSCALE=1;
   buildBG();       // фон пересобираем только при смене размера, не при смене RSCALE
   setBuffer();
-  joy.bx=30+joy.r;joy.by=H-30-joy.r;joy.kx=joy.bx;joy.ky=joy.by;
-  fire.x=W-30-fire.r;fire.y=H-30-fire.r;
+  readSafeAreas();
+  layoutControls();
   if(!gun.x)gun.x=W/2;
   gun.x=Math.max(25,Math.min(W-25,gun.x));
   stars.length=0;
@@ -762,7 +958,7 @@ class Duck{
   }
   
   poop(){
-    if(this.pooped) return;
+    if(!running||this.pooped) return;
     this.pooped = true;
     let offset = 0;
     if(this.smartness < 0.4) offset = (Math.random()-.5) * 60 * (1 - this.smartness * 2);
@@ -870,12 +1066,13 @@ class Smoke{
 }
 
 function shoot(){
-  if(!running)return;
+  if(!running||paused)return;
   if(Date.now()<ammoReadyAt)return;
   ammoReadyAt=Date.now()+AMMO_COOLDOWN;
-  bullets.push(new Bullet(gun.x,H-gun.h-15));
+  const my=H-SAFE_B-gun.h-15;
+  bullets.push(new Bullet(gun.x,my));
   gun.recoil=6;fire.flash=1;camShake=4;shootSfx();
-  for(let i=0;i<4;i++)if(smoke.length<80)smoke.push(new Smoke(gun.x+(Math.random()-.5)*6,H-gun.h-15));
+  for(let i=0;i<4;i++)if(smoke.length<80)smoke.push(new Smoke(gun.x+(Math.random()-.5)*6,my));
 }
 
 function hit(px,py,cx,cy,r){const dx=px-cx,dy=py-cy;return dx*dx+dy*dy<=r*r;}
@@ -893,64 +1090,74 @@ function updateLives(){
   });
 }
 function loseLife(){
-  lives--;
+  if(!running)return;
+  lives=Math.max(0,lives-1);
   updateLives();
   gun.hitFlash=1;camShake=10;
   if(lives<=0){
-    running=false;
+    running=false;paused=false;
+    resetControls();
+    camShake=0;camX=camY=0;
+    $btnPause.hidden=true;
+    $pause.classList.add('hidden');
     $fs.textContent=score;
     $fl.textContent=level;
     $go.classList.remove('hidden');
   }
 }
 
-function start(e){
-  e.preventDefault();if(!running)return;
+// ── Телефон: горизонтальный джойстик + кнопка огня ───────────────
+function touchStart(e){
+  if(!running||paused)return;
+  e.preventDefault();
   for(const t of e.changedTouches){
+    touchMode=true;mouse.active=false;
     const x=t.clientX,y=t.clientY;
-    if(fire.id===null&&hit(x,y,fire.x,fire.y,fire.r+22)){fire.id=t.identifier;fire.on=true;shoot();continue;}
-    if(joy.id===null&&x<W*.6){joy.id=t.identifier;joy.on=true;joy.bx=x;joy.by=y;joy.kx=x;joy.ky=y;joy.v=0;}
+    if(fire.id===null&&hit(x,y,fire.x,fire.y,fire.r+24)){fire.id=t.identifier;fire.on=true;shoot();continue;}
+    if(joy.id===null&&x<W*.65){joy.id=t.identifier;joy.on=true;joy.bx=x;joy.by=y;joy.kx=x;joy.ky=y;joy.v=0;}
   }
 }
-function move(e){
+function touchMove(e){
+  if(paused)return;
   e.preventDefault();
   for(const t of e.changedTouches){
     if(t.identifier!==joy.id)continue;
-    let dx=t.clientX-joy.bx,dy=t.clientY-joy.by;const d=Math.hypot(dx,dy);
-    if(d>joy.r){dx=dx/d*joy.r;dy=dy/d*joy.r;}
-    joy.kx=joy.bx+dx;joy.ky=joy.by+dy;joy.v=dx/joy.r;
+    let dx=t.clientX-joy.bx;
+    if(dx>joy.r)dx=joy.r;else if(dx<-joy.r)dx=-joy.r;
+    // мёртвая зона: лёгкое касание не уводит пушку
+    joy.v=Math.abs(dx)<joy.r*.12?0:dx/joy.r;
+    joy.kx=joy.bx+dx;joy.ky=joy.by;
   }
 }
-function end(e){
+function touchEnd(e){
   e.preventDefault();
   for(const t of e.changedTouches){
     if(t.identifier===joy.id){joy.id=null;joy.on=false;joy.v=0;joy.kx=joy.bx;joy.ky=joy.by;}
     if(t.identifier===fire.id){fire.id=null;fire.on=false;}
   }
 }
-cv.addEventListener('touchstart',start,{passive:false});
-cv.addEventListener('touchmove',move,{passive:false});
-cv.addEventListener('touchend',end,{passive:false});
-cv.addEventListener('touchcancel',end,{passive:false});
+cv.addEventListener('touchstart',touchStart,{passive:false});
+cv.addEventListener('touchmove',touchMove,{passive:false});
+cv.addEventListener('touchend',touchEnd,{passive:false});
+cv.addEventListener('touchcancel',touchEnd,{passive:false});
 
-let mJ=false,mF=false;
-cv.addEventListener('mousedown',e=>{
-  if(!running)return;const x=e.clientX,y=e.clientY;
-  if(hit(x,y,fire.x,fire.y,fire.r+22)){mF=true;fire.on=true;shoot();return;}
-  if(x<W*.6){mJ=true;joy.on=true;joy.bx=x;joy.by=y;joy.kx=x;joy.ky=y;}
+// ── ПК: мышь ведёт прицел, ЛКМ стреляет, клавиатура двигает ──────
+cv.addEventListener('mousemove',(e)=>{
+  touchMode=false;
+  mouse.x=e.clientX;mouse.y=e.clientY;mouse.active=true;
 });
-cv.addEventListener('mousemove',e=>{
-  if(!mJ)return;
-  let dx=e.clientX-joy.bx,dy=e.clientY-joy.by;const d=Math.hypot(dx,dy);
-  if(d>joy.r){dx=dx/d*joy.r;dy=dy/d*joy.r;}
-  joy.kx=joy.bx+dx;joy.ky=joy.by+dy;joy.v=dx/joy.r;
+cv.addEventListener('mouseleave',()=>{mouse.active=false;});
+cv.addEventListener('mousedown',(e)=>{
+  if(!running||paused||e.button!==0)return;
+  touchMode=false;mouse.active=true;mouse.x=e.clientX;mouse.y=e.clientY;
+  gun.x=Math.max(25,Math.min(W-25,e.clientX));
+  mF=true;shoot();
 });
-addEventListener('mouseup',()=>{
-  if(mJ){mJ=false;joy.on=false;joy.v=0;joy.kx=joy.bx;joy.ky=joy.by;}
-  if(mF){mF=false;fire.on=false;}
-});
+addEventListener('mouseup',()=>{mF=false;});
+cv.addEventListener('contextmenu',(e)=>e.preventDefault());
 
 function update(){
+  if(paused)return;
   T+=STEP/1000;   // реальные секунды, а не «кадры по 16 мс»
   const now=Date.now();
   const remaining=ammoReadyAt-now;
@@ -961,15 +1168,21 @@ function update(){
   for(const s of sheep) s.update();
 
   if(running){
+    // Движение: клавиши, джойстик, мышь (что использовали последним)
+    if(keys.has('left'))gun.x-=9;
+    if(keys.has('right'))gun.x+=9;
     if(joy.v)gun.x+=joy.v*9;
+    if(mouse.active&&!touchMode)gun.x+=(mouse.x-gun.x)*.35;
     gun.x=Math.max(25,Math.min(W-25,gun.x));
     if(gun.recoil>0)gun.recoil*=.85;
     if(fire.flash>0)fire.flash*=.85;
     if(gun.hitFlash>0)gun.hitFlash*=.92;
-    if(fire.on)shoot();
+    if(fire.on||keyFire||mF)shoot();
     if(camShake>0){camShake*=.85;camX=(Math.random()-.5)*camShake;camY=(Math.random()-.5)*camShake;}
     else{camX=camY=0;}
     if(++spawnT>=P.spawnInterval){spawnT=0;if(ducks.length<14)ducks.push(new Duck());}
+  }else{
+    camShake=0;camX=camY=0;
   }
   for(const d of ducks)d.update();
   for(const b of bullets)b.update();
@@ -978,30 +1191,37 @@ function update(){
   for(const p of poops)p.update();
   for(const s of splats)s.update();
 
-  for(const b of bullets){
-    if(b.gone)continue;
-    for(const d of ducks){
-      if(d.gone||d.dead)continue;
-      if(b.x>d.x-d.w/2&&b.x<d.x+d.w/2&&b.y>d.y-d.h/2&&b.y<d.y+d.h/2){
-        b.gone=d.dead=true;d.vy=-3;
-        score++;bumpScore();camShake=5;hitSfx(d.x);
-        for(let i=0;i<14;i++)if(parts.length<160)parts.push(new Part(d.x,d.y,true));
-        for(let i=0;i<5;i++)if(smoke.length<80)smoke.push(new Smoke(d.x,d.y));
-        if(score>=nextLevelAt){nextLevelAt+=20;levelUp();}
-        break;
+  // Столкновения считаем только в активной игре: после game over пули и
+  // какашки больше не должны менять счёт и снимать жизни.
+  if(running){
+    for(const b of bullets){
+      if(b.gone)continue;
+      for(const d of ducks){
+        if(d.gone||d.dead)continue;
+        if(b.x>d.x-d.w/2&&b.x<d.x+d.w/2&&b.y>d.y-d.h/2&&b.y<d.y+d.h/2){
+          b.gone=d.dead=true;d.vy=-3;
+          score++;bumpScore();camShake=5;hitSfx(d.x);
+          for(let i=0;i<14;i++)if(parts.length<160)parts.push(new Part(d.x,d.y,true));
+          for(let i=0;i<5;i++)if(smoke.length<80)smoke.push(new Smoke(d.x,d.y));
+          if(score>=nextLevelAt){nextLevelAt+=20;levelUp();}
+          break;
+        }
       }
     }
-  }
-  const gx=gun.x,gy=H-25,gr=30;
-  for(const p of poops){
-    if(p.gone)continue;
-    if(p.y>H-60){
-      const dx=p.x-gx,dy=p.y-gy;
-      if(dx*dx+dy*dy<(gr+p.r)*(gr+p.r)){
-        p.gone=true;
-        splatSfx();
-        for(let i=0;i<5;i++)if(splats.length<24)splats.push(new Splat(gx+(Math.random()-.5)*40,H-30+(Math.random()-.5)*30));
-        loseLife();
+    const gx=gun.x,gy=H-25-SAFE_B,gr=30;
+    for(const p of poops){
+      if(p.gone)continue;
+      if(performance.now()<invulnUntil)break;
+      if(p.y>H-60-SAFE_B){
+        const dx=p.x-gx,dy=p.y-gy;
+        if(dx*dx+dy*dy<(gr+p.r)*(gr+p.r)){
+          p.gone=true;
+          splatSfx();
+          for(let i=0;i<5;i++)if(splats.length<24)splats.push(new Splat(gx+(Math.random()-.5)*40,H-30-SAFE_B+(Math.random()-.5)*30));
+          invulnUntil=performance.now()+900;
+          loseLife();
+          break;
+        }
       }
     }
   }
@@ -1064,11 +1284,12 @@ function draw(){
   // 🐑 ОВЦЫ (рисуем ПЕРЕД холмом, но ЗА игровыми объектами)
   for(const s of sheep) s.draw();
   
-  const gx=gun.x,gy=H-gun.h+gun.recoil;
-  ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(gx,H-6,22,5,0,0,6.28);ctx.fill();
-  const baseg=ctx.createLinearGradient(gx-18,gy,gx+18,H);
+  const gb=H-SAFE_B;
+  const gx=gun.x,gy=gb-gun.h+gun.recoil;
+  ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(gx,gb-6,22,5,0,0,6.28);ctx.fill();
+  const baseg=ctx.createLinearGradient(gx-18,gy,gx+18,gb);
   baseg.addColorStop(0,'#2a2a30');baseg.addColorStop(.5,'#4a4a55');baseg.addColorStop(1,'#1a1a20');
-  ctx.fillStyle=baseg;ctx.beginPath();ctx.moveTo(gx-18,H);ctx.lineTo(gx+18,H);ctx.lineTo(gx+12,gy+3);ctx.lineTo(gx-12,gy+3);ctx.closePath();ctx.fill();
+  ctx.fillStyle=baseg;ctx.beginPath();ctx.moveTo(gx-18,gb);ctx.lineTo(gx+18,gb);ctx.lineTo(gx+12,gy+3);ctx.lineTo(gx-12,gy+3);ctx.closePath();ctx.fill();
   ctx.strokeStyle='#0a0a10';ctx.lineWidth=1.5;ctx.stroke();
   const barrelg=ctx.createLinearGradient(gx-6,0,gx+6,0);
   barrelg.addColorStop(0,'#3a3a45');barrelg.addColorStop(.3,'#8888a0');barrelg.addColorStop(.5,'#c0c0d0');barrelg.addColorStop(.7,'#8888a0');barrelg.addColorStop(1,'#3a3a45');
@@ -1077,9 +1298,12 @@ function draw(){
   ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(gx,gy-16,4,2,0,0,6.28);ctx.fill();
   if(gun.hitFlash>.05){ctx.fillStyle=`rgba(255,40,40,${gun.hitFlash*.6})`;ctx.beginPath();ctx.arc(gx,gy,35,0,6.28);ctx.fill();}
   if(fire.flash>.1){
-    const flashR=22*fire.flash,fg2=ctx.createRadialGradient(gx,gy-16,0,gx,gy-16,flashR);
-    fg2.addColorStop(0,`rgba(255,255,200,${fire.flash})`);fg2.addColorStop(.4,`rgba(255,180,50,${fire.flash*.7})`);fg2.addColorStop(1,'rgba(255,80,0,0)');
-    ctx.fillStyle=fg2;ctx.beginPath();ctx.arc(gx,gy-16,flashR,0,6.28);ctx.fill();
+    // Спрайт вспышки вместо нового градиента каждый выстрел
+    const flashR=22*fire.flash;
+    const spr=radialSprite('muzzle',[[0,'rgba(255,255,200,1)'],[.4,'rgba(255,180,50,.7)'],[1,'rgba(255,80,0,0)']]);
+    ctx.globalAlpha=Math.max(0,fire.flash);
+    ctx.drawImage(spr,gx-flashR,gy-16-flashR,flashR*2,flashR*2);
+    ctx.globalAlpha=1;
   }
   const domg=ctx.createRadialGradient(gx-4,gy-2,2,gx,gy,14);
   domg.addColorStop(0,'#8a8a9a');domg.addColorStop(.7,'#4a4a55');domg.addColorStop(1,'#252530');
@@ -1091,55 +1315,76 @@ function draw(){
   for(const d of ducks)d.draw();
   for(const p of poops)p.draw();
   for(const b of bullets)b.draw();
-  const a=joy.on?.6:.3;
-  const jg=ctx.createRadialGradient(joy.bx,joy.by,joy.r*.3,joy.bx,joy.by,joy.r);
-  jg.addColorStop(0,`rgba(30,40,70,${a*.5})`);jg.addColorStop(1,`rgba(10,15,30,${a*.7})`);
-  ctx.fillStyle=jg;ctx.beginPath();ctx.arc(joy.bx,joy.by,joy.r,0,6.28);ctx.fill();
-  ctx.strokeStyle=`rgba(100,180,255,${a})`;ctx.lineWidth=2;ctx.stroke();
-  ctx.strokeStyle=`rgba(100,180,255,${a*.5})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(joy.bx,joy.by,joy.r*.7,0,6.28);ctx.stroke();
-  ctx.strokeStyle=`rgba(100,180,255,${a*.4})`;
-  ctx.beginPath();ctx.moveTo(joy.bx-joy.r*.5,joy.by);ctx.lineTo(joy.bx+joy.r*.5,joy.by);ctx.moveTo(joy.bx,joy.by-joy.r*.5);ctx.lineTo(joy.bx,joy.by+joy.r*.5);ctx.stroke();
-  const kg=ctx.createRadialGradient(joy.kx-4,joy.ky-4,1,joy.kx,joy.ky,joy.kr);
-  kg.addColorStop(0,'rgba(180,230,255,1)');kg.addColorStop(.5,'rgba(80,160,255,.9)');kg.addColorStop(1,'rgba(20,60,150,.8)');
-  ctx.fillStyle=kg;ctx.beginPath();ctx.arc(joy.kx,joy.ky,joy.kr,0,6.28);ctx.fill();
-  const glow=ctx.createRadialGradient(joy.kx,joy.ky,joy.kr*.8,joy.kx,joy.ky,joy.kr*1.6);
-  glow.addColorStop(0,'rgba(100,180,255,.4)');glow.addColorStop(1,'rgba(100,180,255,0)');
-  ctx.fillStyle=glow;ctx.beginPath();ctx.arc(joy.kx,joy.ky,joy.kr*1.6,0,6.28);ctx.fill();
-  ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.arc(joy.kx-5,joy.ky-5,joy.kr*.3,0,6.28);ctx.fill();
-  ctx.strokeStyle=`rgba(200,240,255,${joy.on?.9:.5})`;ctx.lineWidth=1.5;ctx.stroke();
 
-  const ready=Date.now()>=ammoReadyAt;
-  const fr=fire.r*(fire.on?.92:1);
-  const frk=Math.round(fr);
-  if(fire.on){
-    let fg3=fireGrads['glow'+frk];
-    if(!fg3){fg3=ctx.createRadialGradient(fire.x,fire.y,fr,fire.x,fire.y,fr+18);fg3.addColorStop(0,'rgba(255,120,0,.6)');fg3.addColorStop(1,'rgba(255,60,0,0)');fireGrads['glow'+frk]=fg3;}
-    ctx.fillStyle=fg3;ctx.beginPath();ctx.arc(fire.x,fire.y,fr+18,0,6.28);ctx.fill();
-  }
-  ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.arc(fire.x,fire.y+3,fr,0,6.28);ctx.fill();
-  const bkey=(ready?'r':'n')+(fire.on?'1':'0')+frk;
-  let btn=fireGrads[bkey];
-  if(!btn){
-    btn=ctx.createRadialGradient(fire.x-fr*.3,fire.y-fr*.3,fr*.1,fire.x,fire.y,fr);
-    if(ready){
-      btn.addColorStop(0,fire.on?'#ffdd66':'#ff9944');btn.addColorStop(.5,fire.on?'#ff7700':'#ee5522');btn.addColorStop(1,fire.on?'#aa2200':'#881100');
-    }else{
-      btn.addColorStop(0,'#666');btn.addColorStop(.5,'#444');btn.addColorStop(1,'#222');
+  if(touchMode){
+    // ── Мобильные контролы: джойстик и кнопка огня ──
+    const a=joy.on?.6:.3;
+    const baseSpr=radialSprite('joyBase',[[0,'rgba(30,40,70,.5)'],[1,'rgba(10,15,30,.72)']]);
+    ctx.globalAlpha=a;
+    ctx.drawImage(baseSpr,joy.bx-joy.r,joy.by-joy.r,joy.r*2,joy.r*2);
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=`rgba(100,180,255,${a})`;ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(joy.bx,joy.by,joy.r,0,6.28);ctx.stroke();
+    ctx.strokeStyle=`rgba(100,180,255,${a*.45})`;ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(joy.bx,joy.by,joy.r*.7,0,6.28);ctx.stroke();
+    // Горизонтальные стрелки: джойстик двигает пушку только влево-вправо
+    ctx.fillStyle=`rgba(160,215,255,${a*.9})`;
+    const ax=joy.r*.62,ah=joy.r*.22;
+    ctx.beginPath();ctx.moveTo(joy.bx-ax,joy.by);ctx.lineTo(joy.bx-ax+ah,joy.by-ah);ctx.lineTo(joy.bx-ax+ah,joy.by+ah);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(joy.bx+ax,joy.by);ctx.lineTo(joy.bx+ax-ah,joy.by-ah);ctx.lineTo(joy.bx+ax-ah,joy.by+ah);ctx.closePath();ctx.fill();
+    const knobSpr=radialSprite('joyKnob',[[0,'rgba(180,230,255,1)'],[.5,'rgba(80,160,255,.9)'],[1,'rgba(20,60,150,.85)']]);
+    ctx.drawImage(knobSpr,joy.kx-joy.kr,joy.ky-joy.kr,joy.kr*2,joy.kr*2);
+    const glowSpr=radialSprite('joyGlow',[[0,'rgba(100,180,255,.45)'],[1,'rgba(100,180,255,0)']]);
+    ctx.drawImage(glowSpr,joy.kx-joy.kr*1.6,joy.ky-joy.kr*1.6,joy.kr*3.2,joy.kr*3.2);
+    ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.arc(joy.kx-5,joy.ky-5,joy.kr*.3,0,6.28);ctx.fill();
+    ctx.strokeStyle=`rgba(200,240,255,${joy.on?.9:.5})`;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.arc(joy.kx,joy.ky,joy.kr,0,6.28);ctx.stroke();
+
+    const ready=Date.now()>=ammoReadyAt;
+    const fr=fire.r*(fire.on?.92:1);
+    const frk=Math.round(fr);
+    if(fire.on){
+      let fg3=fireGrads['glow'+frk];
+      if(!fg3){fg3=ctx.createRadialGradient(fire.x,fire.y,fr,fire.x,fire.y,fr+18);fg3.addColorStop(0,'rgba(255,120,0,.6)');fg3.addColorStop(1,'rgba(255,60,0,0)');fireGrads['glow'+frk]=fg3;}
+      ctx.fillStyle=fg3;ctx.beginPath();ctx.arc(fire.x,fire.y,fr+18,0,6.28);ctx.fill();
     }
-    fireGrads[bkey]=btn;
-  }
-  ctx.fillStyle=btn;ctx.beginPath();ctx.arc(fire.x,fire.y,fr,0,6.28);ctx.fill();
-  ctx.strokeStyle=ready?(fire.on?'#ffff99':'#ffbb66'):'#777';ctx.lineWidth=2;ctx.stroke();
-  if(!ready){
-    ctx.strokeStyle='#5fd3ff';
-    ctx.lineWidth=3;
+    ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.arc(fire.x,fire.y+3,fr,0,6.28);ctx.fill();
+    const bkey=(ready?'r':'n')+(fire.on?'1':'0')+frk;
+    let btn=fireGrads[bkey];
+    if(!btn){
+      btn=ctx.createRadialGradient(fire.x-fr*.3,fire.y-fr*.3,fr*.1,fire.x,fire.y,fr);
+      if(ready){
+        btn.addColorStop(0,fire.on?'#ffdd66':'#ff9944');btn.addColorStop(.5,fire.on?'#ff7700':'#ee5522');btn.addColorStop(1,fire.on?'#aa2200':'#881100');
+      }else{
+        btn.addColorStop(0,'#666');btn.addColorStop(.5,'#444');btn.addColorStop(1,'#222');
+      }
+      fireGrads[bkey]=btn;
+    }
+    ctx.fillStyle=btn;ctx.beginPath();ctx.arc(fire.x,fire.y,fr,0,6.28);ctx.fill();
+    ctx.strokeStyle=ready?(fire.on?'#ffff99':'#ffbb66'):'#777';ctx.lineWidth=2;ctx.stroke();
+    if(!ready){
+      ctx.strokeStyle='#5fd3ff';
+      ctx.lineWidth=3;
+      ctx.beginPath();
+      ctx.arc(fire.x,fire.y,fr-4,-Math.PI/2,-Math.PI/2+6.28*ammoProgress);
+      ctx.stroke();
+    }
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse(fire.x-fr*.3,fire.y-fr*.4,fr*.4,fr*.2,-.5,0,6.28);ctx.fill();
+    ctx.fillStyle=ready?'#fff':'#888';ctx.font=`bold ${fr*.7}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';
+    // Без shadowBlur: тень текста каждый кадр заметно греет GPU на телефонах
+    ctx.fillText('🔥',fire.x,fire.y+1);
+  }else if(mouse.active){
+    // ── ПК: прицел под мышью ──
+    ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.arc(mouse.x,mouse.y,11,0,6.28);ctx.stroke();
     ctx.beginPath();
-    ctx.arc(fire.x,fire.y,fr-4,-Math.PI/2,-Math.PI/2+6.28*ammoProgress);
+    ctx.moveTo(mouse.x-16,mouse.y);ctx.lineTo(mouse.x-6,mouse.y);
+    ctx.moveTo(mouse.x+6,mouse.y);ctx.lineTo(mouse.x+16,mouse.y);
+    ctx.moveTo(mouse.x,mouse.y-16);ctx.lineTo(mouse.x,mouse.y-6);
+    ctx.moveTo(mouse.x,mouse.y+6);ctx.lineTo(mouse.x,mouse.y+16);
     ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.arc(mouse.x,mouse.y,1.5,0,6.28);ctx.fill();
   }
-  ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse(fire.x-fr*.3,fire.y-fr*.4,fr*.4,fr*.2,-.5,0,6.28);ctx.fill();
-  ctx.fillStyle=ready?'#fff':'#888';ctx.font=`bold ${fr*.7}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=3;ctx.fillText('🔥',fire.x,fire.y+1);ctx.shadowBlur=0;
   ctx.restore();
   if(vigGrad){ctx.fillStyle=vigGrad;ctx.fillRect(0,0,W,H);}
   if(CINE.grain>0&&FX>0){ctx.globalAlpha=CINE.grain*FX;for(let i=0;i<60;i++){ctx.fillStyle=Math.random()<.5?'#fff':'#000';ctx.fillRect(Math.random()*W,Math.random()*H,1,1);}ctx.globalAlpha=1;}
@@ -1158,6 +1403,13 @@ let FX=LE?0:1,acc=0,prevT=performance.now(),lastFrameAt=0;
 function loop(){
   const now=performance.now();
   let dt=now-prevT;prevT=now;
+  if(paused){
+    // Пауза: не рендерим кадры, чтобы не жечь батарею. На экране остаётся
+    // последний кадр, поверх него — DOM-оверлей «ПАУЗА».
+    acc=0;
+    requestAnimationFrame(loop);
+    return;
+  }
   if(dt>200)dt=STEP;                 // вернулись из свёрнутой вкладки — не догоняем пачку кадров
   acc+=dt;
   let steps=0;
@@ -1186,20 +1438,10 @@ function loop(){
   requestAnimationFrame(loop);
 }
 
-$rb.onclick=()=>{
-  score=0;lives=3;running=true;level=1;nextLevelAt=20;
-  ducks.length=0;bullets.length=0;parts.length=0;smoke.length=0;poops.length=0;splats.length=0;
-  spawnT=0;ammoReadyAt=0;ammoProgress=1;
-  recalcDifficulty();
-  $s.textContent=0;$lv.textContent=1;
-  updateLives();
-  $go.classList.add('hidden');
-  gun.x=W/2;
-};
-
 recalcDifficulty();
 applyResize();
 updateLives();
+applyMute();
 loop();
 </script>
 </body>
