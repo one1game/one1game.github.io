@@ -35,5 +35,6 @@ Allow: /
 # Всё остальное закрыто на уровне Cloudflare Pages Functions
 # (functions/_middleware.js): любой старый адрес отдаёт 301 на /app/,
 # поэтому робот видит постоянный редирект, а не старую страницу.
-Sitemap: https://one1game.org/app/sitemap.xml
+# Карта сайта одна: прямой список URL в корне. /app/sitemap.xml остаётся
+# доступным, но в robots не дублируется — меньше поводов для ошибок обхода.
 Sitemap: https://one1game.org/sitemap.xml

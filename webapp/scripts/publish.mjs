@@ -24,4 +24,14 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((sum, 
 
 const files = fs.readdirSync(TARGET).length;
 const kb = (walk(TARGET) / 1024).toFixed(1);
+
+// Корневая карта сайта: тот же список URL, но без индекса и без серверной
+// прослойки /app/. Поисковикам проще забрать один прямой sitemap.
+const SITEMAP_SRC = path.join(TARGET, 'sitemap.xml');
+const SITEMAP_ROOT = path.resolve(ROOT, '..', 'sitemap.xml');
+if (fs.existsSync(SITEMAP_SRC)) {
+  fs.copyFileSync(SITEMAP_SRC, SITEMAP_ROOT);
+  console.log('sitemap.xml обновлён в корне сайта');
+}
+
 console.log(`опубликовано в app/: ${files} записей верхнего уровня, ${kb} КБ всего`);
