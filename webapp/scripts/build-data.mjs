@@ -200,6 +200,61 @@ function absoluteLinks(html) {
       `${head}${String(list).replace(/(^|,\s*)\/(?!\/)/g, `$1${SITE_URL}/`)}"`);
 }
 
+// Категории старого сайта: путь → подпись в приложении (для фильтра ?cat=).
+const LEGACY_CATEGORIES = {
+  'ii-i-tehnologii': 'ИИ и технологии',
+  gajdy: 'Гайды',
+  razrabotka: 'Разработка',
+  obzory: 'Обзоры',
+  'kino-i-igry': 'Кино и игры',
+  analitika: 'Аналитика',
+  konsoli: 'Консоли',
+  trendy: 'Тренды',
+  mnenie: 'Мнение',
+};
+
+// Внутренние ссылки старых статей ведут на адреса основного сайта, которые
+// middleware перенаправляет на главную. Переписываем их на страницы /app/:
+// человек не теряет статью при открытии в новой вкладке, а робот — вес ссылки.
+function appLinks(html, appSlugs) {
+  return html.replace(/href="https:\/\/one1game\.org([^"#]*)(#[^"]*)?"/gi, (all, pathname, hash = '') => {
+    const clean = pathname.replace(/\/+$/, '') || '/';
+    let target = '';
+
+    const article = clean.match(/^\/(?:archive|news)\/([^/]+)$/);
+    if (article && appSlugs.has(article[1])) {
+      target = `/app/news/${article[1]}/`;
+    } else if (clean === '/kino') {
+      target = '/app/movie/';
+    } else if (clean === '/oboi') {
+      target = '/app/oboi/';
+    } else if (/^\/oboi\/[^/]+$/.test(clean)) {
+      target = `/app/oboi/${clean.split('/').pop()}/`;
+    } else if (clean === '/music' || /^\/music\/[^/]+$/.test(clean)) {
+      target = '/app/music/';
+    } else if (clean === '/archive' || clean === '/archive.html') {
+      target = '/app/';
+    } else if (clean === '/skidki-na-igry' || clean === '/skidki-na-igry.html') {
+      target = '/app/nav/deals/';
+    } else if (clean === '/vo-chto-poigrat' || clean === '/vo-chto-poigrat.html') {
+      target = '/app/nav/random/';
+    } else if (clean === '/triad-duel' || clean === '/triad-duel.html') {
+      target = '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
+    } else if (clean === '/go') {
+      target = '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
+    } else if (/^\/(?:igry-dlya-[^/]+|igry-bez-videokarty|besplatnye-igry-dlya-slabyh-pk|kooperativnye-igry-dlya-slabyh-pk|gonochnye-igry-dlya-slabyh-noutbukov|rpg-igry-dlya-slabyh-noutbukov|shuter-igry-dlya-slabyh-noutbukov|potyanet-li-[^/]+)(?:\.html)?$/.test(clean)) {
+      target = '/app/nav/lowend/';
+    } else {
+      const category = clean.match(/^\/category\/([^/]+)$/);
+      if (category && LEGACY_CATEGORIES[category[1]]) {
+        target = `/app/?cat=${encodeURIComponent(LEGACY_CATEGORIES[category[1]])}`;
+      }
+    }
+
+    return target ? `href="${SITE_URL}${target}${hash}"` : all;
+  });
+}
+
 function wordCount(html) {
   return html
     .replace(/<[^>]+>/g, ' ')
@@ -346,8 +401,9 @@ fs.mkdirSync(POSTS, { recursive: true });
 
 let bodies = 0;
 let bytes = 0;
+const appSlugs = new Set(items.map((item) => item.slug));
 for (const item of items) {
-  const html = absoluteLinks(extractBody(item.slug));
+  const html = appLinks(absoluteLinks(extractBody(item.slug)), appSlugs);
   if (!html) {
     item.read = 1;
     continue;

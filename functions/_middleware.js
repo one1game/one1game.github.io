@@ -24,6 +24,11 @@ const KEEP = new Set([
   '/manifest.webmanifest',
   '/site.webmanifest',
   '/sw.js',
+  // Юридические страницы остаются доступными: на них ссылаются старые
+  // публикации и поиск. Дизайн старый, но текст и контакты — актуальные.
+  '/privacy.html',
+  '/terms.html',
+  '/advertising.html',
   '/googlee56722acc2e581a3.html',
   '/yandex_9af622e1d1878e9b.html',
   '/yandex_c55eb898fbfaf74b.html',
@@ -63,6 +68,64 @@ async function htmlForBot(context) {
   return new Response(html, { status: res.status, headers });
 }
 
+// Старый сайт жил по адресам /archive/<slug>, /kino/..., /oboi/... и т. п.
+// Поисковики до сих пор приводят на них людей, поэтому ведём не на главную,
+// а на соответствующую страницу приложения: посетитель находит то, что искал,
+// а накопленный вес ссылок не сгорает в редиректе на /app/.
+function legacyTarget(pathname) {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+
+  // Статьи и обзоры игр: /archive/<slug> или /news/<slug>.
+  const article = path.match(/^\/(?:archive|news)\/([^/]+)$/);
+  if (article) return `/app/news/${article[1]}/`;
+
+  // Обои, музыка, кино.
+  if (path === '/oboi') return '/app/oboi/';
+  const oboi = path.match(/^\/oboi\/([^/]+)$/);
+  if (oboi) return `/app/oboi/${oboi[1]}/`;
+  if (path === '/music' || /^\/music\/[^/]+$/.test(path)) return '/app/music/';
+  if (path === '/kino') return '/app/movie/';
+  const kino = path.match(/^\/kino\/([^/]+)$/);
+  if (kino) {
+    const slug = kino[1].replace(/\.html$/, '');
+    const id = (slug.match(/-(\d+)$/) || [])[1];
+    return id ? `/app/movie/${id}/` : '/app/movie/';
+  }
+
+  // Разделы старого сайта.
+  if (path === '/archive' || path === '/archive.html') return '/app/';
+  if (path === '/skidki-na-igry' || path === '/skidki-na-igry.html') return '/app/nav/deals/';
+  if (path === '/vo-chto-poigrat' || path === '/vo-chto-poigrat.html') return '/app/nav/random/';
+  if (path === '/triad-duel' || path === '/triad-duel.html') {
+    return '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
+  }
+  if (path === '/go') return '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
+  if (path === '/besplatnye-igry' || path === '/besplatnye-igry.html') return '/app/nav/giveaways/';
+
+  // Подборки игр для слабых ПК.
+  if (/^\/(?:igry-dlya-[^/]+|igry-bez-videokarty|besplatnye-igry-dlya-slabyh-pk|kooperativnye-igry-dlya-slabyh-pk|gonochnye-igry-dlya-slabyh-noutbukov|rpg-igry-dlya-slabyh-noutbukov|shuter-igry-dlya-slabyh-noutbukov|potyanet-li-[^/]+)(?:\.html)?$/.test(path)) {
+    return '/app/nav/lowend/';
+  }
+
+  const category = path.match(/^\/category\/([^/]+)$/);
+  if (category) {
+    const names = {
+      'ii-i-tehnologii': 'ИИ и технологии',
+      gajdy: 'Гайды',
+      razrabotka: 'Разработка',
+      obzory: 'Обзоры',
+      'kino-i-igry': 'Кино и игры',
+      analitika: 'Аналитика',
+      konsoli: 'Консоли',
+      trendy: 'Тренды',
+      mnenie: 'Мнение',
+    };
+    if (names[category[1]]) return `/app/?cat=${encodeURIComponent(names[category[1]])}`;
+  }
+
+  return '';
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
 
@@ -80,6 +143,9 @@ export async function onRequest(context) {
   if (KEEP.has(path)) return context.next();
   if (path.startsWith('/api/')) return context.next();
   if (ASSET_EXT.test(path)) return context.next();
+
+  const legacy = legacyTarget(path);
+  if (legacy) return Response.redirect(`https://one1game.org${legacy}`, 301);
 
   return Response.redirect(APP_HOME, 301);
 }

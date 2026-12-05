@@ -756,8 +756,8 @@ const genres = [
 
       <header class="reader__head">
         {postData
-          ? <h1 id="r-title">{postData.title}</h1>
-          : <h2 id="r-title"></h2>}
+          ? <h1 id="r-title" tabindex="-1">{postData.title}</h1>
+          : <h2 id="r-title" tabindex="-1"></h2>}
         <p class="reader__lead" id="r-lead">{postData?.excerpt}</p>
       </header>
 
@@ -857,8 +857,8 @@ const genres = [
           </div>
           <div class="movie-detail__info">
             {movieData
-              ? <h1 id="m-title">{movieData.title}</h1>
-              : <h2 id="m-title"></h2>}
+              ? <h1 id="m-title" tabindex="-1">{movieData.title}</h1>
+              : <h2 id="m-title" tabindex="-1"></h2>}
             <p class="movie-detail__tagline" id="m-tagline" hidden={!movieData?.tagline}>{movieData?.tagline}</p>
             <div class="movie-detail__facts" id="m-facts">
               {movieData?.facts?.map((fact: string) => {
@@ -1552,6 +1552,13 @@ const genres = [
     let movieGenreFilter = 'all';
     let movieCurrent = '';
     let current = '';
+
+    // Возврат из читалки: запоминаем, где человек был в списке и с какой
+    // карточки пришёл, чтобы «Назад» не выбрасывал к началу ленты.
+    let listScrollY = 0;
+    let listFocus: HTMLElement | null = null;
+    let movieScrollY = 0;
+    let movieFocus: HTMLElement | null = null;
 
     const chipsOf = (m: Mode) => Array.from(chipRows[m].querySelectorAll<HTMLButtonElement>('.chip'));
 
@@ -2352,6 +2359,11 @@ const genres = [
       const meta = movieMetaById.get(id);
       if (!card && !meta) return;
 
+      if (movieReader.hidden) {
+        movieScrollY = window.scrollY;
+        movieFocus = document.activeElement as HTMLElement | null;
+      }
+
       movieCurrent = id;
       listView.hidden = true;
       movieReader.hidden = false;
@@ -2373,6 +2385,7 @@ const genres = [
         syncMeta();
       }
       scrollTop();
+      mTitle.focus({ preventScroll: true });
 
       try {
         const data = await loadMovie(id);
@@ -2385,7 +2398,7 @@ const genres = [
       }
     }
 
-    function closeMovie(save = true) {
+    function closeMovie(save = true, restore = true) {
       if (movieReader.hidden) return;
       if (variant === 'movie-item') {
         location.href = `${base}/movie/`;
@@ -2400,7 +2413,16 @@ const genres = [
         applyMovies();
         saveUrl();
       }
-      scrollTop();
+      if (restore && movieScrollY > 0) {
+        window.scrollTo({ top: movieScrollY, behavior: 'instant' as ScrollBehavior });
+      } else {
+        scrollTop();
+      }
+      if (restore && movieFocus?.isConnected && movieFocus.offsetParent !== null) {
+        movieFocus.focus({ preventScroll: true });
+      }
+      movieFocus = null;
+      movieScrollY = 0;
     }
 
     movieGrid.addEventListener('click', (e) => {
@@ -2421,7 +2443,7 @@ const genres = [
     chipRows.movie.addEventListener('click', (e) => {
       const chip = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.chip');
       if (!chip) return;
-      if (!movieReader.hidden) closeMovie(false);
+      if (!movieReader.hidden) closeMovie(false, false);
       setMovieCat(chip.dataset.cat || 'all');
     });
 
@@ -2950,7 +2972,7 @@ const genres = [
     }
 
     function setMode(value: Mode, save = true) {
-      if (!movieReader.hidden && !preMovie) closeMovie(false);
+      if (!movieReader.hidden && !preMovie) closeMovie(false, false);
       mode = value;
       // Своя палитра фона у каждой вкладки (см. body[data-mode] в global.css).
       document.body.dataset.mode = value;
@@ -2986,7 +3008,7 @@ const genres = [
             ? 'Неон, киберпанк, 4K…'
             : value === 'movie' ? 'Фильм, игра…' : 'Игра, подборка…';
 
-      if (!reader.hidden && !prePost) closePost(false);
+      if (!reader.hidden && !prePost) closePost(false, false);
 
       if (value === 'news') {
         for (const chip of chipsOf('news')) {
@@ -3085,7 +3107,7 @@ const genres = [
         return;
       }
       // Раздел выбран во время чтения — возвращаемся к списку.
-      if (!reader.hidden) closePost(false);
+      if (!reader.hidden) closePost(false, false);
       setNewsCat(chip.dataset.cat || 'all');
     });
 
@@ -3103,7 +3125,7 @@ const genres = [
     chipRows.nav.addEventListener('click', (e) => {
       const chip = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.chip');
       if (!chip) return;
-      if (!reader.hidden) closePost(false);
+      if (!reader.hidden) closePost(false, false);
       setNavCat(chip.dataset.cat || 'all');
     });
 
@@ -3236,6 +3258,13 @@ const genres = [
       const meta = bySlug.get(slug);
       if (!meta) return;
 
+      // Запоминаем место в списке только при входе из ленты, а не из «Читать
+      // дальше»: иначе возврат уводил бы не туда.
+      if (reader.hidden) {
+        listScrollY = window.scrollY;
+        listFocus = document.activeElement as HTMLElement | null;
+      }
+
       current = slug;
       listView.hidden = true;
       reader.hidden = false;
@@ -3264,6 +3293,9 @@ const genres = [
         syncMeta();
       }
       scrollTop();
+      // Фокус на заголовок: скринридер сразу зачитывает материал, а не
+      // остаётся на карточке, которая уже скрыта.
+      rTitle.focus({ preventScroll: true });
 
       // Заголовок показали сразу — дальше догружаем тело.
       try {
@@ -3302,7 +3334,7 @@ const genres = [
       }
     }
 
-    function closePost(push = true) {
+    function closePost(push = true, restore = true) {
       // Статическая страница материала существует отдельно — возвращаемся
       // на список полноценной навигацией, без пустой сетки.
       if (variant === 'item') {
@@ -3321,7 +3353,16 @@ const genres = [
         else if (mode === 'nav') applyNav();
         else applyNews();
       }
-      scrollTop();
+      if (restore && listScrollY > 0) {
+        window.scrollTo({ top: listScrollY, behavior: 'instant' as ScrollBehavior });
+      } else {
+        scrollTop();
+      }
+      if (restore && listFocus?.isConnected && listFocus.offsetParent !== null) {
+        listFocus.focus({ preventScroll: true });
+      }
+      listFocus = null;
+      listScrollY = 0;
     }
 
     function updateProgress() {
