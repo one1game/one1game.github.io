@@ -2,6 +2,12 @@
   "ok": true,
   "items": [
     {
+      "videoId": "eyZeH6liVKE",
+      "title": "припосня #sod2 #зомби",
+      "publishedAt": "2026-12-05T06:55:08+00:00",
+      "thumbnail": "https://i2.ytimg.com/vi/eyZeH6liVKE/hqdefault.jpg"
+    },
+    {
       "videoId": "cDrZY44uNbg",
       "title": "Не бойся ночи, ветер рядом… А вокруг одни зомби! | State of Decay 2",
       "publishedAt": "2026-12-04T18:56:05+00:00",
@@ -30,12 +36,6 @@
       "title": "1980-е, ночь, Нью-Йорк — синтвейв радио (synthwave / retrowave)",
       "publishedAt": "2026-11-30T03:14:45+00:00",
       "thumbnail": "https://i4.ytimg.com/vi/kN8lQ-yoZ00/hqdefault.jpg"
-    },
-    {
-      "videoId": "LFNMRRayBt0",
-      "title": "Выбрал свидание вместо спасения брата в GTA 4",
-      "publishedAt": "2026-11-29T07:34:21+00:00",
-      "thumbnail": "https://i1.ytimg.com/vi/LFNMRRayBt0/hqdefault.jpg"
     }
   ]
 }
