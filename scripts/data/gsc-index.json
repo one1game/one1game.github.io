@@ -1,10 +1,10 @@
 {
  "site": "sc-domain:one1game.org",
- "total": 15,
+ "total": 6,
  "states": {
   "Page with redirect": 1,
-  "Crawled - currently not indexed": 8,
-  "URL is unknown to Google": 6
+  "Submitted and indexed": 1,
+  "URL is unknown to Google": 4
  },
  "urls": [
   {
@@ -18,17 +18,17 @@
    "googleCanonical": "https://one1game.org/app/"
   },
   {
-   "url": "https://one1game.org/archive",
+   "url": "https://one1game.org/app/",
    "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "Crawled - currently not indexed",
+   "verdict": "PASS",
+   "coverage": "Submitted and indexed",
    "robots": "ALLOWED",
    "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-10-17",
-   "googleCanonical": "https://one1game.org/archive"
+   "lastCrawl": "2026-11-26",
+   "googleCanonical": "https://one1game.org/app/"
   },
   {
-   "url": "https://one1game.org/potyanet-li-igra",
+   "url": "https://one1game.org/app/music/",
    "group": "хабы и разделы",
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -38,17 +38,7 @@
    "googleCanonical": null
   },
   {
-   "url": "https://one1game.org/igry-bez-videokarty",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "Crawled - currently not indexed",
-   "robots": "ALLOWED",
-   "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-10-10",
-   "googleCanonical": "https://one1game.org/igry-bez-videokarty"
-  },
-  {
-   "url": "https://one1game.org/besplatnye-igry-dlya-slabyh-pk",
+   "url": "https://one1game.org/app/oboi/",
    "group": "хабы и разделы",
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -58,17 +48,7 @@
    "googleCanonical": null
   },
   {
-   "url": "https://one1game.org/igry-dlya-slabyh-noutbukov-4gb-ozu",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "Crawled - currently not indexed",
-   "robots": "ALLOWED",
-   "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-10-10",
-   "googleCanonical": "https://one1game.org/igry-dlya-slabyh-noutbukov-4gb-ozu"
-  },
-  {
-   "url": "https://one1game.org/kooperativnye-igry-dlya-slabyh-pk",
+   "url": "https://one1game.org/app/movie/",
    "group": "хабы и разделы",
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -78,7 +58,7 @@
    "googleCanonical": null
   },
   {
-   "url": "https://one1game.org/shuter-igry-dlya-slabyh-noutbukov",
+   "url": "https://one1game.org/app/nav/",
    "group": "хабы и разделы",
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -86,76 +66,6 @@
    "indexing": "INDEXING_STATE_UNSPECIFIED",
    "lastCrawl": "",
    "googleCanonical": null
-  },
-  {
-   "url": "https://one1game.org/rpg-igry-dlya-slabyh-noutbukov",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "Crawled - currently not indexed",
-   "robots": "ALLOWED",
-   "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-10-10",
-   "googleCanonical": "https://one1game.org/rpg-igry-dlya-slabyh-noutbukov"
-  },
-  {
-   "url": "https://one1game.org/igry-dlya-slabyh-noutbukov-onlajn",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "URL is unknown to Google",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-   "indexing": "INDEXING_STATE_UNSPECIFIED",
-   "lastCrawl": "",
-   "googleCanonical": null
-  },
-  {
-   "url": "https://one1game.org/category/obzory",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "URL is unknown to Google",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-   "indexing": "INDEXING_STATE_UNSPECIFIED",
-   "lastCrawl": "",
-   "googleCanonical": null
-  },
-  {
-   "url": "https://one1game.org/category/gajdy",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "Crawled - currently not indexed",
-   "robots": "ALLOWED",
-   "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-10-21",
-   "googleCanonical": "https://one1game.org/category/gajdy"
-  },
-  {
-   "url": "https://one1game.org/besplatnye-igry",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "Crawled - currently not indexed",
-   "robots": "ALLOWED",
-   "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-10-12",
-   "googleCanonical": "https://one1game.org/besplatnye-igry"
-  },
-  {
-   "url": "https://one1game.org/skidki-na-igry",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "Crawled - currently not indexed",
-   "robots": "ALLOWED",
-   "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-10-23",
-   "googleCanonical": "https://one1game.org/skidki-na-igry"
-  },
-  {
-   "url": "https://one1game.org/vo-chto-poigrat",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "Crawled - currently not indexed",
-   "robots": "ALLOWED",
-   "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-10-12",
-   "googleCanonical": "https://one1game.org/vo-chto-poigrat"
   }
  ]
 }
