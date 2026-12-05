@@ -10,9 +10,10 @@ export interface BrowserGame {
   genres: string[];
   colors: [string, string];
   badge?: string;
+  poster?: string;
 }
 
-export const BROWSER_GAMES_UPDATED = '2026-12-05';
+export const BROWSER_GAMES_UPDATED = '2026-12-06';
 
 export const BROWSER_GAMES: BrowserGame[] = [
   {
@@ -23,6 +24,7 @@ export const BROWSER_GAMES: BrowserGame[] = [
     href: '/go/games/utki/',
     genres: ['аркада', 'шутер'],
     colors: ['#f7b733', '#fc4a1a'],
+    poster: '/go/games/utki/poster-800.webp',
   },
   {
     slug: 'fishing',
@@ -32,6 +34,7 @@ export const BROWSER_GAMES: BrowserGame[] = [
     href: '/go/games/fishing/',
     genres: ['симулятор', 'рыбалка'],
     colors: ['#38bdf8', '#0ea5e9'],
+    poster: '/go/games/fishing/poster-800.webp',
   },
   {
     slug: 'slon',

@@ -5,8 +5,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#050810">
-<meta name="description" content="Утки — браузерная аркада: сбивай уток, не дай им обкакать пушку. Играй на компьютере и телефоне без установки.">
-<title>Утки</title>
+<meta name="description" content="Утки — браузерная аркада онлайн: сбивай уток из пушки, набирай очки, проходи уровни и не дай обкакать пушку. Играй бесплатно на ПК и телефоне без установки.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://one1game.org/go/games/utki/">
+<meta name="author" content="One1Game">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="One1Game">
+<meta property="og:title" content="Утки — браузерная аркада онлайн | One1Game">
+<meta property="og:description" content="Сбивай уток из пушки, набирай очки и не дай обкакать пушку. Бесплатно в браузере на ПК и телефоне.">
+<meta property="og:url" content="https://one1game.org/go/games/utki/">
+<meta property="og:image" content="https://one1game.org/go/games/utki/poster-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Утки — браузерная аркада One1Game">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Утки — браузерная аркада онлайн | One1Game">
+<meta name="twitter:description" content="Сбивай уток из пушки и не дай обкакать пушку. Бесплатно в браузере.">
+<meta name="twitter:image" content="https://one1game.org/go/games/utki/poster-og.jpg">
+<title>Утки — браузерная аркада онлайн, играть бесплатно | One1Game</title>
+<link rel="preload" as="image" href="poster.webp" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Утки","url":"https://one1game.org/go/games/utki/","image":"https://one1game.org/go/games/utki/poster-og.jpg","description":"Браузерная аркада «Утки»: сбивай уток из пушки, набирай очки, проходи уровни и не дай обкакать пушку. Играй бесплатно на ПК и телефоне без установки.","genre":["Аркада","Шутер"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"RUB","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","name":"One1Game","url":"https://one1game.org/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://one1game.org/app/"},{"@type":"ListItem","position":2,"name":"Браузерные игры","item":"https://one1game.org/app/games/"},{"@type":"ListItem","position":3,"name":"Утки","item":"https://one1game.org/go/games/utki/"}]}
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -127,6 +151,15 @@ canvas{display:block}
   gap:8px;
 }
 .screen.hidden{display:none}
+
+/* Стартовый экран: постер игры под затемнением, чтобы заголовок читался */
+#start{
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(5,8,16,.62) 0%, rgba(5,8,16,.28) 52%, rgba(5,8,16,0) 76%),
+    linear-gradient(180deg, rgba(5,8,16,.5) 0%, rgba(5,8,16,.86) 100%),
+    url("poster.webp") center / cover no-repeat,
+    #050810;
+}
 .screen h1{
   font-size:clamp(36px,9vw,64px);
   font-weight:900;letter-spacing:2px;
@@ -176,6 +209,18 @@ canvas{display:block}
   letter-spacing:.2px;
 }
 .screen .hint b{color:rgba(255,255,255,.82);font-weight:700}
+.screen .seo-desc{
+  max-width:560px;margin-top:12px;
+  color:rgba(255,255,255,.62);
+  font-size:12.5px;line-height:1.55;
+}
+.seo-link{
+  display:inline-block;margin-top:12px;padding-bottom:2px;
+  color:#7fd8ff;font-size:12.5px;font-weight:700;text-decoration:none;
+  border-bottom:1px solid rgba(127,216,255,.45);
+}
+.seo-link:hover{color:#fff}
+.seo-note{margin-top:10px;font-size:12px;color:#ffb3b3}
 
 #pause h1{
   background:linear-gradient(180deg,#fff 0%,#5fd3ff 100%);
@@ -240,6 +285,9 @@ canvas{display:block}
     <span><b>ПК:</b> мышь — прицел · ЛКМ или Пробел — выстрел · A/D или ←/→ — движение · P — пауза</span>
     <span><b>Телефон:</b> левая часть экрана — джойстик, кнопка 🔥 справа — огонь</span>
   </p>
+  <p class="seo-desc">Браузерная аркада «Утки»: сбивай уток из пушки, набирай очки, проходи уровни и не дай обкакать пушку. Играй бесплатно онлайн на компьютере или телефоне — без установки.</p>
+  <a class="seo-link" href="/app/games/">← Все браузерные игры</a>
+  <noscript><p class="seo-note">Для игры нужен JavaScript. <a href="/app/games/">Все браузерные игры</a>.</p></noscript>
 </div>
 
 <div id="pause" class="screen hidden">

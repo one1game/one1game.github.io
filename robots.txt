@@ -1,9 +1,10 @@
-# Единственная публичная версия сайта — приложение /app/.
-# Всё остальное закрыто на уровне Cloudflare Pages Functions
-# (functions/_middleware.js): старый адрес отдаёт 301 на /app/.
-# Витрина мини-игр /go/ живёт для людей, но в поиске ей не место.
+# Публичная версия сайта — приложение /app/.
+# Мини-игры «Утки» и «Рыбалка 2D» открыты для поиска, остальные /go/ закрыты.
 User-agent: *
 Allow: /
-Disallow: /go
+Allow: /go/games/utki/
+Allow: /go/games/fishing/
+Disallow: /go/
+Disallow: /api/
 
 Sitemap: https://one1game.org/sitemap.xml

@@ -46,6 +46,9 @@ const entries: Entry[] = [
   { loc: `${site}${base}/nav/`, lastmod: catalog.stats.generated, changefreq: 'daily', priority: '0.9' },
   { loc: `${site}${base}/music/`, lastmod: catalog.stats.generated, changefreq: 'daily', priority: '0.8' },
   { loc: `${site}${base}/games/`, lastmod: BROWSER_GAMES_UPDATED, changefreq: 'weekly', priority: '0.8' },
+  // Две браузерные игры, открытые для поиска (robots.txt разрешает именно эти каталоги).
+  { loc: `${site}/go/games/utki/`, lastmod: BROWSER_GAMES_UPDATED, changefreq: 'monthly', priority: '0.8' },
+  { loc: `${site}/go/games/fishing/`, lastmod: BROWSER_GAMES_UPDATED, changefreq: 'monthly', priority: '0.8' },
 ];
 
 for (const post of posts) {

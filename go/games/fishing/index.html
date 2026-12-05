@@ -5,31 +5,59 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#87CEEB">
-<title>Рыбалка 2D</title>
+<meta name="description" content="Рыбалка 2D — браузерная игра онлайн: забрасывай удочку, лови рыбу, готовь улов на мангале и следи за голодом и жаждой. Играй бесплатно на ПК и телефоне без установки.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://one1game.org/go/games/fishing/">
+<meta name="author" content="One1Game">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="One1Game">
+<meta property="og:title" content="Рыбалка 2D — браузерная игра онлайн | One1Game">
+<meta property="og:description" content="Забрось удочку, поймай рыбу, приготовь улов на мангале и не забудь про воду. Бесплатно в браузере на ПК и телефоне.">
+<meta property="og:url" content="https://one1game.org/go/games/fishing/">
+<meta property="og:image" content="https://one1game.org/go/games/fishing/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Рыбалка 2D — браузерная игра One1Game">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Рыбалка 2D — браузерная игра онлайн | One1Game">
+<meta name="twitter:description" content="Забрось удочку, поймай рыбу, приготовь улов. Бесплатно в браузере.">
+<meta name="twitter:image" content="https://one1game.org/go/games/fishing/og.jpg">
+<title>Рыбалка 2D — браузерная игра онлайн, играть бесплатно | One1Game</title>
+<link rel="preload" as="image" href="poster.webp" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Рыбалка 2D","url":"https://one1game.org/go/games/fishing/","image":"https://one1game.org/go/games/fishing/og.jpg","description":"Браузерная игра «Рыбалка 2D»: забрасывай удочку, лови рыбу, готовь улов на мангале и следи за голодом и жаждой. Играй бесплатно на ПК и телефоне без установки.","genre":["Симулятор","Рыбалка"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"RUB","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","name":"One1Game","url":"https://one1game.org/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://one1game.org/app/"},{"@type":"ListItem","position":2,"name":"Браузерные игры","item":"https://one1game.org/app/games/"},{"@type":"ListItem","position":3,"name":"Рыбалка 2D","item":"https://one1game.org/go/games/fishing/"}]}
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;touch-action:none;background:#87CEEB;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 #c{display:block;width:100vw;height:100vh;position:fixed;top:0;left:0}
-#hud{position:fixed;top:12px;left:14px;z-index:10;pointer-events:none;display:flex;flex-direction:column;gap:6px}
+#hud{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:calc(14px + env(safe-area-inset-left,0px));z-index:10;pointer-events:none;display:flex;flex-direction:column;gap:6px}
 .statBar{width:130px;height:14px;background:rgba(0,0,0,.5);border:2px solid #fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .statFill{height:100%;width:100%;transition:width .3s}
 #foodFill{background:linear-gradient(90deg,#e89b2c,#ffd166)}
 #waterFill{background:linear-gradient(90deg,#3a8ab8,#7ec8e0)}
 .statLabel{font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);font-weight:700;letter-spacing:.5px}
-#cb{position:fixed;bottom:34px;right:24px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffe8a3 0%,#ffd87a 30%,#e89b2c 70%,#c47a1a 100%);border:4px solid #fff;box-shadow:0 8px 20px rgba(200,120,40,.4),0 0 0 6px rgba(255,200,100,.2),inset 0 -4px 10px rgba(160,90,20,.3),inset 0 4px 10px rgba(255,255,255,.5);z-index:30;display:flex;align-items:center;justify-content:center;color:#7a4a10;font-weight:800;font-size:14px;letter-spacing:.5px;text-shadow:0 1px 0 rgba(255,255,255,.6);touch-action:none;user-select:none;cursor:pointer;will-change:transform;transform:translateZ(0)}
+#cb{position:fixed;bottom:calc(34px + env(safe-area-inset-bottom,0px));right:calc(24px + env(safe-area-inset-right,0px));width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffe8a3 0%,#ffd87a 30%,#e89b2c 70%,#c47a1a 100%);border:4px solid #fff;box-shadow:0 8px 20px rgba(200,120,40,.4),0 0 0 6px rgba(255,200,100,.2),inset 0 -4px 10px rgba(160,90,20,.3),inset 0 4px 10px rgba(255,255,255,.5);z-index:30;display:flex;align-items:center;justify-content:center;color:#7a4a10;font-weight:800;font-size:14px;letter-spacing:.5px;text-shadow:0 1px 0 rgba(255,255,255,.6);touch-action:none;user-select:none;cursor:pointer;will-change:transform;transform:translateZ(0)}
 #cb.a{transform:scale(.9) translateZ(0)}
 #cb.bite{animation:bp .3s infinite alternate;background:radial-gradient(circle at 35% 25%,#ff9090 0%,#ff5555 30%,#c41a1a 70%,#7a0808 100%)}
 @keyframes bp{from{box-shadow:0 8px 20px rgba(200,40,40,.5),0 0 0 6px rgba(255,100,100,.3),inset 0 -4px 10px rgba(120,20,20,.3),inset 0 4px 10px rgba(255,255,255,.5)}to{box-shadow:0 8px 30px rgba(255,60,60,.8),0 0 0 14px rgba(255,100,100,.1),inset 0 -4px 10px rgba(120,20,20,.3),inset 0 4px 10px rgba(255,255,255,.5)}}
 #cb span{position:relative;z-index:2;pointer-events:none}
 #pr{position:absolute;inset:-14px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s}
 #pr.v{opacity:1;visibility:visible}
-#soundBtn{position:fixed;top:12px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);border:2px solid rgba(120,180,230,.5);color:#e89b2c;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:40;cursor:pointer;transition:transform .12s;box-shadow:0 3px 10px rgba(80,140,200,.15)}
+#soundBtn{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);border:2px solid rgba(120,180,230,.5);color:#e89b2c;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:40;cursor:pointer;transition:transform .12s;box-shadow:0 3px 10px rgba(80,140,200,.15)}
 #soundBtn.off{opacity:.5}
 #soundBtn:active{transform:scale(.9)}
-#closeInv{position:fixed;top:12px;right:60px;width:38px;height:38px;border-radius:50%;background:rgba(255,80,80,.9);border:2px solid #fff;color:#fff;font-size:20px;font-weight:800;display:none;align-items:center;justify-content:center;z-index:50;cursor:pointer;box-shadow:0 3px 12px rgba(200,40,40,.5);line-height:1}
+#closeInv{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(60px + env(safe-area-inset-right,0px));width:38px;height:38px;border-radius:50%;background:rgba(255,80,80,.9);border:2px solid #fff;color:#fff;font-size:20px;font-weight:800;display:none;align-items:center;justify-content:center;z-index:50;cursor:pointer;box-shadow:0 3px 12px rgba(200,40,40,.5);line-height:1}
 #closeInv.show{display:flex}
 #closeInv:active{transform:scale(.9)}
-#invBar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(20,30,50,.97),rgba(20,30,50,.85));padding:10px 12px;display:none;z-index:45;border-top:3px solid rgba(160,220,255,.4)}
+#invBar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(20,30,50,.97),rgba(20,30,50,.85));padding:10px calc(12px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));display:none;z-index:45;border-top:3px solid rgba(160,220,255,.4)}
+/* Разрешаем скролл там, где он реально нужен (панель обучения и слоты) */
+.screen,.screen .panel{touch-action:pan-y}
+#invSlots{touch-action:pan-x}
 #invBar.show{display:block}
 #invBarLabel{color:#ffe8a3;font-size:11px;font-weight:800;text-align:center;margin-bottom:6px;letter-spacing:.5px}
 #invSlots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:500px;margin:0 auto}
@@ -41,12 +69,50 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-sy
 @keyframes readyPulse{from{box-shadow:0 0 0 0 rgba(122,222,128,.7)}to{box-shadow:0 0 0 6px rgba(122,222,128,0)}}
 .invEmoji{font-size:20px;line-height:1}
 .invLabel{font-size:8px;font-weight:800;color:#3a2a10;text-align:center;line-height:1;margin-top:1px}
-@media(orientation:landscape){#cb{bottom:20px;right:20px;width:86px;height:86px;font-size:12px}#soundBtn{top:8px;right:10px;width:34px;height:34px;font-size:16px}#hud{top:8px;left:10px}.statBar{width:110px;height:12px}#closeInv{top:8px;right:52px;width:34px;height:34px;font-size:18px}#invSlots{max-width:420px}}
+#foodFill.low,#waterFill.low{background:linear-gradient(90deg,#ff5a5a,#ffb36b)!important;animation:lowPulse .8s infinite alternate}
+@keyframes lowPulse{from{opacity:.55}to{opacity:1}}
+
+/* ── стартовый экран, пауза и поворот ── */
+.screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));background:radial-gradient(ellipse at center,rgba(8,28,46,.72),rgba(4,16,28,.94));color:#fff;text-align:center}
+.screen.hide{display:none}
+/* Стартовый экран: ключевой арт игры под затемнением */
+#start{
+    background:
+        radial-gradient(ellipse at 50% 42%,rgba(4,20,32,.5) 0%,rgba(4,20,32,.18) 58%,rgba(4,20,32,0) 80%),
+        linear-gradient(180deg,rgba(4,20,32,.42) 0%,rgba(4,20,32,.9) 100%),
+        url("poster.webp") center/cover no-repeat,
+        #07131f;
+}
+.seo-link{display:inline-block;margin-top:14px;color:#9fd6ea;font-size:12.5px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(159,214,234,.45);padding-bottom:2px}
+.seo-link:hover{color:#fff}
+.seo-note{margin-top:10px;font-size:12px;color:#ffb3b3}
+.screen .panel{max-width:660px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;-webkit-overflow-scrolling:touch;background:rgba(8,26,42,.78);border:1px solid rgba(160,220,255,.35);border-radius:18px;padding:22px 20px;box-shadow:0 24px 60px -30px rgba(0,0,0,.9)}
+.screen h1{margin:0 0 8px;font-size:clamp(28px,6vw,46px);letter-spacing:1px;color:#ffe8a3;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+.screen .lead{margin:0 auto 10px;max-width:520px;color:#cfe9f5;font-size:13.5px;line-height:1.55}
+.screen .controls{display:grid;gap:7px;margin:14px 0 18px;text-align:left;color:#bddcec;font-size:12.5px;line-height:1.5}
+.screen .controls b{color:#fff}
+.screen button{padding:14px 46px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffd166,#e89b2c);color:#4a2a08;font-size:18px;font-weight:800;letter-spacing:.5px;cursor:pointer;box-shadow:0 5px 0 #b06a10,0 12px 26px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.screen button:active{transform:translateY(4px);box-shadow:0 1px 0 #b06a10,0 6px 14px rgba(0,0,0,.35)}
+.screen button:focus-visible{outline:2px solid #7ec8e0;outline-offset:3px}
+#pauseHint{cursor:pointer;background:radial-gradient(ellipse at center,rgba(8,28,46,.55),rgba(4,16,28,.82))}
+#pauseHint h1{color:#7ec8e0}
+#rotateHint{position:fixed;inset:0;z-index:1100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:#07131f;color:#fff;text-align:center}
+#rotateHint .ico{font-size:64px;animation:rotAnim 2s ease-in-out infinite}
+@keyframes rotAnim{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+#rotateHint h2{color:#ffd166;font-size:22px}
+#rotateHint p{color:rgba(255,255,255,.65);font-size:14px}
+@media (orientation:portrait) and (pointer:coarse){#rotateHint{display:flex}}
+
+#toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:950;max-width:86vw;padding:10px 16px;border-radius:12px;background:rgba(8,24,38,.92);border:1px solid rgba(160,220,255,.35);color:#eaf6ff;font-size:13px;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(orientation:landscape){#cb{bottom:calc(20px + env(safe-area-inset-bottom,0px));right:calc(20px + env(safe-area-inset-right,0px));width:86px;height:86px;font-size:12px}#soundBtn{top:calc(8px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:34px;height:34px;font-size:16px}#hud{top:calc(8px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px))}.statBar{width:110px;height:12px}#closeInv{top:calc(8px + env(safe-area-inset-top,0px));right:calc(52px + env(safe-area-inset-right,0px));width:34px;height:34px;font-size:18px}#invSlots{max-width:420px}}
+/* Узкие телефоны в ландшафте: маленькая кнопка заброса не закрывает пиво */
+@media (orientation:landscape) and (max-width:700px){#cb{bottom:calc(14px + env(safe-area-inset-bottom,0px));right:calc(10px + env(safe-area-inset-right,0px));width:74px;height:74px;font-size:11px}}
 </style>
-  <script defer src="/player.js?v=3"></script>
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c" aria-label="Игровое поле: рыбалка"></canvas>
 
 <div id="hud">
     <div>
@@ -60,13 +126,42 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-sy
 </div>
 
 <div id="cb"><span>ЗАБРОС</span><canvas id="pr" width="240" height="240"></canvas></div>
-<div id="soundBtn">🔊</div>
-<div id="closeInv">✕</div>
+<div id="soundBtn" role="button" tabindex="0" aria-label="Звук">🔊</div>
+<div id="closeInv" role="button" tabindex="0" aria-label="Закрыть инвентарь">✕</div>
 
 <div id="invBar">
     <div id="invBarLabel">🎒 ИНВЕНТАРЬ · тап на рыбу → на мангал</div>
     <div id="invSlots"></div>
 </div>
+
+<div id="start" class="screen">
+    <div class="panel">
+        <h1>🎣 РЫБАЛКА 2D</h1>
+        <p class="lead">Браузерная игра «Рыбалка 2D»: забрось удочку, поймай рыбу, приготовь улов на мангале и не забудь про воду. Голод и жажда медленно растут — следи за полосками слева.</p>
+        <div class="controls">
+            <span><b>ПК:</b> мышь — прицел · зажми ЛКМ по «ЗАБРОС» или Пробел — заброс · клик по утке — камень · A/D/W/S — камера · E — инвентарь · Q — съесть · R — пиво</span>
+            <span><b>Телефон:</b> левый нижний угол — прицел, остальное — камера · «ЗАБРОС» — заряд · тап по утке — камень</span>
+        </div>
+        <button id="startBtn" type="button">ИГРАТЬ</button>
+        <a class="seo-link" href="/app/games/">← Все браузерные игры</a>
+        <noscript><p class="seo-note">Для игры нужен JavaScript. <a href="/app/games/">Все браузерные игры</a>.</p></noscript>
+    </div>
+</div>
+
+<div id="pauseHint" class="screen hide">
+    <div class="panel">
+        <h1>ПАУЗА</h1>
+        <p class="lead">Коснись экрана или нажми любую клавишу, чтобы продолжить.</p>
+    </div>
+</div>
+
+<div id="rotateHint">
+    <div class="ico">📱</div>
+    <h2>Поверни телефон</h2>
+    <p>Игра работает горизонтально</p>
+</div>
+
+<div id="toast"></div>
 
 <script>
 (function(){
@@ -80,8 +175,17 @@ const sBtn=document.getElementById('soundBtn');
 const foodFill=document.getElementById('foodFill'),waterFill=document.getElementById('waterFill');
 const invBar=document.getElementById('invBar'),invSlots=document.getElementById('invSlots'),invBarLabel=document.getElementById('invBarLabel');
 const closeInvBtn=document.getElementById('closeInv');
+const startScreen=document.getElementById('start');
+const startBtn=document.getElementById('startBtn');
+const pauseHint=document.getElementById('pauseHint');
+const rotateHint=document.getElementById('rotateHint');
+const toastEl=document.getElementById('toast');
 let W=0,H=0,HW=0,HH=0,DPR=Math.min(window.devicePixelRatio||1,LE?1.25:2);
-let paused=false,lastInteraction=performance.now(),IDLE_TIMEOUT=6000;
+let started=false,paused=false,lastInteraction=performance.now(),IDLE_TIMEOUT=120000;
+const FINE=matchMedia('(pointer:fine)').matches;
+const portraitMQ=matchMedia('(orientation:portrait) and (pointer:coarse)');
+const keys=new Set();
+let spaceHeld=false,toastTimer=0,beerReadyAt=0,waterWarned=false,foodWarned=false;
 
 // ============================================================
 // ИГРОВЫЕ ДАННЫЕ
@@ -174,18 +278,27 @@ function initLife(){
     stones.length=0;splashes.length=0;duckRespawnTimer=0;lastBirdChirp=0;lastDuckQuack=0;lastBubble=0;
 }
 function makeDuck(x){return{x,y:H*.5+Math.random()*H*.15,vx:(Math.random()-.5)*.3,ph:Math.random()*6.28,sc:.8+Math.random()*.3,flip:Math.random()>.5?1:-1,state:'swim',targetX:null,drownT:0,alpha:1,bobOffset:0}}
-function updZ(){jz.x=0;jz.y=H*.5;jz.w=W*.5;jz.h=H*.5;lz.x=W*.5;lz.y=0;lz.w=W*.5;lz.h=H*.55}
+function updZ(){jz.x=0;jz.y=H*.5;jz.w=W*.5;jz.h=H*.5;lz.x=0;lz.y=0;lz.w=W;lz.h=H}
 function applyResize(){
+    const prevW=W,prevH=H;
     W=innerWidth;H=innerHeight;HW=W/2;HH=H/2;
     if(cv.width===(W*DPR|0)&&cv.height===(H*DPR|0))return;   // размер не изменился — не пересобираем фон
     cv.width=W*DPR|0;cv.height=H*DPR|0;cv.style.width=W+'px';cv.style.height=H+'px';
-    ctx.setTransform(DPR,0,0,DPR,0,0);updZ();rendBG();initLife();
+    ctx.setTransform(DPR,0,0,DPR,0,0);updZ();rendBG();
+    // Адресная строка телефона меняет высоту на ~60px. Раньше это сбрасывало
+    // уток, рыбу и камни посреди игры. Пересоздаём живность только при
+    // заметной смене размера (поворот/другое окно).
+    if(!lifeReady||Math.abs(W-prevW)>80||Math.abs(H-prevH)>200){
+        initLife();lifeReady=true;
+    }
+    drawDyn();   // не оставляем пустой кадр под оверлеем после resize
 }
+let lifeReady=false;
 // Мобильные браузеры дёргают resize на показ/скрытие адресной строки: гасим дребезг,
 // иначе фон и расстановка пересобираются десятками раз (нагрев, батарея)
 let rzT=null;
 function resize(){clearTimeout(rzT);rzT=setTimeout(applyResize,200)}
-function markInteraction(){lastInteraction=performance.now();if(paused)paused=false}
+function markInteraction(){lastInteraction=performance.now();if(paused){paused=false;pauseHint.classList.add('hide')}}
 
 const bc=document.createElement('canvas'),bx=bc.getContext('2d',{alpha:false});
 
@@ -274,13 +387,15 @@ function addFishToInventory(fishType,weight){
 }
 
 function openInventory(){
-    invOpen=true;
+    if(!started)return;
+    cancelCharge();
+    invOpen=true;markInteraction();
     invBar.classList.add('show');
     closeInvBtn.classList.add('show');
     renderInventory();
 }
 function closeInventory(){
-    invOpen=false;
+    invOpen=false;markInteraction();
     invBar.classList.remove('show');
     closeInvBtn.classList.remove('show');
 }
@@ -337,11 +452,64 @@ function renderInventory(){
     }
 }
 
-function updateHUD(){
-    foodFill.style.width=Math.max(0,Math.min(100,player.food*100))+'%';
-    waterFill.style.width=Math.max(0,Math.min(100,player.water*100))+'%';
+let hudFood=-1,hudWater=-1;
+function updateHUD(force){
+    const f=Math.max(0,Math.min(1,player.food));
+    const w=Math.max(0,Math.min(1,player.water));
+    // Обновляем DOM не каждый кадр, а при заметном изменении: меньше layout-работы
+    if(force||Math.abs(f-hudFood)>=0.005){
+        foodFill.style.width=(f*100)+'%';
+        foodFill.classList.toggle('low',f<.25);
+        hudFood=f;
+    }
+    if(force||Math.abs(w-hudWater)>=0.005){
+        waterFill.style.width=(w*100)+'%';
+        waterFill.classList.toggle('low',w<.25);
+        hudWater=w;
+    }
+    if(f<.22&&!foodWarned){foodWarned=true;showToast('Голод: поймай рыбу и приготовь её на мангале');}
+    if(f>.35)foodWarned=false;
+    if(w<.22&&!waterWarned){waterWarned=true;showToast('Жажда: тапни по пиву справа');}
+    if(w>.35)waterWarned=false;
 }
-updateHUD();
+updateHUD(true);
+
+function showToast(text){
+    if(!toastEl)return;
+    toastEl.textContent=text;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2600);
+}
+function setPaused(value){
+    if(paused===value)return;
+    paused=value;
+    if(paused){keys.clear();spaceHeld=false;js.a=false;lk.a=false;}
+    pauseHint.classList.toggle('hide',!paused);
+}
+function cancelCharge(){
+    if(G.state!=='charging')return;
+    G.state='idle';G.pow=0;
+    cb.classList.remove('a');pr.classList.remove('v');
+    try{Snd.chargeStop()}catch(e){}
+}
+function startGame(){
+    if(started)return;
+    started=true;
+    startScreen.classList.add('hide');
+    lastInteraction=performance.now();
+    try{Snd.init();Snd.resume();Snd.startMusic()}catch(e){}
+    markInteraction();
+}
+function drinkBeer(){
+    const now=performance.now();
+    if(now<beerReadyAt)return;
+    beerReadyAt=now+900;
+    player.water=Math.min(1,player.water+0.4);
+    updateHUD(true);
+    try{Snd.drink()}catch(e){}
+    showToast('Пиво освежает: вода +40%');
+}
 
 // ============================================================
 // ВВОД
@@ -349,34 +517,34 @@ updateHUD();
 function cbtn(x,y){const r=cb.getBoundingClientRect();return Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)<r.width*.7}
 function hitDuck(x,y){const yO=pl.yaw*W*.15;for(let i=ducks.length-1;i>=0;i--){const d=ducks[i];if(d.state==='drowning'||d.state==='dead')continue;if(Math.hypot(x-(d.x-yO*.5),y-d.y)<22*d.sc)return d}return null}
 function throwStone(t){const yO=pl.yaw*W*.15;stones.push({x:t.x-yO*.5,y:H*.82,tx:t.x-yO*.5,ty:t.y,t:0,dur:.4,target:t})}
-function onTap(x,y){if(!js.a&&!lk.a){const d=hitDuck(x,y);if(d){throwStone(d);return true}}return false}
+function onTap(x,y){const d=hitDuck(x,y);if(d){throwStone(d);return true}return false}
 
-function hitSadok(x,y){const sx=W*.32,sy=H*.815;return Math.hypot(x-sx,y-sy)<55}
+function hitSadok(x,y){const sx=W*.32,sy=H*.815;return Math.hypot(x-sx,y-sy)<42}
 function hitBeer(x,y){const bx2=W*.82,by=H*.85;return Math.hypot(x-bx2,y-by+10)<32}
 function hitMangal(x,y){const mx=W*.72,my=H*.815;return Math.hypot(x-mx,y-my+15)<70}
 
 function hTS(e){
     e.preventDefault();markInteraction();
-    if(invOpen)return;
+    if(!started||invOpen||paused)return;
     for(let i=0;i<e.changedTouches.length;i++){
         const t=e.changedTouches[i],x=t.clientX,y=t.clientY;
+        // Кнопка заброса — в приоритете: на телефоне она может визуально
+        // перекрывать мангал/пиво, и раньше тап уходил не туда.
+        if(cbtn(x,y)){onCastDown();continue}
         if(hitSadok(x,y)){openInventory();continue}
-        if(hitMangal(x,y)){ 
-            // Тап по мангалу: если есть готовое — съесть, иначе открыть инвентарь
+        if(hitBeer(x,y)){drinkBeer();continue}
+        if(hitMangal(x,y)){
             if(!eatReadyFish()){ openInventory(); }
             continue;
         }
-        if(hitBeer(x,y)){player.water=Math.min(1,player.water+0.4);updateHUD();try{Snd.drink()}catch(e){};continue}
-        if(cbtn(x,y)){onCastDown();continue}
-        const isDuckZone=x<lz.x||y>lz.y+lz.h;
-        if(isDuckZone&&onTap(x,y))continue;
+        if(onTap(x,y))continue;
         if(!js.a&&x<jz.x+jz.w&&y>jz.y){js.a=true;js.tid=t.identifier;js.sX=x;js.sY=y;js.dx=0;js.dy=0;continue}
-        if(!lk.a&&x>lz.x&&y<lz.y+lz.h){lk.a=true;lk.tid=t.identifier;lk.lX=x;lk.lY=y}
+        if(!lk.a){lk.a=true;lk.tid=t.identifier;lk.lX=x;lk.lY=y}
     }
 }
 function hTM(e){
     e.preventDefault();markInteraction();
-    if(invOpen)return;
+    if(!started||invOpen||paused)return;
     for(let i=0;i<e.changedTouches.length;i++){
         const t=e.changedTouches[i],x=t.clientX,y=t.clientY;
         if(js.a&&t.identifier===js.tid){let dx=x-js.sX,dy=y-js.sY;const d=Math.sqrt(dx*dx+dy*dy);if(d>js.mD){const k=js.mD/d;dx*=k;dy*=k}js.dx=dx/js.mD;js.dy=dy/js.mD;aim.x=js.dx;aim.y=-js.dy}
@@ -400,31 +568,43 @@ cv.addEventListener('touchcancel',hTE,{passive:false});
 let mD=false,mM=null;
 cv.addEventListener('mousedown',e=>{
     markInteraction();
-    if(invOpen)return;
+    if(!started||invOpen||paused)return;
     const x=e.clientX,y=e.clientY;
+    // Клик по утке — камень. Проверяем до зон камеры/прицела,
+    // иначе утки в верхней правой части экрана были «некликабельны».
+    const d=hitDuck(x,y);
+    if(d){throwStone(d);mD=true;mM='t';return}
+    if(cbtn(x,y)){onCastDown();mD=true;mM='c';return}
     if(hitSadok(x,y)){openInventory();return}
+    if(hitBeer(x,y)){drinkBeer();return}
     if(hitMangal(x,y)){
         if(!eatReadyFish()){openInventory();}
         return;
     }
-    if(hitBeer(x,y)){player.water=Math.min(1,player.water+0.4);updateHUD();try{Snd.drink()}catch(e){};return}
-    if(cbtn(x,y)){onCastDown();mD=true;mM='c';return}
-    if(x<jz.x+jz.w&&y>jz.y){mM='j';js.a=true;js.sX=x;js.sY=y}
-    else if(x>lz.x&&y<lz.y+lz.h){mM='l';lk.a=true;lk.lX=x;lk.lY=y}
-    else{mM='t'}
+    if(x<jz.x+jz.w&&y>jz.y){mM='j';js.a=true;js.sX=x;js.sY=y;js.dx=0;js.dy=0}
+    else{mM='l';lk.a=true;lk.lX=x;lk.lY=y}
     mD=true;
 });
 addEventListener('mousemove',e=>{
-    if(!mD||invOpen)return;markInteraction();
+    markInteraction();
+    if(invOpen)return;
     const x=e.clientX,y=e.clientY;
+    if(!mD){
+        // ПК: прицел заброса следует за мышью, но не «прилипает» к кнопкам HUD
+        if(FINE&&document.elementFromPoint&&document.elementFromPoint(x,y)===cv){
+            aim.x=Math.max(-1,Math.min(1,(x-W/2)/(W*.5)));
+            aim.y=Math.max(-1,Math.min(1,1-2*y/H));
+        }
+        return;
+    }
     if(mM==='j'){let dx=x-js.sX,dy=y-js.sY;const d=Math.sqrt(dx*dx+dy*dy);if(d>js.mD){const k=js.mD/d;dx*=k;dy*=k}js.dx=dx/js.mD;js.dy=dy/js.mD;aim.x=js.dx;aim.y=-js.dy}
     else if(mM==='l'){const dx=x-lk.lX,dy=y-lk.lY;lk.lX=x;lk.lY=y;tg.yaw-=dx*.0045;tg.pitch-=dy*.0035;tg.yaw=Math.max(-1,Math.min(1,tg.yaw));tg.pitch=Math.max(-.8,Math.min(.8,tg.pitch))}
 });
-addEventListener('mouseup',e=>{
-    if(mM==='c')onCastUp();
-    else if(mM==='t'&&!mMoved)onTap(e.clientX,e.clientY);
-    mD=false;mM=null;js.a=false;js.dx=0;js.dy=0;lk.a=false;
+addEventListener('mouseup',()=>{
+    if(G.state==='charging')onCastUp();
+    mD=false;mM=null;js.a=false;js.dx=0;js.dy=0;js.vX=0;js.vY=0;lk.a=false;
 });
+addEventListener('blur',()=>{keys.clear();spaceHeld=false;mD=false;mM=null;js.a=false;lk.a=false;cancelCharge()});
 
 closeInvBtn.addEventListener('click',()=>closeInventory());
 closeInvBtn.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();closeInventory()},{passive:false});
@@ -433,6 +613,7 @@ closeInvBtn.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagati
 // КНОПКА ЗАБРОСА
 // ============================================================
 function onCastDown(){
+    if(!started||invOpen||paused)return;
     if(G.state==='bite'){hookFish();return}
     if(G.state==='reeling')return;
     if(G.state==='waiting')return;
@@ -476,8 +657,16 @@ function hookFish(){
     setTimeout(()=>{if(canPlaySound())try{Snd.reel()}catch(e){}},50);
     setTimeout(()=>{
         if(G.state!=='reeling')return;
+        const caughtType=FISH_TYPES[G.fishType];
+        const caughtWeight=G.weight;
         const added=addFishToInventory(G.fishType,G.weight);
-        if(added){try{Snd.success()}catch(e){}}else{try{Snd.fail()}catch(e){}}
+        if(added){
+            try{Snd.success()}catch(e){}
+            showToast('Поймал: '+caughtType.name+' · '+caughtWeight.toFixed(2)+' кг');
+        }else{
+            try{Snd.fail()}catch(e){}
+            showToast('Инвентарь полон — приготовь рыбу на мангале');
+        }
         G.state='idle';G.fishType=null;G.pow=0;floatInWater=false;
         cb.classList.remove('bite');
     },1200);
@@ -514,9 +703,11 @@ function updateFishing(dt){
     const m=Math.sqrt(js.dx*js.dx+js.dy*js.dy);pl.speed=m>1?1:m;pl.bob+=dt*(m>.05?9*m:2);
     js.vX+=(js.dx-js.vX)*.3;js.vY+=(js.dy-js.vY)*.3;
 
-    player.food=Math.max(0,player.food-dt*0.003);
-    player.water=Math.max(0,player.water-dt*0.005);
-    updateHUD();
+    // ПК: камера с клавиатуры
+    if(keys.has('left'))tg.yaw=Math.max(-1,tg.yaw-dt*1.2);
+    if(keys.has('right'))tg.yaw=Math.min(1,tg.yaw+dt*1.2);
+    if(keys.has('up'))tg.pitch=Math.min(.8,tg.pitch+dt*.9);
+    if(keys.has('down'))tg.pitch=Math.max(-.8,tg.pitch-dt*.9);
 
     cookingCheckTimer+=dt;
     if(cookingCheckTimer>0.5){
@@ -529,6 +720,7 @@ function updateFishing(dt){
                 if(elapsed>=COOK_TIME){
                     inventory[i]={type:'ready',fishType:slot.fishType,weight:slot.weight};
                     try{Snd.readyDing()}catch(e){}
+                    showToast('Рыба готова — тапни по мангалу или нажми Q');
                     needRerender=true;
                 } else if(invOpen){
                     needRerender=true;
@@ -537,6 +729,14 @@ function updateFishing(dt){
         }
         if(needRerender&&invOpen)renderInventory();
     }
+
+    // Открытый инвентарь — пауза для рыбалки: поклёвка не пройдёт мимо,
+    // еда и вода не тратятся. Готовка при этом продолжает считаться.
+    if(invOpen)return;
+
+    player.food=Math.max(0,player.food-dt*0.003);
+    player.water=Math.max(0,player.water-dt*0.005);
+    updateHUD();
 
     if(G.state==='charging'){const el=performance.now()-G.chS;G.pow=Math.min(1,el/G.chD);drawPR();return}
     if(G.state==='flying'){
@@ -581,9 +781,23 @@ function updateFishing(dt){
 // ============================================================
 // ОТРИСОВКА МАНГАЛА И ПИВА
 // ============================================================
+let coalSprite=null;
+function getCoalSprite(){
+    if(coalSprite)return coalSprite;
+    const c=document.createElement('canvas');c.width=c.height=40;
+    const x=c.getContext('2d');
+    const g=x.createRadialGradient(20,20,0,20,20,20);
+    g.addColorStop(0,'rgba(255,200,80,.95)');
+    g.addColorStop(.4,'rgba(255,120,40,.6)');
+    g.addColorStop(1,'rgba(200,60,20,0)');
+    x.fillStyle=g;x.fillRect(0,0,40,40);
+    coalSprite=c;return c;
+}
+
 function drawMangalAndBeer(){
     const mx=W*.72,my=H*.815;
-    // Тень    ctx.fillStyle='rgba(80,60,40,.25)';ctx.beginPath();ctx.ellipse(mx,my+24,64,12,0,0,6.28318);ctx.fill();
+    // Тень
+    ctx.fillStyle='rgba(80,60,40,.25)';ctx.beginPath();ctx.ellipse(mx,my+24,64,12,0,0,6.28318);ctx.fill();
     // Ножки
     ctx.strokeStyle='#555';ctx.lineWidth=5;ctx.lineCap='round';
     ctx.beginPath();ctx.moveTo(mx-42,my+8);ctx.lineTo(mx-48,my+30);ctx.stroke();
@@ -598,10 +812,10 @@ function drawMangalAndBeer(){
     ctx.fillStyle='#2a1a10';ctx.beginPath();ctx.moveTo(mx-48,my-8);ctx.lineTo(mx+48,my-8);ctx.lineTo(mx+44,my+4);ctx.lineTo(mx-44,my+4);ctx.fill();
     // Угли
     const coals=[[-32,-5],[-16,-6],[0,-5],[16,-6],[32,-5],[-24,-3],[-8,-4],[8,-3],[24,-4],[-38,-3],[38,-3],[-10,-1],[10,-1]];
+    const coalSpr=getCoalSprite();
     coals.forEach((p,i)=>{const cx=mx+p[0],cy=my+p[1],r=2.5+(i%3);
-        const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*3);
-        g.addColorStop(0,'rgba(255,200,80,.9)');g.addColorStop(.4,'rgba(255,120,40,.6)');g.addColorStop(1,'rgba(200,60,20,0)');
-        ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*3,0,6.28318);ctx.fill();
+        // Спрайт вместо 13 новых радиальных градиентов каждый кадр
+        ctx.drawImage(coalSpr,cx-r*3,cy-r*3,r*6,r*6);
         ctx.fillStyle=i%2?'#ffaa44':'#ff7733';ctx.beginPath();ctx.arc(cx,cy,r*.7,0,6.28318);ctx.fill();
     });
     
@@ -788,13 +1002,17 @@ ducks.forEach(d=>{if(d.state==='dead')return;
     const bob=d.state==='drowning'?0:Math.sin(d.ph)*1.2;
     ctx.save();ctx.globalAlpha=d.alpha;ctx.translate(x,y+bob);ctx.scale(d.flip*d.sc,d.sc);
     if(d.state!=='drowning'){ctx.fillStyle='rgba(255,255,255,.15)';ctx.beginPath();ctx.ellipse(0,5,13,2.5,0,0,6.28318);ctx.fill()}
-    const bodyGrad=ctx.createRadialGradient(-2,-2,2,0,0,14);
-    bodyGrad.addColorStop(0,'#5a5a5a');bodyGrad.addColorStop(1,'#3a3a3a');
-    ctx.fillStyle=bodyGrad;ctx.beginPath();ctx.ellipse(0,0,12,7,0,0,6.28318);ctx.fill();
+    if(!d.bodyGrad){
+        d.bodyGrad=ctx.createRadialGradient(-2,-2,2,0,0,14);
+        d.bodyGrad.addColorStop(0,'#5a5a5a');d.bodyGrad.addColorStop(1,'#3a3a3a');
+    }
+    ctx.fillStyle=d.bodyGrad;ctx.beginPath();ctx.ellipse(0,0,12,7,0,0,6.28318);ctx.fill();
     ctx.fillStyle='#4a4a4a';ctx.beginPath();ctx.ellipse(8,-4,4,5.5,-.2,0,6.28318);ctx.fill();
-    const headGrad=ctx.createRadialGradient(9,-9,1,10,-8,5);
-    headGrad.addColorStop(0,'#3a8a4a');headGrad.addColorStop(1,'#1a5a2a');
-    ctx.fillStyle=headGrad;ctx.beginPath();ctx.arc(10,-8,4.5,0,6.28318);ctx.fill();
+    if(!d.headGrad){
+        d.headGrad=ctx.createRadialGradient(9,-9,1,10,-8,5);
+        d.headGrad.addColorStop(0,'#3a8a4a');d.headGrad.addColorStop(1,'#1a5a2a');
+    }
+    ctx.fillStyle=d.headGrad;ctx.beginPath();ctx.arc(10,-8,4.5,0,6.28318);ctx.fill();
     ctx.fillStyle='#ffaa33';ctx.beginPath();ctx.moveTo(13,-8);ctx.lineTo(18,-7.5);ctx.lineTo(13,-6);ctx.closePath();ctx.fill();
     if(d.state==='drowning'){ctx.strokeStyle='#222';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(10,-10);ctx.lineTo(12,-8);ctx.moveTo(12,-10);ctx.lineTo(10,-8);ctx.stroke()}
     else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(11,-9,1.8,0,6.28318);ctx.fill();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(11.3,-9,0.9,0,6.28318);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(10.7,-9.4,0.4,0,6.28318);ctx.fill()}
@@ -848,7 +1066,12 @@ function tip(){const bx=Math.sin(pl.bob*2)*3*pl.speed,by=Math.abs(Math.cos(pl.bo
 function drawDyn(){
 const hzB=H*.42,hz=hzB+pl.pitch*H*.25,yO=pl.yaw*W*.15,wT=hz+15,t=performance.now()*.001;
 const pO=pl.pitch*H*.25;
-ctx.drawImage(bc,0,pO*DPR|0,bc.width,bc.height-(pO*DPR|0),0,pO|0,W,H-(pO|0));
+// Сдвигаем фон целиком и закрашиваем открывшуюся полосу: раньше при
+// взгляде вверх/вниз оставался неперерисованный край и картинка «мазалась».
+const shift=Math.round(pO);
+if(shift>=0){ctx.fillStyle='#a8d8f0';ctx.fillRect(0,0,W,Math.min(H,shift+1));}
+else{ctx.fillStyle='#2a6f88';ctx.fillRect(0,Math.max(0,H+shift),W,Math.min(H,-shift+1));}
+ctx.drawImage(bc,0,0,bc.width,bc.height,0,shift,W,H);
 ctx.save();ctx.globalCompositeOperation='lighter';const sX=W*.72+yO*.4;
 for(let i=0;i<6;i++){const tt=i/6,ly=wT+tt*(H-wT)*.55+20,lw=60+i*25+Math.sin(t*2+i)*15,al=.05+Math.sin(t*1.5+i*.6)*.02;ctx.fillStyle=`rgba(255,245,210,${al})`;ctx.beginPath();ctx.ellipse(sX,ly,lw,3,0,0,6.28318);ctx.fill()}ctx.restore();
 drawLife();
@@ -930,8 +1153,79 @@ vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,60,90,.25)');
 ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);ctx.restore();
 }
 
-sBtn.addEventListener('click',()=>{try{Snd.init();const on=Snd.toggle();sBtn.textContent=on?'🔊':'🔇';sBtn.classList.toggle('off',!on)}catch(e){}});
-sBtn.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();try{Snd.init();const on=Snd.toggle();sBtn.textContent=on?'🔊':'🔇';sBtn.classList.toggle('off',!on)}catch(e){}},{passive:false});
+function toggleSound(){
+    try{
+        Snd.init();
+        const on=Snd.toggle();
+        sBtn.textContent=on?'🔊':'🔇';
+        sBtn.classList.toggle('off',!on);
+        return on;
+    }catch(e){}
+}
+sBtn.addEventListener('click',toggleSound);
+sBtn.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();toggleSound()},{passive:false});
+sBtn.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();toggleSound()}});
+closeInvBtn.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();closeInventory()}});
+
+startBtn.addEventListener('click',startGame);
+startBtn.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();startGame()},{passive:false});
+pauseHint.addEventListener('click',markInteraction);
+pauseHint.addEventListener('touchstart',e=>{e.preventDefault();markInteraction()},{passive:false});
+
+// Ушли в портрет — отменяем заряд и сбрасываем джойстики
+const onPortraitChange=()=>{
+    if(portraitMQ.matches){
+        cancelCharge();keys.clear();spaceHeld=false;
+        js.a=false;lk.a=false;mD=false;mM=null;
+    }
+};
+if(portraitMQ.addEventListener)portraitMQ.addEventListener('change',onPortraitChange);
+else if(portraitMQ.addListener)portraitMQ.addListener(onPortraitChange);
+
+// ── ПК-клавиатура ────────────────────────────────────────────────
+addEventListener('keydown',e=>{
+    const k=e.code;
+    if(k==='KeyM'){e.preventDefault();toggleSound();return;}
+    if(!started){
+        if(k==='Enter'||k==='Space'){e.preventDefault();startGame();}
+        return;
+    }
+    if(paused){e.preventDefault();markInteraction();return;}
+    if(k==='KeyE'){
+        e.preventDefault();
+        invOpen?closeInventory():openInventory();
+        return;
+    }
+    if(invOpen){
+        if(k==='Escape'){e.preventDefault();closeInventory();}
+        else if(k==='KeyQ'){e.preventDefault();eatReadyFish();}
+        else if(k==='KeyR'){e.preventDefault();drinkBeer();}
+        return;
+    }
+    if(k==='KeyQ'){
+        e.preventDefault();
+        if(!eatReadyFish())showToast('Нет готовой рыбы — приготовь улов на мангале');
+        return;
+    }
+    if(k==='KeyR'){e.preventDefault();drinkBeer();return;}
+    if(k==='Space'){
+        e.preventDefault();
+        if(!spaceHeld){spaceHeld=true;onCastDown();}
+        return;
+    }
+    if(k==='KeyA'||k==='ArrowLeft'){e.preventDefault();keys.add('left');}
+    else if(k==='KeyD'||k==='ArrowRight'){e.preventDefault();keys.add('right');}
+    else if(k==='KeyW'||k==='ArrowUp'){e.preventDefault();keys.add('up');}
+    else if(k==='KeyS'||k==='ArrowDown'){e.preventDefault();keys.add('down');}
+});
+addEventListener('keyup',e=>{
+    const k=e.code;
+    if(k==='Space'){spaceHeld=false;onCastUp();return;}
+    if(k==='KeyA'||k==='ArrowLeft')keys.delete('left');
+    else if(k==='KeyD'||k==='ArrowRight')keys.delete('right');
+    else if(k==='KeyW'||k==='ArrowUp')keys.delete('up');
+    else if(k==='KeyS'||k==='ArrowDown')keys.delete('down');
+});
 
 cb.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();markInteraction();onCastDown()},{passive:false});
 cb.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();markInteraction();onCastUp()},{passive:false});
@@ -946,15 +1240,27 @@ cv.addEventListener('mousedown',initAudioOnce,{once:true});
 cb.addEventListener('touchstart',initAudioOnce,{once:true,passive:true});
 cb.addEventListener('mousedown',initAudioOnce,{once:true});
 
-document.addEventListener('visibilitychange',()=>{if(document.hidden)markInteraction();else{lastInteraction=performance.now();paused=false}});
+document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){
+        cancelCharge();
+        keys.clear();spaceHeld=false;js.a=false;lk.a=false;
+        markInteraction();
+    }else{
+        lastInteraction=performance.now();
+        if(paused)markInteraction();
+    }
+});
 
 let lFT=0,lUT=performance.now();
 function loop(n){
     requestAnimationFrame(loop);
     try{
+        if(document.hidden)return;
         const idle=performance.now()-lastInteraction;
-        if(idle>IDLE_TIMEOUT&&!paused)paused=true;
-        if(paused){if(n-lFT<3000)return;lFT=n;drawDyn();return}
+        // Авто-пауза только в полном простое и только когда не ждём поклёвку:
+        // раньше таймер замирал прямо во время ожидания рыбы.
+        if(started&&!invOpen&&G.state==='idle'&&idle>IDLE_TIMEOUT&&!paused)setPaused(true);
+        if(!started||paused||portraitMQ.matches){lFT=n;lUT=n;return;}
         if(n-lFT<FI)return;
         lFT=n;
         const dt=Math.min((n-lUT)*.001,.05);lUT=n;
