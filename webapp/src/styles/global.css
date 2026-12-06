@@ -797,11 +797,41 @@ h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
 .ticker__delta.is-down { color: #ff9b9b; background: rgba(255, 120, 120, 0.11); }
 
 /* ── адаптив шапки ───────────────────────────────────────────────── */
-/* На планшетах и телефонах информер убираем: в узкой строке он давит
-   на логотип и кнопки и ломает шапку. Правило стоит ПОСЛЕ базового
+/* На планшетах и телефонах событие дня убираем, но погоду и курс BTC
+   оставляем: они переезжают во вторую строку шапки двумя равными
+   ячейками с тонким разделителем. Правило стоит ПОСЛЕ базового
    .appbar-ticker, иначе display: flex его перекрывает. */
 @media (max-width: 980px) {
-  .appbar-ticker { display: none; }
+  .appbar-row { flex-wrap: wrap; row-gap: 10px; }
+  .appbar-ticker {
+    order: 3;
+    flex: 1 1 100%;
+    gap: 0;
+    margin: 0;
+    padding: 9px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .appbar-ticker .ticker__news { display: none; }
+  .ticker__weather,
+  .ticker__btc {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 0;
+    border-left: 0;
+    justify-content: center;
+  }
+  /* Разделитель рисуем, только если погода реально загрузилась,
+     иначе BTC в одиночку занимает всю строку. */
+  .ticker__weather:not([hidden]) + .ticker__btc {
+    border-left: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .ticker__weather .ticker__text,
+  .ticker__btc .ticker__text { font-size: 13px; }
+  /* Если оба информера не загрузились, пустая полоса в шапке не нужна. */
+  .appbar-ticker:not(:has(> .ticker__weather:not([hidden]), > .ticker__btc:not([hidden]))) {
+    display: none;
+  }
 }
 
 @media (max-width: 560px) {
@@ -3062,7 +3092,10 @@ body.is-viewing-wall { overflow: hidden; }
   background: rgba(18, 32, 45, 0.07);
 }
 
-:root[data-theme="light"] .appbar-ticker { border-left-color: rgba(18, 32, 45, 0.1); }
+:root[data-theme="light"] .appbar-ticker {
+  border-left-color: rgba(18, 32, 45, 0.1);
+  border-top-color: rgba(18, 32, 45, 0.1);
+}
 
 :root[data-theme="light"] .ticker__ico {
   --clock-rim: rgba(15, 122, 46, 0.22);
