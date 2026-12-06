@@ -44,13 +44,13 @@ const bodyAttrs = Object.fromEntries(
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <!-- Тема до отрисовки: без мигания тёмной версии при светлой. -->
+    <!-- Тема до отрисовки: по умолчанию светлая, без мигания тёмной версии. -->
     <script is:inline>
       try {
         var saved = localStorage.getItem('one1game-theme');
-        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
       } catch (e) {
-        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.dataset.theme = 'light';
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -61,8 +61,8 @@ const bodyAttrs = Object.fromEntries(
       content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
     />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="theme-color" content="#05080b" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#eef2f5" />
+    <meta name="color-scheme" content="light dark" />
     <ClientRouter />
     <link rel="preconnect" href="https://api.audius.co" crossorigin />
     <link rel="dns-prefetch" href="https://api.audius.co" />
