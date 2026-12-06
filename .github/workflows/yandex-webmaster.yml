@@ -130,7 +130,7 @@ jobs:
           # страницы: переобход — единственный канал, который ставит URL в
           # очередь обхода сразу, не дожидаясь обычного цикла.
           PRIORITY = [
-              '/', '/app/', '/app/music/', '/app/oboi/', '/app/movie/', '/app/nav/',
+              '/', '/app/', '/app/music/', '/app/oboi/', '/app/movie/',
           ]
 
           if EVENT != 'push':

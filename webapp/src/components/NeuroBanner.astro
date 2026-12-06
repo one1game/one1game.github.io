@@ -23,15 +23,17 @@
       </span>
       <span class="neuro-banner__cta-wrap">
         <span class="neuro-banner__cta">
-          Попробовать бесплатно
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          Попробовать
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
         </span>
-        <span class="neuro-banner__note">Бесплатные кредиты уже начислены на новый аккаунт</span>
+        <span class="neuro-banner__note">Кредиты уже начислены на новый аккаунт</span>
       </span>
     </span>
+
+    <span class="neuro-banner__partners">Партнёры</span>
   </a>
 </aside>
 
@@ -46,10 +48,14 @@
     display: block;
     width: 100%;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
     background: #030305;
     color: inherit;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    /* Цвет пульсации кнопки: в тёмной теме белый, в светлой — бирюзовый. */
+    --cta-glow: rgba(255, 255, 255, 0.14);
+    --cta-glow-hi: rgba(255, 255, 255, 0.34);
     text-decoration: none;
     cursor: pointer;
     box-shadow:
@@ -79,8 +85,8 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: clamp(220px, 25vw, 340px);
-    padding: clamp(22px, 3.6vw, 42px) clamp(22px, 5vw, 56px);
+    min-height: clamp(96px, 9vw, 120px);
+    padding: clamp(10px, 1.2vw, 14px) clamp(14px, 2.4vw, 24px);
     background: linear-gradient(
       90deg,
       rgba(3, 3, 5, 0.96) 0%,
@@ -95,80 +101,102 @@
     align-items: center;
     gap: 8px;
     width: fit-content;
-    margin-bottom: 14px;
-    padding: 5px 11px;
+    margin-bottom: 5px;
+    padding: 3px 8px;
     border: 1px solid rgba(0, 240, 255, 0.2);
-    border-radius: 6px;
+    border-radius: 4px;
     background: rgba(0, 240, 255, 0.08);
     color: #00f0ff;
     font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.13em;
+    font-size: 9px;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
     backdrop-filter: blur(4px);
   }
 
   .neuro-banner__tag::before {
     content: '';
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     border-radius: 999px;
     background: #00f0ff;
     box-shadow: 0 0 8px rgba(0, 240, 255, 0.9);
+    animation: neuro-dot 2.6s ease-in-out infinite;
+  }
+
+  @keyframes neuro-dot {
+    0%, 100% { opacity: 0.5; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
   }
 
   .neuro-banner__title {
-    max-width: 620px;
-    margin: 0 0 12px;
+    max-width: 720px;
+    margin: 0 0 4px;
     color: #ffffff;
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 3.1vw, 2.5rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
+    font-family: inherit;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.18;
     text-transform: uppercase;
   }
 
   .neuro-banner__title span {
     background: linear-gradient(135deg, #00f0ff 0%, #bc13fe 100%);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.35));
+    animation: neuro-shimmer 12s ease-in-out infinite;
+  }
+
+  /* Мягкое переливание градиента в заголовке — медленно и без рывков. */
+  @keyframes neuro-shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
   }
 
   .neuro-banner__subtitle {
-    max-width: 520px;
-    margin: 0 0 24px;
+    max-width: 760px;
+    margin: 0 0 8px;
     color: rgba(255, 255, 255, 0.76);
-    font-size: clamp(0.86rem, 1.1vw, 1rem);
+    font-size: clamp(0.78rem, 0.9vw, 0.9rem);
     font-weight: 400;
-    line-height: 1.55;
+    line-height: 1.45;
   }
 
+  /* Кнопка и примечание стоят в одну строку: баннер ниже, справа нет пустоты. */
   .neuro-banner__cta-wrap {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
   }
 
   .neuro-banner__cta {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 13px 26px;
-    border-radius: 8px;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 4px;
     background: #ffffff;
     color: #030305;
-    font-family: var(--font-display);
-    font-size: 0.82rem;
+    font-family: inherit;
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     text-decoration: none;
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.14), 0 4px 15px rgba(0, 0, 0, 0.3);
     transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    animation: neuro-glow 5.2s ease-in-out infinite;
+  }
+
+  /* Раз в пять секунд кнопка мягко подсвечивается — без прыжков. */
+  @keyframes neuro-glow {
+    0%, 72%, 100% { box-shadow: 0 0 20px var(--cta-glow), 0 4px 15px rgba(0, 0, 0, 0.3); }
+    82% { box-shadow: 0 0 30px var(--cta-glow-hi), 0 4px 18px rgba(0, 0, 0, 0.32); }
   }
 
   .neuro-banner:hover .neuro-banner__cta {
@@ -183,6 +211,18 @@
 
   .neuro-banner__cta svg {
     transition: transform 0.25s ease;
+    animation: neuro-arrow 5.2s ease-in-out infinite;
+  }
+
+  /* Стрелка раз в пять секунд чуть подаётся вперёд — намёк на клик. */
+  @keyframes neuro-arrow {
+    0%, 74%, 100% { transform: translateX(0); }
+    82% { transform: translateX(4px); }
+  }
+
+  .neuro-banner:hover .neuro-banner__cta,
+  .neuro-banner:hover .neuro-banner__cta svg {
+    animation: none;
   }
 
   .neuro-banner:hover .neuro-banner__cta svg {
@@ -196,14 +236,40 @@
 
   .neuro-banner__note {
     color: rgba(255, 255, 255, 0.5);
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     line-height: 1.4;
+  }
+
+  /* Каждая строка текста очень мягко «дышит»: у всех свои циклы,
+     поэтому баннер не мигает синхронно и не отвлекает. */
+  .neuro-banner__tag { animation: neuro-text 7s ease-in-out infinite; }
+  .neuro-banner__title { animation: neuro-text 9s ease-in-out infinite; }
+  .neuro-banner__subtitle { animation: neuro-text 11s ease-in-out -3s infinite; }
+  .neuro-banner__note { animation: neuro-text 13s ease-in-out -6s infinite; }
+
+  @keyframes neuro-text {
+    0%, 100% { opacity: 0.88; }
+    50% { opacity: 1; }
+  }
+
+  /* Подпись в углу — как у рекламного блока: рамка и «Партнёры». */
+  .neuro-banner__partners {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    z-index: 3;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
   }
 
   @media (max-width: 768px) {
     .neuro-banner__content {
       min-height: 0;
-      padding: 26px 20px 28px;
+      padding: 12px 14px 14px;
       background: linear-gradient(
         180deg,
         rgba(3, 3, 5, 0.94) 0%,
@@ -214,16 +280,19 @@
 
     .neuro-banner__title {
       max-width: 100%;
-      font-size: clamp(1.25rem, 6vw, 1.9rem);
+      font-size: clamp(1rem, 5vw, 1.2rem);
     }
 
     .neuro-banner__subtitle {
       max-width: 100%;
-      margin-bottom: 20px;
+      margin-bottom: 6px;
     }
 
     .neuro-banner__cta-wrap {
       width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
     }
 
     .neuro-banner__cta {
@@ -232,10 +301,99 @@
     }
   }
 
+  /* Светлая тема: тот же баннер, но на светлой бумаге — фон, текст,
+     рамки и кнопка перевёрнуты, частицы остаются и меняют цвет. */
+  :root[data-theme="light"] .neuro-banner {
+    border-color: #dadce0;
+    background: #ffffff;
+    box-shadow: 0 18px 40px -34px rgba(15, 30, 45, 0.4);
+    --cta-glow: rgba(0, 150, 180, 0.22);
+    --cta-glow-hi: rgba(0, 150, 180, 0.45);
+  }
+
+  :root[data-theme="light"] .neuro-banner:hover {
+    border-color: #b6c2cc;
+    box-shadow: 0 20px 44px -34px rgba(15, 30, 45, 0.45), 0 0 30px rgba(0, 180, 200, 0.1);
+  }
+
+  :root[data-theme="light"] .neuro-banner__content {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.9) 42%,
+      rgba(255, 255, 255, 0.45) 76%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  :root[data-theme="light"] .neuro-banner__tag {
+    border-color: rgba(0, 140, 165, 0.3);
+    background: rgba(0, 140, 165, 0.08);
+    color: #0a6f7d;
+  }
+
+  :root[data-theme="light"] .neuro-banner__tag::before {
+    background: #0a8ea1;
+    box-shadow: 0 0 8px rgba(0, 160, 180, 0.7);
+  }
+
+  :root[data-theme="light"] .neuro-banner__title { color: #0b1220; }
+
+  :root[data-theme="light"] .neuro-banner__title span {
+    background: linear-gradient(135deg, #007e8c 0%, #8b12c9 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: none;
+  }
+
+  :root[data-theme="light"] .neuro-banner__subtitle { color: #4a5a66; }
+
+  :root[data-theme="light"] .neuro-banner__cta {
+    background: #0b1220;
+    color: #ffffff;
+    box-shadow: 0 6px 18px -12px rgba(15, 30, 45, 0.6);
+  }
+
+  :root[data-theme="light"] .neuro-banner:hover .neuro-banner__cta {
+    background: linear-gradient(90deg, #12d6e6 0%, #00b3c4 100%);
+    color: #041014;
+    box-shadow: 0 0 30px rgba(0, 180, 200, 0.4);
+  }
+
+  :root[data-theme="light"] .neuro-banner__note { color: #5f6368; }
+
+  :root[data-theme="light"] .neuro-banner__partners { color: #5f6368; }
+
+  :root[data-theme="light"] .neuro-banner:focus-visible { outline-color: rgba(0, 140, 165, 0.7); }
+
+  @media (max-width: 768px) {
+    :root[data-theme="light"] .neuro-banner__content {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.9) 58%,
+        rgba(255, 255, 255, 0.97) 100%
+      );
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .neuro-banner,
     .neuro-banner__cta {
       transition: none;
+    }
+
+    .neuro-banner__title span,
+    .neuro-banner__tag::before,
+    .neuro-banner__cta,
+    .neuro-banner__cta svg,
+    .neuro-banner__tag,
+    .neuro-banner__title,
+    .neuro-banner__subtitle,
+    .neuro-banner__note {
+      animation: none;
     }
   }
 </style>
@@ -261,8 +419,16 @@
       const config = {
         baseSpeed: 0.7,
         trailLength: 8,
-        colors: { cyan: '0, 240, 255', purple: '188, 19, 254' },
       };
+
+      // Частицы и след подстраиваются под тему: на светлой бумаге
+      // след белый, а линии темнее, чтобы не пропадать на белом.
+      const palettes = {
+        dark: { trail: 'rgba(3, 3, 5, 0.2)', cyan: '0, 240, 255', purple: '188, 19, 254' },
+        light: { trail: 'rgba(255, 255, 255, 0.24)', cyan: '0, 140, 165', purple: '140, 20, 190' },
+      };
+      const palette = () =>
+        document.documentElement.dataset.theme === 'light' ? palettes.light : palettes.dark;
 
       const mouse = { x: -1000, y: -1000, active: false };
 
@@ -324,7 +490,8 @@
 
         draw() {
           if (this.history.length < 2) return;
-          const color = this.colorType === 'cyan' ? config.colors.cyan : config.colors.purple;
+          const colors = palette();
+          const color = this.colorType === 'cyan' ? colors.cyan : colors.purple;
 
           ctx.beginPath();
           ctx.moveTo(this.history[0].x, this.history[0].y);
@@ -362,7 +529,7 @@
       }
 
       function animate() {
-        ctx.fillStyle = 'rgba(3, 3, 5, 0.2)';
+        ctx.fillStyle = palette().trail;
         ctx.fillRect(0, 0, width, height);
         time += 0.004;
         for (const particle of particles) {

@@ -25,7 +25,7 @@ LOCK = 'scripts/data/gsc-index.json'
 LIMIT = 60  # квота API — 2000 запросов в сутки
 
 PRIORITY = [
-    '/', '/app/', '/app/music/', '/app/oboi/', '/app/movie/', '/app/nav/',
+    '/', '/app/', '/app/music/', '/app/oboi/', '/app/movie/', '/app/games/',
 ]
 
 

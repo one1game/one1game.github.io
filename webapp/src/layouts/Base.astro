@@ -44,6 +44,15 @@ const bodyAttrs = Object.fromEntries(
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
+    <!-- Тема до отрисовки: без мигания тёмной версии при светлой. -->
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem('one1game-theme');
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -53,7 +62,7 @@ const bodyAttrs = Object.fromEntries(
     />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#05080b" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
     <ClientRouter />
     <link rel="preconnect" href="https://api.audius.co" crossorigin />
     <link rel="dns-prefetch" href="https://api.audius.co" />
@@ -126,6 +135,36 @@ const bodyAttrs = Object.fromEntries(
       window.addEventListener('offline', syncOffline);
       document.addEventListener('astro:page-load', initBase);
       initBase();
+
+      // Тема: лампочка в шапке переключает светлую и тёмную,
+      // выбор запоминается в localStorage.
+      const THEME_KEY = 'one1game-theme';
+
+      const syncTheme = () => {
+        const light = document.documentElement.dataset.theme === 'light';
+        const toggle = document.querySelector<HTMLElement>('[data-theme-toggle]');
+        if (toggle) {
+          toggle.setAttribute('aria-pressed', String(light));
+          toggle.setAttribute('aria-label', light ? 'Включить тёмную тему' : 'Включить светлую тему');
+          toggle.setAttribute('title', light ? 'Тёмная тема' : 'Светлая тема');
+        }
+        const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+        if (meta) meta.content = light ? '#eef2f5' : '#05080b';
+      };
+
+      document.addEventListener('click', (e) => {
+        const toggle = (e.target as Element | null)?.closest<HTMLElement>('[data-theme-toggle]');
+        if (!toggle) return;
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch {}
+        syncTheme();
+      });
+
+      document.addEventListener('astro:page-load', syncTheme);
+      syncTheme();
 
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();

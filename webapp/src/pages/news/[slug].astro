@@ -40,7 +40,7 @@ const body = String(post.html || '')
     if (/^\/music(?:\/|$)/.test(path)) return `href="${base}/music/"`;
     if (/^\/kino(?:\/|$)/.test(path)) return `href="${base}/movie/"`;
     if (/^\/(?:igry-|besplatnye-igry|skidki-na-igry|vo-chto-poigrat|potyanet-li|kooperativnye|shuter-|rpg-igry|gonochnye)/.test(path)) {
-      return `href="${base}/nav/"`;
+      return `href="${base}/"`;
     }
     return `href="${base}/"`;
   })

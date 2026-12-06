@@ -43,7 +43,6 @@ const entries: Entry[] = [
   { loc: `${site}${base}/`, lastmod: catalog.stats.generated, changefreq: 'daily', priority: '1.0' },
   { loc: `${site}${base}/movie/`, lastmod: movies.updated, changefreq: 'weekly', priority: '0.9' },
   { loc: `${site}${base}/oboi/`, lastmod: oboi.updated, changefreq: 'weekly', priority: '0.9' },
-  { loc: `${site}${base}/nav/`, lastmod: catalog.stats.generated, changefreq: 'daily', priority: '0.9' },
   { loc: `${site}${base}/music/`, lastmod: catalog.stats.generated, changefreq: 'daily', priority: '0.8' },
   { loc: `${site}${base}/games/`, lastmod: BROWSER_GAMES_UPDATED, changefreq: 'weekly', priority: '0.8' },
   // Две браузерные игры, открытые для поиска (robots.txt разрешает именно эти каталоги).

@@ -97,16 +97,16 @@ function legacyTarget(pathname) {
 
   // Разделы старого сайта.
   if (path === '/archive' || path === '/archive.html') return '/app/';
-  if (path === '/skidki-na-igry' || path === '/skidki-na-igry.html') return '/app/nav/?cat=deals';
-  if (path === '/vo-chto-poigrat' || path === '/vo-chto-poigrat.html') return '/app/nav/?cat=random';
+  if (path === '/skidki-na-igry' || path === '/skidki-na-igry.html') return '/app/';
+  if (path === '/vo-chto-poigrat' || path === '/vo-chto-poigrat.html') return '/app/';
   if (path === '/triad-duel' || path === '/triad-duel.html') {
     return '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
   }
-  if (path === '/besplatnye-igry' || path === '/besplatnye-igry.html') return '/app/nav/?cat=giveaways';
+  if (path === '/besplatnye-igry' || path === '/besplatnye-igry.html') return '/app/';
 
   // Подборки игр для слабых ПК.
   if (/^\/(?:igry-dlya-[^/]+|igry-bez-videokarty|besplatnye-igry-dlya-slabyh-pk|kooperativnye-igry-dlya-slabyh-pk|gonochnye-igry-dlya-slabyh-noutbukov|rpg-igry-dlya-slabyh-noutbukov|shuter-igry-dlya-slabyh-noutbukov|potyanet-li-[^/]+)(?:\.html)?$/.test(path)) {
-    return '/app/nav/?cat=lowend';
+    return '/app/';
   }
 
   const category = path.match(/^\/category\/([^/]+)$/);

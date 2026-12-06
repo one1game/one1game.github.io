@@ -21,7 +21,6 @@ const MUSIC_SRC = path.join(SITE, 'music', 'data.json');
 const MUSIC_OUT = path.join(ROOT, 'public', 'music.json');
 // Обложки для «обоев» вкладки «Музыка» (без загрузки всего снимка).
 const MUSIC_ART_OUT = path.join(ROOT, 'src', 'data', 'music-art.json');
-const NAV_OUT = path.join(ROOT, 'src', 'data', 'navigator.json');
 // Обои: страница oboi/ основного сайта. Категории — маленький файл для чипов,
 // сами картинки — отдельный JSON в public, грузится при открытии вкладки.
 const OBOI_SRC = path.join(SITE, 'oboi', 'data.json');
@@ -32,13 +31,6 @@ const KINO_DIR = path.join(SITE, 'kino');
 const KINO_HUB = path.join(KINO_DIR, 'index.html');
 const MOVIES_OUT = path.join(ROOT, 'src', 'data', 'movies.json');
 const MOVIE_DETAILS = path.join(ROOT, 'public', 'movies');
-
-// CheapShark: скидки Steam. API требует описательный User-Agent и отдаёт
-// до 60 позиций за запрос — берём максимум и все полезные поля.
-const CHEAPSHARK_URL = 'https://www.cheapshark.com/api/1.0/deals?storeID=1&sortBy=Savings&pageSize=60&upperPrice=60';
-const CHEAPSHARK_UA = 'One1GameApp/1.0 (+https://one1game.org)';
-const CHEAPSHARK_CACHE = path.join(ROOT, '.cache', 'cheapshark.json');
-const CHEAPSHARK_TTL = 30 * 60 * 1000;
 
 // Разделы музыки: ключ группы в music/data.json → подпись в приложении.
 const MUSIC_CATEGORIES = [
@@ -235,15 +227,15 @@ function appLinks(html, appSlugs) {
     } else if (clean === '/archive' || clean === '/archive.html') {
       target = '/app/';
     } else if (clean === '/skidki-na-igry' || clean === '/skidki-na-igry.html') {
-      target = '/app/nav/?cat=deals';
+      target = '/app/';
     } else if (clean === '/vo-chto-poigrat' || clean === '/vo-chto-poigrat.html') {
-      target = '/app/nav/?cat=random';
+      target = '/app/';
     } else if (clean === '/triad-duel' || clean === '/triad-duel.html') {
       target = '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
     } else if (clean === '/go') {
       target = '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
     } else if (/^\/(?:igry-dlya-[^/]+|igry-bez-videokarty|besplatnye-igry-dlya-slabyh-pk|kooperativnye-igry-dlya-slabyh-pk|gonochnye-igry-dlya-slabyh-noutbukov|rpg-igry-dlya-slabyh-noutbukov|shuter-igry-dlya-slabyh-noutbukov|potyanet-li-[^/]+)(?:\.html)?$/.test(clean)) {
-      target = '/app/nav/?cat=lowend';
+      target = '/app/';
     } else {
       const category = clean.match(/^\/category\/([^/]+)$/);
       if (category && LEGACY_CATEGORIES[category[1]]) {
@@ -567,10 +559,7 @@ if (fs.existsSync(MUSIC_SRC)) {
   fs.writeFileSync(AUDIUS_ART_CACHE, JSON.stringify(audiusArt), 'utf8');
 }
 
-// ── игровой навигатор ──
-// Переносим «Подборки» основного сайта: раздачи, скидки и игры для слабых ПК.
-// Данные берём из их же JSON и готовых страниц, чтобы в приложении не было
-// расхождений с сайтом.
+// HTML-сущности в текстах статей и описаниях.
 const decode = (value) => String(value || '')
   .replace(/&#39;|&apos;/g, "'")
   .replace(/&quot;/g, '"')
@@ -579,257 +568,6 @@ const decode = (value) => String(value || '')
   .replace(/&gt;/g, '>')
   .replace(/&nbsp;/g, ' ')
   .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
-
-const plain = (html) => decode(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
-
-function dealImages(file) {
-  const html = fs.readFileSync(file, 'utf8');
-  const map = new Map();
-  for (const match of html.matchAll(/<article class="deal-card">([\s\S]*?)<\/article>/g)) {
-    const block = match[1];
-    const img = /<img[^>]+src="([^"]+)"/.exec(block);
-    const title = /<h2>([\s\S]*?)<\/h2>/.exec(block);
-    if (img && title) map.set(plain(title[1]), img[1]);
-  }
-  return map;
-}
-
-const giveawaysSource = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'giveaways.json'), 'utf8'));
-const giveawayImages = dealImages(path.join(SITE, 'besplatnye-igry.html'));
-const giveaways = (giveawaysSource.items || []).map((item) => ({
-  title: item.title || '',
-  platforms: item.platforms || '',
-  worth: item.worth && item.worth !== 'N/A' ? item.worth : '',
-  end: item.end_date && item.end_date !== 'N/A' ? item.end_date : '',
-  url: item.url || '',
-  description: item.description || '',
-  image: giveawayImages.get(item.title) || '',
-}));
-
-const dealImagesMap = dealImages(path.join(SITE, 'skidki-na-igry.html'));
-
-// Пробуем живой API: цены и рейтинги меняются в течение дня. Кеш на 30 минут
-// защищает от лишних запросов при повторных сборках. Если сети нет,
-// остаётся data/deals.json от основного сайта.
-let dealsSource;
-let cachedDeals = null;
-try {
-  const raw = JSON.parse(fs.readFileSync(CHEAPSHARK_CACHE, 'utf8'));
-  if (raw && Array.isArray(raw.items) && raw.items.length && Date.now() - Number(raw.saved) < CHEAPSHARK_TTL) {
-    cachedDeals = raw;
-  }
-} catch {}
-
-if (cachedDeals) {
-  dealsSource = {
-    updated: cachedDeals.updated || new Date().toISOString().slice(0, 10),
-    currency: 'USD',
-    items: cachedDeals.items,
-  };
-  console.log(`CheapShark: ${cachedDeals.items.length} скидок из кеша`);
-} else {
-  try {
-    const res = await fetch(CHEAPSHARK_URL, {
-      headers: { 'User-Agent': CHEAPSHARK_UA, Accept: 'application/json' },
-      signal: AbortSignal.timeout(15000),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const list = await res.json();
-    if (!Array.isArray(list) || !list.length) throw new Error('пустой ответ');
-    const updated = new Date().toISOString().slice(0, 10);
-    dealsSource = { updated, currency: 'USD', items: list };
-    fs.mkdirSync(path.dirname(CHEAPSHARK_CACHE), { recursive: true });
-    fs.writeFileSync(CHEAPSHARK_CACHE, JSON.stringify({ saved: Date.now(), updated, items: list }), 'utf8');
-    console.log(`CheapShark: ${list.length} скидок онлайн`);
-  } catch (error) {
-    console.warn(`CheapShark недоступен (${error.message}) — беру data/deals.json`);
-    dealsSource = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'deals.json'), 'utf8'));
-  }
-}
-
-// Steam отдаёт обложки разного размера. capsule_616x353 — нормальное
-// разрешение для карточки, header.jpg — запасной вариант.
-const steamArt = (appId, file) => appId
-  ? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/${file}`
-  : '';
-
-const deals = (dealsSource.items || []).map((item) => {
-  const thumb = item.thumb || '';
-  const htmlImage = dealImagesMap.get(item.title) || '';
-  const appId = String(item.steamAppID || '')
-    || (/\/apps?\/(\d+)\//.exec(thumb) || [])[1]
-    || (/\/apps?\/(\d+)\//.exec(htmlImage) || [])[1]
-    || '';
-  const dealId = item.dealID || '';
-  return {
-    title: item.title || '',
-    sale: Number(item.salePrice) || 0,
-    normal: Number(item.normalPrice) || 0,
-    discount: Math.round(Number(item.savings ?? item.savingsPercent) || 0),
-    // Реальная оценка Steam, а не dealRating CheapShark.
-    ratingText: item.steamRatingText || '',
-    ratingPercent: Number(item.steamRatingPercent) || 0,
-    ratingCount: Number(item.steamRatingCount) || 0,
-    metacritic: Number(item.metacriticScore) || 0,
-    dealRating: Number(item.dealRating) || 0,
-    release: Number(item.releaseDate) || 0,
-    appId,
-    thumb,
-    url: item.url || (dealId ? `https://www.cheapshark.com/redirect?dealID=${dealId}` : ''),
-    image: steamArt(appId, 'capsule_616x353.jpg') || thumb || htmlImage,
-    imageFallback: steamArt(appId, 'header.jpg') || thumb || htmlImage,
-  };
-});
-
-const lowend = [];
-const hubHtml = fs.readFileSync(path.join(SITE, 'igry-bez-videokarty.html'), 'utf8');
-for (const match of hubHtml.matchAll(/<article class="hub-card">([\s\S]*?)<\/article>/g)) {
-  const block = match[1];
-  const img = /<img[^>]+src="([^"]+)"/.exec(block);
-  const title = /<h3>([\s\S]*?)<\/h3>/.exec(block);
-  const req = /<p class="hub-req">([\s\S]*?)<\/p>/.exec(block);
-  const note = /<p class="hub-note">([\s\S]*?)<\/p>/.exec(block);
-  const url = /<a class="btn" href="([^"]+)"/.exec(block);
-  const reqText = plain(req && req[1]);
-  const ram = /Оперативная память:\s*([^·]+)/i.exec(reqText);
-  const gpu = /Видеокарта:\s*([^·]+)/i.exec(reqText);
-  if (!title) continue;
-  const pageUrl = url ? url[1] : '';
-  const appId = (/\/apps?\/(\d+)\//.exec(pageUrl) || [])[1] || '';
-  const rawImage = img ? img[1] : '';
-  lowend.push({
-    title: plain(title[1]),
-    image: steamArt(appId, 'capsule_616x353.jpg') || rawImage,
-    imageFallback: rawImage,
-    req: reqText.slice(0, 240),
-    ram: ram ? ram[1].trim() : '',
-    gpu: gpu ? gpu[1].trim() : '',
-    note: plain(note && note[1]),
-    url: pageUrl,
-  });
-}
-
-// У части игр в Steam нет capsule_616x353 — карточка успевала показать
-// битую обложку до срабатывания onerror. Проверяем размеры заранее и берём
-// первый существующий вариант. Результаты кэшируем на неделю.
-const ART_CACHE = path.join(ROOT, '.cache', 'steam-art.json');
-const ART_TTL = 7 * 24 * 60 * 60 * 1000;
-let artCache = {};
-try {
-  artCache = JSON.parse(fs.readFileSync(ART_CACHE, 'utf8')) || {};
-} catch {
-  artCache = {};
-}
-
-async function artExists(url) {
-  if (!url) return false;
-  const hit = artCache[url];
-  if (hit && Date.now() - hit.ts < ART_TTL) return hit.ok;
-  try {
-    const res = await fetch(url, {
-      method: 'HEAD',
-      headers: { 'User-Agent': CHEAPSHARK_UA },
-      signal: AbortSignal.timeout(8000),
-    });
-    artCache[url] = { ok: res.ok, ts: Date.now() };
-    return res.ok;
-  } catch {
-    artCache[url] = { ok: false, ts: Date.now() };
-    return false;
-  }
-}
-
-// Перебирает варианты обложки и ставит первый рабочий.
-async function pickArt(items, candidatesOf, concurrency = 10) {
-  let index = 0;
-  let fixed = 0;
-  const worker = async () => {
-    while (index < items.length) {
-      const item = items[index++];
-      for (const url of candidatesOf(item).filter(Boolean)) {
-        if (await artExists(url)) {
-          if (item.image !== url) {
-            item.image = url;
-            fixed++;
-          }
-          break;
-        }
-      }
-    }
-  };
-  await Promise.all(Array.from({ length: concurrency }, worker));
-  return fixed;
-}
-
-const fixedCapsules = await pickArt(deals, (item) => [
-  steamArt(item.appId, 'capsule_616x353.jpg'),
-  steamArt(item.appId, 'header.jpg'),
-  item.thumb,
-]);
-const fixedLowend = await pickArt(lowend, (item) => [item.image, item.imageFallback]);
-if (fixedCapsules || fixedLowend) {
-  console.log(`обложки: заменено ${fixedCapsules} скидок, ${fixedLowend} игр слабых ПК`);
-}
-
-// Одна обложка-«лицо» подборки: самое характерное предложение категории.
-// Карточке достаточно одного кадра — меньше веса, чище композиция.
-const worthOf = (item) => parseFloat(String(item && item.worth || '').replace(/[^0-9.]/g, '')) || 0;
-
-// Раздачи: сначала крупные магазины (Epic, Steam, GOG), потом цена подарка.
-const giveawayStore = (item) => {
-  const p = String(item.platforms || '');
-  if (/epic games|steam|gog/i.test(p)) return 3;
-  if (/itch\.io/i.test(p)) return 0;
-  return 1;
-};
-const giveawayHero = [...giveaways]
-  .filter((item) => item.image)
-  .sort((a, b) => (giveawayStore(b) * 1000 + worthOf(b)) - (giveawayStore(a) * 1000 + worthOf(a)))[0];
-
-// Скидки: лучшая сделка по оценке CheapShark, при равенстве — больший процент.
-// Для фона берём только крупные обложки, иначе карточка «мылит».
-const dealHero = [...deals]
-  .filter((item) => item.image && !item.image.includes('capsule_231x87'))
-  .sort((a, b) => (b.dealRating - a.dealRating) || (b.discount - a.discount))[0];
-
-// Во что поиграть: свежая игра базы One1Game — то, ради чего открывают рандомайзер.
-// Обложку статьи меняем на крупный Steam-капсуль: он совпадает с пропорциями карточки.
-const gamesWithArt = items.filter((item) => item.game && item.image);
-const randomHero = gamesWithArt[0];
-const randomAppId = randomHero ? (/\/apps\/(\d+)\//.exec(randomHero.image) || [])[1] || '' : '';
-let randomHeroImage = '';
-for (const url of [
-  steamArt(randomAppId, 'capsule_616x353.jpg'),
-  steamArt(randomAppId, 'header.jpg'),
-  randomHero && randomHero.image,
-].filter(Boolean)) {
-  if (await artExists(url)) {
-    randomHeroImage = url;
-    break;
-  }
-}
-
-// Слабые ПК: первая игра подборки — самая известная (Metal Gear Solid V и т.п.).
-const lowendHero = lowend.find((item) => item.image && !item.image.includes('capsule_231x87')) || lowend[0];
-
-fs.mkdirSync(path.dirname(ART_CACHE), { recursive: true });
-fs.writeFileSync(ART_CACHE, JSON.stringify(artCache), 'utf8');
-
-fs.writeFileSync(NAV_OUT, JSON.stringify({
-  updated: giveawaysSource.updated || dealsSource.updated || '',
-  currency: dealsSource.currency || 'USD',
-  collections: [
-    { key: 'giveaways', label: 'Бесплатные раздачи', desc: 'Что сейчас отдают бесплатно: Steam, Epic, GOG и другие магазины', count: giveaways.length, image: (giveawayHero && giveawayHero.image) || '' },
-    { key: 'deals', label: 'Скидки на игры', desc: 'Лучшие скидки Steam, отсортированные по размеру скидки', count: deals.length, image: (dealHero && dealHero.image) || '' },
-    { key: 'random', label: 'Во что поиграть', desc: 'Случайная игра из базы One1Game — если не можете выбрать', count: 0, image: randomHeroImage },
-    { key: 'lowend', label: 'Слабые ПК', desc: 'Игры без дискретной видеокарты: что потянет встроенная графика', count: lowend.length, image: (lowendHero && lowendHero.image) || '' },
-  ],
-  giveaways,
-  deals,
-  lowend,
-}), 'utf8');
-
-console.log(`навигатор: ${giveaways.length} раздач, ${deals.length} скидок, ${lowend.length} игр → src/data/navigator.json`);
 
 // ── обои (страница oboi/ основного сайта) ───────────────────────────
 // Данные уже собраны генератором сайта: 24 картинки на главной и по 24
@@ -1100,6 +838,9 @@ if (fs.existsSync(KINO_HUB)) {
       .map((match) => text(match[1]))
       .filter(Boolean);
     const trailer = (page.match(/youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]+)/) || [])[1] || '';
+    // Кадр для фона карточки: обложка трейлера (1280×720). У фильмов без
+    // трейлера остаётся размытый постер.
+    const backdrop = trailer ? `https://i.ytimg.com/vi/${trailer}/maxresdefault.jpg` : '';
     const plot = text(sectionHtml('Сюжет'));
     const factsList = Array.from(sectionHtml('Факты о фильме').matchAll(/<li>([\s\S]*?)<\/li>/g))
       .map((match) => text(match[1]))
@@ -1113,6 +854,7 @@ if (fs.existsSync(KINO_HUB)) {
 
     movie.genres = (facts.find((fact) => /^Жанры:/i.test(fact)) || '').replace(/^Жанры:\s*/i, '');
     movie.rating = (facts.find((fact) => /^Рейтинг:/i.test(fact)) || '').replace(/^Рейтинг:\s*/i, '');
+    movie.backdrop = backdrop;
 
     fs.writeFileSync(path.join(MOVIE_DETAILS, `${movie.id}.json`), JSON.stringify({
       id: movie.id,
@@ -1129,6 +871,7 @@ if (fs.existsSync(KINO_HUB)) {
       cast,
       trivia,
       trailer,
+      backdrop,
       updated,
     }), 'utf8');
   }
@@ -1151,6 +894,9 @@ if (fs.existsSync(KINO_HUB)) {
         title: detail.title,
         date: detail.date || '',
         poster: detail.poster || '',
+        backdrop: detail.backdrop || (detail.trailer
+          ? `https://i.ytimg.com/vi/${detail.trailer}/maxresdefault.jpg`
+          : ''),
         overview: detail.overview || '',
         section: detail.section === 'upcoming' ? 'upcoming' : 'released',
         genres: ((facts.find((fact) => /^Жанры:/i.test(fact)) || '').replace(/^Жанры:\s*/i, '')),
@@ -1183,8 +929,8 @@ if (fs.existsSync(KINO_HUB)) {
   });
 
   const sections = [
-    { key: 'upcoming', label: 'Скоро на экранах' },
     { key: 'released', label: 'Уже вышли' },
+    { key: 'upcoming', label: 'Скоро на экранах' },
   ].map((section) => ({
     ...section,
     count: items.filter((movie) => movie.section === section.key).length,
