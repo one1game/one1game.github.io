@@ -214,9 +214,9 @@ const genres = [
         <span class="brand__text">One1<b>Game</b></span>
       </a>
 
-      <!-- Событие дня и курс BTC живут в шапке: компактная строка между
-           логотипом и соцсетями, без отдельной карточки под ней. -->
-      <div class="appbar-ticker" aria-label="Событие дня и курс биткоина">
+      <!-- Событие дня, погода и курс BTC живут в шапке: компактная строка
+           между логотипом и соцсетями, без отдельной карточки под ней. -->
+      <div class="appbar-ticker" aria-label="Событие дня, погода и курс биткоина">
         <p class="ticker__news" id="ticker-news" data-day={tickerDay}>
           <span class="ticker__ico" aria-hidden="true">
             <svg class="ticker-clock" viewBox="0 0 24 24" fill="none">
@@ -240,6 +240,15 @@ const genres = [
                 id="ticker-text"
                 title={tickerEvent ? `${tickerEvent.y} · ${tickerEvent.t} — ${tickerEvent.d}` : 'Событие этого дня в истории игровой индустрии'}
               >{tickerEvent ? tickerEvent.d : 'Событие этого дня в истории игровой индустрии'}</span>
+            </span>
+          </span>
+        </p>
+        <p class="ticker__weather" id="ticker-weather" hidden>
+          <span class="ticker__stack">
+            <span class="ticker__label">Погода</span>
+            <span class="ticker__price">
+              <span class="ticker__weather-ico" id="ticker-weather-ico" aria-hidden="true"></span>
+              <span class="ticker__text" id="ticker-weather-temp">—</span>
             </span>
           </span>
         </p>
@@ -3507,6 +3516,158 @@ const genres = [
         // Без сети остаётся кэш; если его нет — блок просто скрыт.
       }
     })();
+
+    // ── погода ────────────────────────────────────────────────────
+    // IP-геолокация без запроса разрешений: ipwho.is, при сбое GeoJS.
+    // Сама погода — Open-Meteo по координатам, кэш 15 минут.
+    const weatherBox = document.getElementById('ticker-weather') as HTMLElement | null;
+    const weatherTemp = document.getElementById('ticker-weather-temp') as HTMLElement | null;
+    const weatherIco = document.getElementById('ticker-weather-ico') as HTMLElement | null;
+
+    if (weatherBox && weatherTemp && weatherIco) {
+      const WEATHER_CACHE = 'one1game-weather-v1';
+      const WEATHER_TTL = 15 * 60 * 1000;
+      const GEO_CACHE = 'one1game-geo-v1';
+      const GEO_TTL = 24 * 60 * 60 * 1000;
+
+      const readJson = (key: string) => {
+        try {
+          return JSON.parse(localStorage.getItem(key) || 'null');
+        } catch {
+          return null;
+        }
+      };
+      const writeJson = (key: string, value: any) => {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // Приватный режим без хранилища — просто не кэшируем.
+        }
+      };
+      const fetchJson = async (url: string) => {
+        const ctrl = new AbortController();
+        const timer = window.setTimeout(() => ctrl.abort(), 8000);
+        try {
+          const res = await fetch(url, { signal: ctrl.signal, credentials: 'omit' });
+          if (!res.ok) throw new Error(String(res.status));
+          return await res.json();
+        } finally {
+          window.clearTimeout(timer);
+        }
+      };
+
+      // Коды WMO из Open-Meteo: 0 — ясно, 95+ — гроза и т.д.
+      const weatherKind = (code: number) => {
+        if (code === 0) return 'sun';
+        if (code === 1 || code === 2) return 'partly';
+        if (code === 3) return 'cloud';
+        if (code === 45 || code === 48) return 'fog';
+        if ((code >= 51 && code <= 57) || (code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
+        if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+        if (code >= 95) return 'storm';
+        return 'cloud';
+      };
+
+      const WEATHER_CONDITIONS: Record<string, string> = {
+        sun: 'ясно',
+        partly: 'переменная облачность',
+        cloud: 'облачно',
+        fog: 'туман',
+        rain: 'дождь',
+        snow: 'снег',
+        storm: 'гроза',
+      };
+
+      const weatherSvg = (body: string) =>
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+      const CLOUD = '<path d="M7.5 18h8.4a3.6 3.6 0 0 0 .4-7.2 5 5 0 0 0-9.6-.6A4.2 4.2 0 0 0 7.5 18Z"/>';
+      const WEATHER_ICONS: Record<string, string> = {
+        sun: weatherSvg('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/>'),
+        partly: weatherSvg('<circle cx="9" cy="9" r="3.2"/><path d="M9 3.2v1.5M3.2 9h1.5M5 5l1.1 1.1M13 5l-1.1 1.1"/>' + CLOUD),
+        cloud: weatherSvg(CLOUD),
+        fog: weatherSvg(CLOUD + '<path d="M6.5 20.5h11M8 22.5h8"/>'),
+        rain: weatherSvg(CLOUD + '<path d="M8.5 19.4 7.5 22M12.5 19.4 11.5 22M16.5 19.4 15.5 22"/>'),
+        snow: weatherSvg(CLOUD + '<path d="M8.5 20v2.4M7.3 20.7l2.4 1M9.7 20.7l-2.4 1M15.5 20v2.4M14.3 20.7l2.4 1M16.7 20.7l-2.4 1"/>'),
+        storm: weatherSvg(CLOUD + '<path d="m13 18.5-2.4 3.6h3.2l-1.2 2.4"/>'),
+      };
+
+      const paintWeather = (data: any) => {
+        if (!Number.isFinite(data?.temp)) return;
+        const rounded = Math.round(data.temp);
+        const temp = `${rounded < 0 ? '−' : ''}${Math.abs(rounded)}°`;
+        const kind = weatherKind(Number(data.code));
+        weatherTemp.textContent = temp;
+        weatherIco.innerHTML = WEATHER_ICONS[kind] || WEATHER_ICONS.cloud;
+        const condition = WEATHER_CONDITIONS[kind] || 'погода';
+        const place = data.city ? `${data.city}, ` : '';
+        weatherBox.title = `${place}${temp} · ${condition} · Open-Meteo`;
+        weatherBox.setAttribute('aria-label', `Погода: ${place}${temp}, ${condition}`);
+        weatherBox.hidden = false;
+      };
+
+      const loadGeo = async () => {
+        const cached = readJson(GEO_CACHE);
+        if (cached && Number.isFinite(cached.lat) && Date.now() - (cached.ts || 0) < GEO_TTL) return cached;
+        try {
+          const data = await fetchJson('https://ipwho.is/');
+          if (data?.success && Number.isFinite(data.latitude) && Number.isFinite(data.longitude)) {
+            const geo = { lat: data.latitude, lon: data.longitude, city: data.city || '', ts: Date.now() };
+            writeJson(GEO_CACHE, geo);
+            return geo;
+          }
+          throw new Error('ipwho');
+        } catch {
+          const data = await fetchJson('https://get.geojs.io/v1/ip/geo.json');
+          const lat = Number(data?.latitude);
+          const lon = Number(data?.longitude);
+          if (!Number.isFinite(lat) || !Number.isFinite(lon)) throw new Error('geo');
+          const geo = { lat, lon, city: data.city || '', ts: Date.now() };
+          writeJson(GEO_CACHE, geo);
+          return geo;
+        }
+      };
+
+      const loadWeather = async () => {
+        const cached = readJson(WEATHER_CACHE);
+        if (cached?.temp != null) paintWeather(cached);
+        if (cached && Date.now() - (cached.ts || 0) < WEATHER_TTL) return;
+        try {
+          const geo = await loadGeo();
+          const data = await fetchJson(
+            `https://api.open-meteo.com/v1/forecast?latitude=${geo.lat.toFixed(4)}&longitude=${geo.lon.toFixed(4)}&current=temperature_2m,weather_code&timezone=auto`,
+          );
+          const current = data?.current;
+          if (!current || !Number.isFinite(current.temperature_2m)) return;
+          const weather = {
+            temp: current.temperature_2m,
+            code: current.weather_code,
+            city: geo.city || '',
+            ts: Date.now(),
+          };
+          writeJson(WEATHER_CACHE, weather);
+          paintWeather(weather);
+        } catch {
+          // Сервис недоступен: остаётся кэш, иначе блок просто скрыт.
+        }
+      };
+
+      const initialWeather = readJson(WEATHER_CACHE);
+      if (initialWeather?.temp != null) paintWeather(initialWeather);
+
+      // Первую отрисовку не тормозим: сеть — когда страница уже на экране.
+      const startWeather = () => {
+        void loadWeather();
+      };
+      if ('requestIdleCallback' in window) {
+        (window as any).requestIdleCallback(startWeather, { timeout: 4500 });
+      } else {
+        window.setTimeout(startWeather, 1200);
+      }
+      const weatherTimer = window.setInterval(() => {
+        void loadWeather();
+      }, WEATHER_TTL);
+      signal.addEventListener('abort', () => window.clearInterval(weatherTimer), { once: true });
+    }
 
     // Состояние задаёт сервер: у каждой страницы свой режим, раздел и предмет.
     // Query-строка остаётся только для поиска и сортировки.

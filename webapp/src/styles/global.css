@@ -575,6 +575,7 @@ h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
 }
 
 .ticker__news,
+.ticker__weather,
 .ticker__btc {
   display: flex;
   align-items: center;
@@ -585,11 +586,27 @@ h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
 
 .ticker__news { flex: 1 1 auto; }
 
+.ticker__weather,
 .ticker__btc {
   flex: 0 0 auto;
   padding-left: 12px;
   border-left: 1px solid rgba(255, 255, 255, 0.07);
   font-variant-numeric: tabular-nums;
+}
+
+.ticker__weather-ico {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: #7dff9b;
+}
+
+.ticker__weather-ico svg {
+  width: 16px;
+  height: 16px;
+  display: block;
 }
 
 /* Иконка в мягком квадрате — как системный виджет, а не эмодзи-плашка. */
@@ -730,6 +747,7 @@ h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
   gap: 6px;
 }
 
+.ticker__weather .ticker__text,
 .ticker__btc .ticker__text {
   color: #ffffff;
   font-family: var(--mono);
@@ -3070,7 +3088,15 @@ body.is-viewing-wall { overflow: hidden; }
 
 :root[data-theme="light"] .ticker__text { color: #26313c; }
 
+:root[data-theme="light"] .ticker__weather .ticker__text,
 :root[data-theme="light"] .ticker__btc .ticker__text { color: #121b24; }
+
+:root[data-theme="light"] .ticker__weather,
+:root[data-theme="light"] .ticker__btc {
+  border-left-color: rgba(18, 32, 45, 0.1);
+}
+
+:root[data-theme="light"] .ticker__weather-ico { color: #0f7a2e; }
 
 :root[data-theme="light"] .ticker__delta {
   background: rgba(18, 32, 45, 0.06);
