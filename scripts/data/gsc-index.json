@@ -1,10 +1,10 @@
 {
  "site": "sc-domain:one1game.org",
- "total": 5,
+ "total": 6,
  "states": {
   "Page with redirect": 1,
   "Submitted and indexed": 1,
-  "URL is unknown to Google": 3
+  "URL is unknown to Google": 4
  },
  "urls": [
   {
@@ -49,6 +49,16 @@
   },
   {
    "url": "https://one1game.org/app/movie/",
+   "group": "хабы и разделы",
+   "verdict": "NEUTRAL",
+   "coverage": "URL is unknown to Google",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "indexing": "INDEXING_STATE_UNSPECIFIED",
+   "lastCrawl": "",
+   "googleCanonical": null
+  },
+  {
+   "url": "https://one1game.org/app/games/",
    "group": "хабы и разделы",
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
