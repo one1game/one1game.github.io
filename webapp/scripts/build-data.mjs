@@ -190,14 +190,13 @@ function countTags(html, tag) {
   return close - open;
 }
 
-// Относительные ссылки и картинки в статьях указывают на основной сайт.
-// В приложении такой путь дал бы 404 (/app/img/...), поэтому делаем абсолютным.
+// Ссылки в статьях ведут на основной сайт — делаем их абсолютными, чтобы
+// дальше их можно было переписать на актуальные разделы. Картинки своего
+// сайта оставляем от корня (/img/...): сайт живёт в корне, и так они
+// открываются и локально, и на продакшене.
 const SITE_URL = 'https://one1game.org';
 function absoluteLinks(html) {
-  return html
-    .replace(/(\s(?:href|src|poster)=")\/(?!\/)/gi, `$1${SITE_URL}/`)
-    .replace(/(\s(?:srcset|data-srcset)=")([^"]+)"/gi, (all, head, list) =>
-      `${head}${String(list).replace(/(^|,\s*)\/(?!\/)/g, `$1${SITE_URL}/`)}"`);
+  return html.replace(/(\shref=")\/(?!\/)/gi, `$1${SITE_URL}/`);
 }
 
 // Категории старого сайта: путь → подпись в приложении (для фильтра ?cat=).
@@ -367,6 +366,7 @@ const items = all
       url: `https://one1game.org${a.url}`,
       path: a.url,
       title: a.title || '',
+      seoTitle: a.seoTitle || '',
       excerpt: a.excerpt || '',
       category: a.category || '',
       date: a.date || '',
@@ -416,6 +416,7 @@ for (const item of items) {
   const json = JSON.stringify({
     slug: item.slug,
     title: item.title,
+    seoTitle: item.seoTitle,
     excerpt: item.excerpt,
     category: item.category,
     date: item.date,

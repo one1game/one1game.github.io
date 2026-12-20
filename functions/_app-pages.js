@@ -1,6 +1,7 @@
 // Сгенерировано webapp/scripts/publish.mjs. Не редактировать вручную.
 export default {
   "articles": [
+    "best-games-for-weak-pc-beautiful-graphics",
     "igry-gde-personazhi-dumayut-2026",
     "igry-zarabotok-na-telefone-2026",
     "rossijskie-igry-na-sega-mega-drive"

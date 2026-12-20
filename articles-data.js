@@ -1,6 +1,22 @@
 // articles-data.js
 window.allArticles = [
   {
+    "url": "/archive/best-games-for-weak-pc-beautiful-graphics",
+    "title": "Лучшие игры для слабых ПК: 25 забытых проектов с красивой графикой и открытым миром",
+    "seoTitle": "Лучшие игры для слабых ПК — 25 игр с красивой графикой (4 ГБ ОЗУ)",
+    "excerpt": "Ищете игры для слабого ПК с красивой графикой? 25 малоизвестных проектов с интересными мирами, атмосферой и невысокими системными требованиями.",
+    "date": "20 декабря 2026",
+    "readTime": "16 мин",
+    "category": "Подборки",
+    "updated": "2026-12-20",
+    "image": "/img/weak-pc/cover.webp",
+    "related": [
+      "igry-gde-personazhi-dumayut-2026",
+      "rossijskie-igry-na-sega-mega-drive",
+      "igry-zarabotok-na-telefone-2026"
+    ]
+  },
+  {
     "url": "/archive/igry-gde-personazhi-dumayut-2026",
     "title": "Игры, в которых персонажи реально думают: 7 необычных проектов с настоящим ИИ",
     "excerpt": "Семь независимых игр, где персонажи думают, врут и предают благодаря настоящей нейросети: детектив, подземелье, деревня ИИ и даже LLM на Game Boy Advance.",

@@ -2101,6 +2101,71 @@ body.has-player .offline {
   font-weight: 600;
 }
 
+/* Постер и трейлер игры в подборках: вертикальная обложка + видео 16:9. */
+.article-body .game-media {
+  display: grid;
+  grid-template-columns: minmax(110px, 190px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.article-body .game-media figure { margin: 0; }
+
+.article-body .game-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.article-body .game-media figcaption {
+  margin-top: 6px;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.article-body .game-trailer {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #000;
+}
+
+.article-body .game-trailer iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.article-body .game-facts {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 14px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-1);
+  color: var(--text-dim);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+.article-body .game-facts li { margin: 0; padding: 0; }
+.article-body .game-facts strong { color: var(--text); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .article-body .game-media { grid-template-columns: 1fr; }
+  .article-body .game-media figure { max-width: 170px; }
+}
+
 /* ── «читать дальше» ─────────────────────────────────────────────── */
 .reader__related {
   margin-top: 42px;
