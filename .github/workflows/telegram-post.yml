@@ -117,10 +117,10 @@ jobs:
                   continue
 
               desc = meta(html, r'<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']')
-              # Публикуем ссылку на страницу приложения: старые /archive/... теперь
-              # отдают 301 на /app/ и ведут не в статью, а на главную.
+              # Канонический корневой адрес статьи: робот получает HTML-версию,
+              # человек по этой же ссылке попадает в приложение /app/news/<slug>/.
               slug = os.path.basename(path)[:-5]
-              url = f'{BASE}/app/news/{slug}/'
+              url = f'{BASE}/news/{slug}/'
 
               text = f'<b>{esc(title)}</b>'
               if desc:

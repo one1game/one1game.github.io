@@ -39,9 +39,17 @@ const MUSIC_CATEGORIES = [
   ['hip-hop', 'Hip-Hop'],
   ['rock', 'Rock'],
   ['chill', 'Chill'],
+  ['sleep', 'Для сна'],
+  ['relax', 'Релакс'],
   ['study', 'Для учёбы'],
   ['gaming', 'Для игр'],
   ['workout', 'Для тренировок'],
+  ['dance', 'Танцевальная'],
+  ['classical', 'Классическая'],
+  ['soundtrack', 'Из фильмов'],
+  ['drive', 'В дорогу'],
+  ['dlya-dushi', 'Для души'],
+  ['fun', 'Весёлая'],
 ];
 
 const MONTHS = {
@@ -206,8 +214,8 @@ const LEGACY_CATEGORIES = {
 };
 
 // Внутренние ссылки старых статей ведут на адреса основного сайта, которые
-// middleware перенаправляет на главную. Переписываем их на страницы /app/:
-// человек не теряет статью при открытии в новой вкладке, а робот — вес ссылки.
+// middleware перенаправляет на главную. Переписываем их на актуальные
+// страницы сайта: человек не теряет статью, а робот — вес ссылки.
 function appLinks(html, appSlugs) {
   return html.replace(/href="https:\/\/one1game\.org([^"#]*)(#[^"]*)?"/gi, (all, pathname, hash = '') => {
     const clean = pathname.replace(/\/+$/, '') || '/';
@@ -215,31 +223,29 @@ function appLinks(html, appSlugs) {
 
     const article = clean.match(/^\/(?:archive|news)\/([^/]+)$/);
     if (article && appSlugs.has(article[1])) {
-      target = `/app/news/${article[1]}/`;
+      target = `/news/${article[1]}/`;
     } else if (clean === '/kino') {
-      target = '/app/movie/';
+      target = '/movie/';
     } else if (clean === '/oboi') {
-      target = '/app/oboi/';
+      target = '/oboi/';
     } else if (/^\/oboi\/[^/]+$/.test(clean)) {
-      target = `/app/oboi/${clean.split('/').pop()}/`;
+      target = `/oboi/${clean.split('/').pop()}/`;
     } else if (clean === '/music' || /^\/music\/[^/]+$/.test(clean)) {
-      target = '/app/music/';
+      target = '/music/';
     } else if (clean === '/archive' || clean === '/archive.html') {
-      target = '/app/';
+      target = '/';
     } else if (clean === '/skidki-na-igry' || clean === '/skidki-na-igry.html') {
-      target = '/app/';
+      target = '/';
     } else if (clean === '/vo-chto-poigrat' || clean === '/vo-chto-poigrat.html') {
-      target = '/app/';
-    } else if (clean === '/triad-duel' || clean === '/triad-duel.html') {
-      target = '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
-    } else if (clean === '/go') {
-      target = '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
+      target = '/';
+    } else if (clean === '/triad-duel' || clean === '/triad-duel.html' || clean === '/go') {
+      target = '/';
     } else if (/^\/(?:igry-dlya-[^/]+|igry-bez-videokarty|besplatnye-igry-dlya-slabyh-pk|kooperativnye-igry-dlya-slabyh-pk|gonochnye-igry-dlya-slabyh-noutbukov|rpg-igry-dlya-slabyh-noutbukov|shuter-igry-dlya-slabyh-noutbukov|potyanet-li-[^/]+)(?:\.html)?$/.test(clean)) {
-      target = '/app/';
+      target = '/';
     } else {
       const category = clean.match(/^\/category\/([^/]+)$/);
       if (category && LEGACY_CATEGORIES[category[1]]) {
-        target = `/app/?cat=${encodeURIComponent(LEGACY_CATEGORIES[category[1]])}`;
+        target = `/?cat=${encodeURIComponent(LEGACY_CATEGORIES[category[1]])}`;
       }
     }
 
@@ -369,9 +375,9 @@ const items = all
       // «DROP» (новая публикация) и «ОБНОВЛЕНО» (правка старой).
       published: toISO(a.date),
       updatedISO: toISO(a.updated) || toISO(a.date),
-      // Часть обложек задана путём от корня сайта (/img/...) — в приложении
-      // такой адрес ведёт на /app/img/ и даёт 404. Делаем абсолютным.
-      image: a.image ? (/^\//.test(a.image) ? `${SITE_URL}${a.image}` : a.image) : '',
+      // Обложки своего сайта храним путём от корня (/img/...): тогда они
+      // работают и на локальном сервере, и на продакшене. Внешние — как есть.
+      image: a.image ? String(a.image).replace(/^https?:\/\/one1game\.org(?=\/)/i, '') : '',
       // Автор может вручную задать «Читать дальше» — эти ссылки идут первыми.
       relatedSlugs: Array.isArray(a.related) ? a.related : [],
       game: isGame,

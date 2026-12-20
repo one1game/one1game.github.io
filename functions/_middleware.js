@@ -1,21 +1,19 @@
 // Cloudflare Pages Function (middleware).
 //
-// Два правила сайта:
-//   1. Публичная версия только одна — /app/. Всё за её пределами отдаёт
-//      301 на https://one1game.org/app/ (и человеку, и роботу).
-//   2. Человек получает приложение (HTML + клиентские скрипты), робот —
-//      HTML-версию приложения: тот же серверный контент, но без единого
-//      исполняемого скрипта. Структурированные данные (application/ld+json)
-//      роботу остаются.
+// Сайт один: приложение живёт в корне (https://one1game.org/...), один и тот же
+// статический HTML получают и люди, и поисковые роботы. Никакого разделения
+// по User-Agent и никаких разных ответов для бота и человека.
 //
-// Исключения из правила 1 — только то, без чего не живёт приложение:
-// статика (картинки /img/..., css, js, json, шрифты, медиа), /api/,
-// robots.txt, sitemap.xml, favicon, sw.js, подтверждения поисковиков
-// и витрина мини-игр /go/.
+// Задачи middleware:
+//   1. www.one1game.org → one1game.org (301).
+//   2. Старые адреса приложения /app/... → соответствующий корневой адрес (301).
+//   3. Старые адреса сайта (/archive/<slug>, /kino/..., /oboi/...) → новые
+//      корневые страницы (301), чтобы не терять переходы из поиска.
+//   4. Всё остальное (статика, /api/, /go/, страницы, 404) отдаётся как есть.
 
-const APP_HOME = 'https://one1game.org/app/';
+const SITE = 'https://one1game.org';
 
-// Никаких новых страниц: ниже только те адреса, которые уже собраны в /app/.
+// Никаких новых страниц: ниже только те адреса, которые реально собраны.
 // Файл обновляется при каждой сборке (webapp/scripts/publish.mjs).
 import APP_PAGES from './_app-pages.js';
 
@@ -29,6 +27,7 @@ const ASSET_EXT =
 const KEEP = new Set([
   '/robots.txt',
   '/sitemap.xml',
+  '/rss.xml',
   '/favicon.ico',
   '/sw.js',
   '/googlee56722acc2e581a3.html',
@@ -36,77 +35,49 @@ const KEEP = new Set([
   '/yandex_c55eb898fbfaf74b.html',
 ]);
 
-// Поисковые и AI-краулеры, а также превью соцсетей.
-const BOT_UA =
-  /(?:googlebot|google-inspectiontool|storebot-google|yandex(?:[a-z]*bot|images|webmaster)|bingbot|bingpreview|duckduckbot|baiduspider|applebot|slurp|sogou|exabot|petalbot|bytespider|amazonbot|gptbot|oai-searchbot|chatgpt-user|claude(?:bot|-web)?|anthropic-ai|perplexitybot|youbot|ccbot|diffbot|mj12bot|ahrefsbot|semrushbot|dotbot|seznambot|mail\.ru_bot|stackrambler|facebookexternalhit|twitterbot|linkedinbot|telegrambot|whatsapp|slackbot|discordbot)/i;
-
-function isBot(request) {
-  return BOT_UA.test(request.headers.get('user-agent') || '');
-}
-
-// Убираем все скрипты (и клиентские данные тоже), оставляем только JSON-LD.
-function stripScripts(html) {
-  return html
-    .replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, '')
-    .replace(/<script\b[^>]*\/>/gi, '')
-    .replace(/<link\b[^>]*rel=["']modulepreload["'][^>]*>/gi, '');
-}
-
-async function htmlForBot(context) {
-  const res = await context.next();
-  const type = res.headers.get('content-type') || '';
-  if (!type.includes('text/html')) return res;
-
-  const html = stripScripts(await res.text());
-  const headers = new Headers(res.headers);
-  headers.set('content-type', 'text/html; charset=utf-8');
-  // Отдаём только роботу и не даём краулерам/кэшу смешать версии.
-  headers.set('cache-control', 'private, max-age=0, no-store');
-  headers.set('vary', 'User-Agent');
-  headers.delete('content-length');
-  headers.delete('etag');
-  headers.delete('last-modified');
-
-  return new Response(html, { status: res.status, headers });
+// /app/путь → корневой путь. Обратное преобразование для 301 старых ссылок.
+function rootFromApp(pathname) {
+  if (pathname === '/app' || pathname === '/app/') return '/';
+  if (!pathname.startsWith('/app/')) return '';
+  const rest = pathname.slice(4);
+  // Файлы (/img/..., /_assets/...) переносим без завершающего слэша.
+  if (/\.[a-z0-9]+$/i.test(rest)) return rest;
+  return rest.endsWith('/') ? rest : `${rest}/`;
 }
 
 // Старый сайт жил по адресам /archive/<slug>, /kino/..., /oboi/... и т. п.
 // Поисковики до сих пор приводят на них людей, поэтому ведём не на главную,
-// а на соответствующую страницу приложения: посетитель находит то, что искал,
-// а накопленный вес ссылок не сгорает в редиректе на /app/.
+// а на соответствующую новую страницу.
 function legacyTarget(pathname) {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 
-  // Статьи и обзоры игр: /archive/<slug> или /news/<slug>.
-  // Ведём только на реально собранные страницы приложения.
-  const article = path.match(/^\/(?:archive|news)\/([^/]+)$/);
-  if (article && APP_ARTICLES.has(article[1])) return `/app/news/${article[1]}/`;
+  // Старые статьи: /archive/<slug> → /news/<slug>/.
+  const article = path.match(/^\/archive\/([^/]+)$/);
+  if (article && APP_ARTICLES.has(article[1])) return `/news/${article[1]}/`;
 
   // Обои, музыка, кино.
-  if (path === '/oboi') return '/app/oboi/';
+  if (path === '/oboi') return '/oboi/';
   const oboi = path.match(/^\/oboi\/([^/]+)$/);
-  if (oboi) return APP_OBOI.has(oboi[1]) ? `/app/oboi/${oboi[1]}/` : '/app/oboi/';
-  if (path === '/music' || /^\/music\/[^/]+$/.test(path)) return '/app/music/';
-  if (path === '/kino') return '/app/movie/';
+  if (oboi && APP_OBOI.has(oboi[1])) return `/oboi/${oboi[1]}/`;
+  if (path === '/music' || /^\/music\/[^/]+$/.test(path)) return '/music/';
+  if (path === '/kino') return '/movie/';
   const kino = path.match(/^\/kino\/([^/]+)$/);
   if (kino) {
     const slug = kino[1].replace(/\.html$/, '');
     const id = (slug.match(/-(\d+)$/) || [])[1];
-    return id && APP_MOVIES.has(id) ? `/app/movie/${id}/` : '/app/movie/';
+    return id && APP_MOVIES.has(id) ? `/movie/${id}/` : '/movie/';
   }
 
   // Разделы старого сайта.
-  if (path === '/archive' || path === '/archive.html') return '/app/';
-  if (path === '/skidki-na-igry' || path === '/skidki-na-igry.html') return '/app/';
-  if (path === '/vo-chto-poigrat' || path === '/vo-chto-poigrat.html') return '/app/';
-  if (path === '/triad-duel' || path === '/triad-duel.html') {
-    return '/app/news/igry-v-telegram-bez-skachivaniya-triad-duel/';
-  }
-  if (path === '/besplatnye-igry' || path === '/besplatnye-igry.html') return '/app/';
+  if (path === '/archive' || path === '/archive.html') return '/';
+  if (path === '/skidki-na-igry' || path === '/skidki-na-igry.html') return '/';
+  if (path === '/vo-chto-poigrat' || path === '/vo-chto-poigrat.html') return '/';
+  if (path === '/triad-duel' || path === '/triad-duel.html') return '/';
+  if (path === '/besplatnye-igry' || path === '/besplatnye-igry.html') return '/';
 
   // Подборки игр для слабых ПК.
   if (/^\/(?:igry-dlya-[^/]+|igry-bez-videokarty|besplatnye-igry-dlya-slabyh-pk|kooperativnye-igry-dlya-slabyh-pk|gonochnye-igry-dlya-slabyh-noutbukov|rpg-igry-dlya-slabyh-noutbukov|shuter-igry-dlya-slabyh-noutbukov|potyanet-li-[^/]+)(?:\.html)?$/.test(path)) {
-    return '/app/';
+    return '/';
   }
 
   const category = path.match(/^\/category\/([^/]+)$/);
@@ -122,7 +93,7 @@ function legacyTarget(pathname) {
       trendy: 'Тренды',
       mnenie: 'Мнение',
     };
-    if (names[category[1]]) return `/app/?cat=${encodeURIComponent(names[category[1]])}`;
+    if (names[category[1]]) return `/?cat=${encodeURIComponent(names[category[1]])}`;
   }
 
   return '';
@@ -136,21 +107,41 @@ export async function onRequest(context) {
   }
 
   const path = url.pathname;
-  const inApp = path === '/app' || path.startsWith('/app/');
 
-  if (inApp) {
-    return isBot(context.request) ? htmlForBot(context) : context.next();
+  // Старые ссылки приложения (/app/...) ведут на те же страницы в корне.
+  if (path === '/app' || path.startsWith('/app/')) {
+    if (path === '/app/download') return Response.redirect(`${SITE}/download${url.search}`, 301);
+    const root = rootFromApp(path);
+    return Response.redirect(`${SITE}${root || '/'}${url.search}`, 301);
   }
 
+  // Статика, служебные файлы, прокси скачивания и мини-игры /go/ не трогаем.
   if (KEEP.has(path)) return context.next();
+  if (path === '/download') return context.next();
   if (path.startsWith('/api/')) return context.next();
   if (ASSET_EXT.test(path)) return context.next();
-
-  // Мини-игры /go/ — отдельная витрина, она остаётся рабочей.
   if (path === '/go' || path.startsWith('/go/')) return context.next();
 
-  const legacy = legacyTarget(path);
-  if (legacy) return Response.redirect(`https://one1game.org${legacy}`, 301);
+  // Канонические страницы сайта отдаём как есть, без редиректов.
+  const canonicalPage =
+    path === '/' ||
+    /^\/news\/[^/]+\/$/.test(path) ||
+    path === '/movie/' ||
+    /^\/movie\/[^/]+\/$/.test(path) ||
+    path === '/oboi/' ||
+    /^\/oboi\/[^/]+\/$/.test(path) ||
+    path === '/music/' ||
+    /^\/music\/[a-z0-9-]+\/$/.test(path) ||
+    path === '/games/';
+  if (canonicalPage) return context.next();
 
-  return Response.redirect(APP_HOME, 301);
+  const legacy = legacyTarget(path);
+  if (legacy) {
+    const target = new URL(legacy, SITE);
+    if (!target.search) target.search = url.search;
+    return Response.redirect(target.toString(), 301);
+  }
+
+  // Существующие страницы и статику отдаёт Pages; неизвестный путь — его 404.
+  return context.next();
 }

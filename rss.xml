@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>One1Game</title>
+    <link>https://one1game.org/</link>
+    <description>Новости игр, гайды, обзоры, фильмы по играм и обои</description>
+    <language>ru</language>
+    <atom:link href="https://one1game.org/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Игры, в которых персонажи реально думают: 7 необычных проектов с настоящим ИИ</title>
+      <link>https://one1game.org/news/igry-gde-personazhi-dumayut-2026/</link>
+      <guid isPermaLink="true">https://one1game.org/news/igry-gde-personazhi-dumayut-2026/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <category>ИИ и технологии</category>
+      <description>Семь независимых игр, где персонажи думают, врут и предают благодаря настоящей нейросети: детектив, подземелье, деревня ИИ и даже LLM на Game Boy Advance.</description>
+    </item>
+    <item>
+      <title>4 игры на телефон, где реально заработать: честный разбор</title>
+      <link>https://one1game.org/news/igry-zarabotok-na-telefone-2026/</link>
+      <guid isPermaLink="true">https://one1game.org/news/igry-zarabotok-na-telefone-2026/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Гайды</category>
+      <description>TerraMine, Rucoy Online, Toram Online и World // Zero: где есть официальный вывод денег, а где только перепродажа вещей, риск бана и гора рекламы. Без сказок о миллионах.</description>
+    </item>
+    <item>
+      <title>Российские игры на Sega Mega Drive: гид по homebrew</title>
+      <link>https://one1game.org/news/rossijskie-igry-na-sega-mega-drive/</link>
+      <guid isPermaLink="true">https://one1game.org/news/rossijskie-igry-na-sega-mega-drive/</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Разработка</category>
+      <description>Новые игры для Sega Mega Drive от российских авторов: RetroSouls, Sasha Darko, TLT и Red Miso Studio. 16 проектов, что запустить первым и как играть.</description>
+    </item>
+  </channel>
+</rss>

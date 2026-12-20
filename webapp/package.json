@@ -6,7 +6,8 @@
   "scripts": {
     "data": "node scripts/build-data.mjs",
     "dev": "npm run data && astro dev",
-    "build": "npm run data && astro build && node scripts/publish.mjs",
+    "build": "npm run data && astro build && node scripts/publish.mjs && node scripts/check-seo.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

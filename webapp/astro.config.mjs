@@ -1,10 +1,10 @@
 import { defineConfig } from 'astro/config';
 
-// Проект собирается в /app и живёт рядом с основным сайтом на Cloudflare Pages.
-// base обязателен: без него ассеты будут запрашиваться с корня и перекроют сайт.
+// Приложение живёт в корне сайта: один URL и один HTML для людей и поисковых
+// роботов. Старые адреса /app/... middleware перенаправляет 301 сюда же.
 export default defineConfig({
   site: 'https://one1game.org',
-  base: '/app',
+  base: '/',
   outDir: './dist',
   trailingSlash: 'ignore',
   // Панель разработчика Astro внизу экрана не нужна: она путает с UI приложения.

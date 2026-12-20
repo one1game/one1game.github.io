@@ -16,12 +16,16 @@ export function getStaticPaths() {
 }
 
 const { post } = Astro.props as { post: any };
-const url = `${site}${base}/news/${post.slug}/`;
+const url = `${site}/news/${post.slug}/`;
 const description = String(post.excerpt || post.title).slice(0, 160);
 // Публикация и последняя правка — разные поля: поисковику нельзя отдавать
 // дату правки как дату выхода статьи.
 const datePublished = post.published || post.dateISO;
 const dateModified = post.updatedISO || post.dateISO;
+// В JSON-LD картинка должна быть абсолютным URL, в разметке — путь от корня.
+const absImage = post.image
+  ? (/^https?:\/\//i.test(post.image) ? post.image : `${site}${post.image.startsWith('/') ? '' : '/'}${post.image}`)
+  : undefined;
 
 // Внутренние ссылки статей ведут на старые адреса сайта — переписываем
 // на страницы приложения, чтобы робот видел один актуальный сайт.
@@ -30,11 +34,11 @@ const body = String(post.html || '')
     /href="(?:https?:\/\/one1game\.org)?\/archive\/([^"?#]+)([^"]*)"/g,
     (_match, slug: string, rest: string) => `href="${base}/news/${slug}/${rest}"`,
   )
-  // Остальные ссылки старого сайта теперь закрыты 301-заглушкой на /app/.
-  // Ведём их сразу в подходящий раздел приложения, чтобы не терять переходы.
+  // Остальные ссылки старого сайта ведут в подходящий раздел сайта.
   .replace(/href="((?:https?:\/\/one1game\.org)?\/[^"]*)"/g, (match, href: string) => {
     const path = href.replace(/^https?:\/\/one1game\.org/, '');
-    if (!path.startsWith('/') || path.startsWith(`${base}/`)) return match;
+    if (!path.startsWith('/')) return match;
+    if (path === '/' || /^\/(?:news|movie|oboi|music|games|go)(?:\/|$)/.test(path)) return match;
     if (/\.(?:avif|css|gif|ico|jpe?g|js|json|mp3|mp4|pdf|png|svg|webp|webm)(?:\?|$)/i.test(path)) return match;
     if (/^\/oboi(?:\/|$)/.test(path)) return `href="${base}/oboi/"`;
     if (/^\/music(?:\/|$)/.test(path)) return `href="${base}/music/"`;
@@ -78,7 +82,7 @@ const jsonLd = [
     '@type': 'Article',
     headline: post.title,
     description: post.excerpt,
-    image: post.image ? [post.image] : undefined,
+    image: absImage ? [absImage] : undefined,
     datePublished,
     dateModified,
     inLanguage: 'ru-RU',
@@ -96,8 +100,8 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site}${base}/` },
-      { '@type': 'ListItem', position: 2, name: 'Публикации', item: `${site}${base}/` },
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Публикации', item: `${site}/` },
       { '@type': 'ListItem', position: 3, name: post.title, item: url },
     ],
   },

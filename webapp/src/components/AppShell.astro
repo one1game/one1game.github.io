@@ -5,6 +5,7 @@ import NeuroBanner from '../components/NeuroBanner.astro';
 import catalog from '../data/catalog.json';
 import oboi from '../data/oboi.json';
 import movies from '../data/movies.json';
+import musicData from '../../public/music.json';
 import { historyByDay } from '../data/gaming-history';
 import { FALLBACK_ART } from '../data/fallback-art';
 import { BROWSER_GAMES, BROWSER_GAME_FILTERS } from '../data/games';
@@ -26,6 +27,12 @@ interface Props {
   movieData?: any;
   walls?: any[];
   tracks?: any[];
+  seoBlock?: {
+    h1: string;
+    lead: string;
+    sections?: { h2: string; paragraphs: string[]; list?: string[] }[];
+    faq?: { q: string; a: string }[];
+  };
 }
 
 const {
@@ -43,6 +50,7 @@ const {
   movieData,
   walls = [],
   tracks = [],
+  seoBlock,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -70,7 +78,7 @@ const h1 = postData
   : movieData
     ? movieData.title
     : mode === 'music'
-      ? 'Музыка для игр — слушать онлайн'
+      ? (seoBlock?.h1 || 'Музыка для игр — слушать онлайн')
       : mode === 'oboi'
           ? cat && cat !== 'all' ? `Обои: ${catLabel}` : 'Обои для рабочего стола и телефона'
           : mode === 'movie'
@@ -144,55 +152,8 @@ const plural = (n: number, one: string, few: string, many: string) => {
   return many;
 };
 
-// Полный список жанров Audius (docs: components.schemas.genre).
-// В приложении музыка тянется из их API, а не из статического снимка.
-const genres = [
-  { value: 'Electronic', label: 'Electronic' },
-  { value: 'Hip-Hop/Rap', label: 'Hip-Hop' },
-  { value: 'Rock', label: 'Rock' },
-  { value: 'Pop', label: 'Pop' },
-  { value: 'Lo-Fi', label: 'Lo-Fi' },
-  { value: 'Ambient', label: 'Ambient' },
-  { value: 'House', label: 'House' },
-  { value: 'Techno', label: 'Techno' },
-  { value: 'Trap', label: 'Trap' },
-  { value: 'Drum & Bass', label: 'Drum & Bass' },
-  { value: 'Dubstep', label: 'Dubstep' },
-  { value: 'R&B/Soul', label: 'R&B' },
-  { value: 'Jazz', label: 'Jazz' },
-  { value: 'Classical', label: 'Classical' },
-  { value: 'Reggae', label: 'Reggae' },
-  { value: 'Latin', label: 'Latin' },
-  { value: 'Metal', label: 'Metal' },
-  { value: 'Alternative', label: 'Alternative' },
-  { value: 'Punk', label: 'Punk' },
-  { value: 'Folk', label: 'Folk' },
-  { value: 'Acoustic', label: 'Acoustic' },
-  { value: 'Funk', label: 'Funk' },
-  { value: 'Blues', label: 'Blues' },
-  { value: 'Country', label: 'Country' },
-  { value: 'World', label: 'World' },
-  { value: 'Soundtrack', label: 'Soundtrack' },
-  { value: 'Experimental', label: 'Experimental' },
-  { value: 'Downtempo', label: 'Downtempo' },
-  { value: 'Trance', label: 'Trance' },
-  { value: 'Hardstyle', label: 'Hardstyle' },
-  { value: 'Hyperpop', label: 'Hyperpop' },
-  { value: 'Vaporwave', label: 'Vaporwave' },
-  { value: 'Disco', label: 'Disco' },
-  { value: 'Electro', label: 'Electro' },
-  { value: 'Jungle', label: 'Jungle' },
-  { value: 'Glitch Hop', label: 'Glitch Hop' },
-  { value: 'Future Bass', label: 'Future Bass' },
-  { value: 'Moombahton', label: 'Moombahton' },
-  { value: 'Dancehall', label: 'Dancehall' },
-  { value: 'Deep House', label: 'Deep House' },
-  { value: 'Tech House', label: 'Tech House' },
-  { value: 'Progressive House', label: 'Progressive House' },
-  { value: 'Future House', label: 'Future House' },
-  { value: 'Tropical House', label: 'Tropical House' },
-  { value: 'Jersey Club', label: 'Jersey Club' },
-];
+// Восемь курируемых подборок музыки — у каждой своя страница /music/<key>/.
+const musicCategories = musicData.categories as { key: string; label: string; count: number }[];
 ---
 
 <Base
@@ -347,16 +308,46 @@ const genres = [
   </nav>
 
   <main class="wrap" id="view-list" hidden={isItem || isMovieItem}>
-    {!postData && !movieData && <h1 class="sr-only">{h1}</h1>}
+    {!postData && !movieData && !(mode === 'music' && seoBlock) && <h1 class="sr-only">{h1}</h1>}
+
+    {mode === 'music' && seoBlock && (
+      <section class="music-seo music-seo--intro">
+        <nav class="music-seo__crumbs" aria-label="Хлебные крошки">
+          <a href={`${base}/`}>Главная</a>
+          <span aria-hidden="true">/</span>
+          <a href={`${base}/music/`}>Музыка</a>
+          {activeCat !== 'all' && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span>{musicCategories.find((item) => item.key === activeCat)?.label || activeCat}</span>
+            </>
+          )}
+        </nav>
+        <h1 class="music-seo__title">{seoBlock.h1}</h1>
+        <p class="music-seo__lead">{seoBlock.lead}</p>
+        <nav class="music-seo__links" aria-label="Подборки музыки">
+          <a class="music-seo__link" href={`${base}/music/`} aria-current={activeCat === 'all' ? 'page' : undefined}>Все подборки</a>
+          {musicCategories.map((category) => (
+            <a
+              class="music-seo__link"
+              href={`${base}/music/${category.key}/`}
+              aria-current={activeCat === category.key ? 'page' : undefined}
+            >{category.label}</a>
+          ))}
+        </nav>
+      </section>
+    )}
 
     <div class="list-head">
-      <h2 class="list-head__title">{listTitle}</h2>
+      {!(mode === 'music' && seoBlock) && <h2 class="list-head__title">{listTitle}</h2>}
       <span class="list-head__line" aria-hidden="true"></span>
       <p class="status" id="status" aria-live="polite">{mode === 'games'
         ? `${BROWSER_GAMES.length} ${plural(BROWSER_GAMES.length, 'игра', 'игры', 'игр')}`
         : mode === 'movie'
           ? `${releasedCount} ${plural(releasedCount, 'экранизация', 'экранизации', 'экранизаций')}`
-          : `${stats.total} материалов`}</p>
+          : mode === 'music'
+            ? 'Онлайн-плеер'
+            : `${stats.total} материалов`}</p>
     </div>
 
     <!-- Сортировка музыки: тренды недели, всё время, свежие загрузки. -->
@@ -404,6 +395,33 @@ const genres = [
     <div class="music-more" id="music-more-wrap" hidden>
       <button class="btn btn--ghost" id="music-more" type="button">Показать ещё</button>
     </div>
+
+    {mode === 'music' && seoBlock && ((seoBlock.sections?.length || 0) > 0 || (seoBlock.faq?.length || 0) > 0) && (
+      <section class="music-seo music-seo--body">
+        {seoBlock.sections?.map((section) => (
+          <div class="music-seo__section">
+            <h2>{section.h2}</h2>
+            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {section.list && (
+              <ul>
+                {section.list.map((item) => <li>{item}</li>)}
+              </ul>
+            )}
+          </div>
+        ))}
+        {seoBlock.faq && seoBlock.faq.length > 0 && (
+          <div class="music-seo__faq">
+            <h2>Частые вопросы</h2>
+            {seoBlock.faq.map((item) => (
+              <details class="music-seo__q">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        )}
+      </section>
+    )}
 
     <!-- Обои: API страницы oboi/ (Wallhaven через прокси сайта). -->
     <section class="oboi" id="oboi-view" hidden={mode !== 'oboi'} aria-label="Обои">
@@ -873,8 +891,8 @@ const genres = [
     </div>
     <div class="wrap chips" data-chips="music" hidden={mode !== 'music'}>
       <button class="chip" type="button" data-cat="all" aria-pressed={String(activeCat === 'all')}>Все</button>
-      {genres.map((g) => (
-        <button class="chip" type="button" data-cat={g.value} aria-pressed={String(activeCat === g.value)}>{g.label}</button>
+      {musicCategories.map((category) => (
+        <button class="chip" type="button" data-cat={category.key} aria-pressed={String(activeCat === category.key)}>{category.label}</button>
       ))}
     </div>
     <div class="wrap chips" data-chips="oboi" hidden={mode !== 'oboi'}>
@@ -1440,6 +1458,31 @@ const genres = [
     // Документация: https://docs.audius.org/developers/api
     // AUDIUS, Track и FALLBACK_ART объявлены выше: они нужны и плееру,
     // который переживает переходы между страницами.
+    // Подборки и жанр Audius, которым каждая из них наполняется.
+    const MUSIC_COLLECTIONS = [
+      'lofi', 'electronic', 'hip-hop', 'rock', 'chill', 'sleep', 'relax', 'study',
+      'gaming', 'workout', 'dance', 'classical', 'soundtrack', 'drive', 'dlya-dushi', 'fun',
+    ];
+    const MUSIC_GENRE_PARAM: Record<string, string> = {
+      lofi: 'Lo-Fi',
+      electronic: 'Electronic',
+      'hip-hop': 'Hip-Hop/Rap',
+      rock: 'Rock',
+      chill: 'Ambient',
+      sleep: 'Ambient',
+      relax: 'Downtempo',
+      study: 'Lo-Fi',
+      gaming: 'Soundtrack',
+      workout: 'Electronic',
+      dance: 'House',
+      classical: 'Classical',
+      soundtrack: 'Soundtrack',
+      drive: 'Rock',
+      'dlya-dushi': 'R&B/Soul',
+      fun: 'Pop',
+    };
+    const musicGenreParam = (key: string) => (key === 'all' ? '' : (MUSIC_GENRE_PARAM[key] || ''));
+
     const musicState = {
       genre: 'all',
       sort: 'trending' as 'trending' | 'popular' | 'new',
@@ -1484,7 +1527,11 @@ const genres = [
     // Адрес приложения — не query-строка, а чистый путь. Такую ссылку
     // отдаёт и статическая страница для поиска, и кнопка «назад» браузера.
     function cleanPath() {
-      if (mode === 'music') return `${base}/music/`;
+      if (mode === 'music') {
+        return musicState.genre && musicState.genre !== 'all'
+          ? `${base}/music/${musicState.genre}/`
+          : `${base}/music/`;
+      }
       if (mode === 'oboi') return oboiCat && oboiCat !== 'all' ? `${base}/oboi/${oboiCat}/` : `${base}/oboi/`;
       if (mode === 'movie') return movieCurrent ? `${base}/movie/${movieCurrent}/` : `${base}/movie/`;
       if (mode === 'games') return `${base}/games/`;
@@ -1494,7 +1541,10 @@ const genres = [
 
     function syncMeta() {
       const link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-      if (link) link.href = `https://one1game.org${cleanPath()}`;
+      if (link) {
+        const rootPath = cleanPath().replace(new RegExp(`^${base}`), '') || '/';
+        link.href = `https://one1game.org${rootPath}`;
+      }
     }
 
     function saveUrl() {
@@ -1502,7 +1552,6 @@ const genres = [
       const p = new URLSearchParams();
       if (mode === 'news' && newsCat !== 'all') p.set('cat', newsCat);
       if (mode === 'music') {
-        if (musicState.genre !== 'all') p.set('cat', musicState.genre);
         if (musicState.sort !== 'trending') p.set('sort', musicState.sort);
       }
       if (mode === 'movie' && movieCat !== 'released') p.set('cat', movieCat);
@@ -1524,7 +1573,10 @@ const genres = [
       const params = new URLSearchParams(location.search);
       if (seg[0] === 'news' && seg[1]) return { mode: 'news', post: seg[1] };
       if (seg[0] === 'movie') return { mode: 'movie', movie: seg[1] || '', cat: params.get('cat') || '' };
-      if (seg[0] === 'music') return { mode: 'music', cat: params.get('cat') || '' };
+      if (seg[0] === 'music') {
+        const rawCat = seg[1] || params.get('cat') || '';
+        return { mode: 'music', cat: GENRE_KEYS[rawCat] || rawCat };
+      }
       if (seg[0] === 'oboi') return { mode: 'oboi', cat: seg[1] || '' };
       if (seg[0] === 'games') return { mode: 'games', cat: params.get('cat') || '' };
       return { mode: 'news', cat: params.get('cat') || '' };
@@ -2550,7 +2602,8 @@ const genres = [
       if (musicState.fallback) {
         status.textContent = `API Audius недоступен · ${total} треков из кэша`;
       } else {
-        status.textContent = q ? `Найдено ${total}` : `${total} треков`;
+        // Первая страница — не весь каталог: «Показать ещё» догружает треки.
+        status.textContent = q ? `Найдено ${total}` : `Загружено ${total} треков`;
       }
       moreBtn.textContent = 'Показать ещё';
       moreBtn.disabled = false;
@@ -2655,7 +2708,7 @@ const genres = [
       musicAbort = controller;
       const signal = controller.signal;
       const q = input.value.trim();
-      const genre = musicState.genre === 'all' ? '' : musicState.genre;
+      const genre = musicGenreParam(musicState.genre);
       const limit = reset ? AUDIUS.first : AUDIUS.page;
 
       if (reset) {
@@ -2740,7 +2793,7 @@ const genres = [
     let musicPrefetch: Promise<void> | null = null;
     function prefetchMusic() {
       if (musicState.loaded || musicPrefetch || input.value.trim()) return musicPrefetch;
-      const genre = musicState.genre === 'all' ? '' : musicState.genre;
+      const genre = musicGenreParam(musicState.genre);
       const key = musicKey(musicState.genre, musicState.sort, '', 0);
       if (readMusicCache(key)) return null;
       musicPrefetch = (async () => {
@@ -2771,21 +2824,21 @@ const genres = [
     }
 
     // Снимок каталога нужен только как страховка: сеть/Audius недоступны.
-    // В снимке треки собраны по восьми группам, поэтому каждый жанр Audius
+    // В снимке треки собраны по группам подборок, поэтому каждый жанр Audius
     // приводим к ближайшей группе — иначе редкий жанр остался бы пустым.
     const GENRE_KEYS: Record<string, string> = {
       'Lo-Fi': 'lofi', Electronic: 'electronic', 'Hip-Hop/Rap': 'hip-hop', Rock: 'rock', Ambient: 'chill',
-      Pop: 'electronic', House: 'electronic', Techno: 'electronic', Trap: 'hip-hop',
-      'Drum & Bass': 'electronic', Dubstep: 'electronic', 'R&B/Soul': 'chill', Jazz: 'chill',
-      Classical: 'chill', Reggae: 'chill', Latin: 'chill', Metal: 'rock', Alternative: 'rock',
-      Punk: 'rock', Folk: 'chill', Acoustic: 'chill', Funk: 'electronic', Blues: 'chill',
-      Country: 'chill', World: 'chill', Soundtrack: 'gaming', Experimental: 'electronic',
-      Downtempo: 'lofi', Trance: 'electronic', Hardstyle: 'electronic', Hyperpop: 'electronic',
-      Vaporwave: 'lofi', Disco: 'electronic', Electro: 'electronic', Jungle: 'electronic',
+      Pop: 'fun', House: 'dance', Techno: 'dance', Trap: 'hip-hop',
+      'Drum & Bass': 'electronic', Dubstep: 'electronic', 'R&B/Soul': 'dlya-dushi', Jazz: 'dlya-dushi',
+      Classical: 'classical', Reggae: 'chill', Latin: 'chill', Metal: 'rock', Alternative: 'rock',
+      Punk: 'rock', Folk: 'chill', Acoustic: 'dlya-dushi', Funk: 'fun', Blues: 'dlya-dushi',
+      Country: 'chill', World: 'chill', Soundtrack: 'soundtrack', Experimental: 'electronic',
+      Downtempo: 'relax', Trance: 'dance', Hardstyle: 'dance', Hyperpop: 'fun',
+      Vaporwave: 'lofi', Disco: 'fun', Electro: 'dance', Jungle: 'electronic',
       'Glitch Hop': 'electronic', 'Future Bass': 'electronic', Moombahton: 'electronic',
-      Dancehall: 'chill', 'Deep House': 'electronic', 'Tech House': 'electronic',
-      'Progressive House': 'electronic', 'Future House': 'electronic', 'Tropical House': 'chill',
-      'Jersey Club': 'electronic',
+      Dancehall: 'dance', 'Deep House': 'dance', 'Tech House': 'dance',
+      'Progressive House': 'dance', 'Future House': 'dance', 'Tropical House': 'chill',
+      'Jersey Club': 'dance',
     };
 
     async function loadFallback(q: string, signal?: AbortSignal) {
@@ -2809,9 +2862,12 @@ const genres = [
         })).filter((track: Track) => track.id);
 
         if (musicState.genre !== 'all') {
-          const key = GENRE_KEYS[musicState.genre];
-          const filtered = list.filter((track) => track.genre.toLowerCase() === musicState.genre.toLowerCase()
-            || (key ? (track.groups || []).includes(key) : false));
+          const key = musicState.genre;
+          const genreParam = MUSIC_GENRE_PARAM[key];
+          const filtered = list.filter((track) =>
+            (track.groups || []).includes(key)
+            || track.genre.toLowerCase() === key.toLowerCase()
+            || (genreParam ? track.genre.toLowerCase() === genreParam.toLowerCase() : false));
           // Жанра нет в снимке — лучше показать весь кэш, чем пустую вкладку.
           if (filtered.length) list = filtered;
         }
@@ -3289,6 +3345,15 @@ const genres = [
         }
       }
 
+      if (route.mode === 'music') {
+        const nextCat = route.cat && MUSIC_COLLECTIONS.includes(route.cat) ? route.cat : 'all';
+        if (nextCat !== musicState.genre) {
+          musicState.genre = nextCat;
+          syncMusicChips();
+          loadMusic(true, false);
+        }
+      }
+
       if (route.mode === 'movie') {
         const nextCat = route.cat === 'upcoming' ? 'upcoming' : 'released';
         if (nextCat !== movieCat) {
@@ -3678,7 +3743,8 @@ const genres = [
     if (initialCat) {
       // Неизвестный раздел в ссылке не должен оставлять пустой экран.
       if (initialMode === 'music') {
-        if (genres.some((g) => g.value === initialCat)) musicState.genre = initialCat;
+        const key = GENRE_KEYS[initialCat] || initialCat;
+        if (MUSIC_COLLECTIONS.includes(key)) musicState.genre = key;
       } else if (initialMode === 'oboi') {
         const wallChips = Array.from(chipRows.oboi.querySelectorAll<HTMLElement>('.chip'));
         if (initialCat === 'all' || wallChips.some((chip) => chip.dataset.cat === initialCat)) oboiCat = initialCat;

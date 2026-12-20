@@ -1,4 +1,5 @@
 # Все старые адреса закрыты на уровне Cloudflare Pages Functions.
-# См. functions/_middleware.js: любой путь вне /app/ отдаёт 301 на /app/.
-# Исключения: статика, /api/, robots.txt, sitemap.xml, подтверждения
-# поисковиков и витрина мини-игр /go/.
+# См. functions/_middleware.js: /app/... и старые разделы отдают 301
+# на соответствующие корневые страницы. Исключения: статика, /api/,
+# /download, robots.txt, sitemap.xml, rss.xml, подтверждения поисковиков
+# и витрина мини-игр /go/.

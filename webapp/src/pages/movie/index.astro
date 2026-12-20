@@ -3,8 +3,7 @@ import AppShell from '../../components/AppShell.astro';
 import movies from '../../data/movies.json';
 
 const site = 'https://one1game.org';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const url = `${site}${base}/movie/`;
+const url = `${site}/movie/`;
 const upcoming = movies.items.filter((movie: any) => movie.section === 'upcoming').length;
 const released = movies.items.filter((movie: any) => movie.section === 'released').length;
 const description =
@@ -18,7 +17,7 @@ const jsonLd = [
     description,
     url,
     inLanguage: 'ru-RU',
-    isPartOf: { '@type': 'WebSite', name: 'One1Game', url: `${site}${base}/` },
+    isPartOf: { '@type': 'WebSite', name: 'One1Game', url: `${site}/` },
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: movies.items.length,
@@ -26,7 +25,7 @@ const jsonLd = [
         '@type': 'ListItem',
         position: index + 1,
         name: movie.title,
-        url: `${site}${base}/movie/${movie.id}/`,
+        url: `${site}/movie/${movie.id}/`,
       })),
     },
   },
@@ -34,7 +33,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site}${base}/` },
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site}/` },
       { '@type': 'ListItem', position: 2, name: 'Фильмы по играм', item: url },
     ],
   },

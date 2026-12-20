@@ -1,7 +1,6 @@
-// Офлайн-оболочка приложения. Кэшируем только свой префикс /app/,
-// чтобы не мешать основному сайту и его страницам.
-const CACHE = 'one1game-app-v7';
-const SHELL = ['/app/'];
+// Офлайн-оболочка сайта. Страницы и ассеты — в одном корне.
+const CACHE = 'one1game-app-v8';
+const SHELL = ['/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -26,7 +25,7 @@ self.addEventListener('fetch', (event) => {
 
   // Скачивание обоев: отдаём картинку с Content-Disposition, чтобы браузер
   // сохранил файл, а не открыл её в новой вкладке. Работает и без JS.
-  if (url.origin === self.location.origin && url.pathname === '/app/download') {
+  if (url.origin === self.location.origin && url.pathname === '/download') {
     const target = url.searchParams.get('url') || '';
     if (!/^https:\/\/[a-z.]*wallhaven\.cc\//i.test(target)) {
       event.respondWith(new Response('bad target', { status: 400 }));
@@ -52,9 +51,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.origin !== self.location.origin || !url.pathname.startsWith('/app/')) return;
+  if (url.origin !== self.location.origin) return;
+  // API, мини-игры и служебные файлы не кэшируем.
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/go/')) return;
 
-  // Навигация: сеть, при обрыве — кэш, в крайнем случае — демо.
+  // Навигация: сеть, при обрыве — кэш, в крайнем случае — главная.
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -64,13 +65,13 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request).then((hit) => hit || caches.match('/app/'))
+          caches.match(request).then((hit) => hit || caches.match('/'))
         )
     );
     return;
   }
 
-  // Ассеты: сначала сеть, чтобы правки стилей и скриптов приезжали сразу,
+  // Ассеты и данные: сначала сеть, чтобы правки приезжали сразу,
   // кэш — только запасной вариант офлайн.
   event.respondWith(
     fetch(request)

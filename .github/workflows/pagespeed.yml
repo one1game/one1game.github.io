@@ -25,9 +25,8 @@ jobs:
           key = os.environ.get('PSI_KEY', '').strip()
           urls = [
               'https://one1game.org/',
-              'https://one1game.org/app/',
-              'https://one1game.org/app/music/',
-              'https://one1game.org/app/oboi/',
+              'https://one1game.org/music/',
+              'https://one1game.org/oboi/',
           ]
 
           for url in urls:
