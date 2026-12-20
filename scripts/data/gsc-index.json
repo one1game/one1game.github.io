@@ -1,10 +1,10 @@
 {
  "site": "sc-domain:one1game.org",
- "total": 6,
+ "total": 5,
  "states": {
   "Page with redirect": 1,
-  "Submitted and indexed": 1,
-  "URL is unknown to Google": 4
+  "Crawled - currently not indexed": 2,
+  "URL is unknown to Google": 2
  },
  "urls": [
   {
@@ -14,21 +14,31 @@
    "coverage": "Page with redirect",
    "robots": "ALLOWED",
    "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-11-26",
+   "lastCrawl": "2026-12-19",
    "googleCanonical": "https://one1game.org/app/"
   },
   {
-   "url": "https://one1game.org/app/",
+   "url": "https://one1game.org/music/",
    "group": "хабы и разделы",
-   "verdict": "PASS",
-   "coverage": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "coverage": "Crawled - currently not indexed",
    "robots": "ALLOWED",
    "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-11-26",
-   "googleCanonical": "https://one1game.org/app/"
+   "lastCrawl": "2026-10-20",
+   "googleCanonical": "https://one1game.org/music/"
   },
   {
-   "url": "https://one1game.org/app/music/",
+   "url": "https://one1game.org/oboi/",
+   "group": "хабы и разделы",
+   "verdict": "NEUTRAL",
+   "coverage": "Crawled - currently not indexed",
+   "robots": "ALLOWED",
+   "indexing": "INDEXING_ALLOWED",
+   "lastCrawl": "2026-10-20",
+   "googleCanonical": "https://one1game.org/oboi/"
+  },
+  {
+   "url": "https://one1game.org/movie/",
    "group": "хабы и разделы",
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -38,27 +48,7 @@
    "googleCanonical": null
   },
   {
-   "url": "https://one1game.org/app/oboi/",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "URL is unknown to Google",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-   "indexing": "INDEXING_STATE_UNSPECIFIED",
-   "lastCrawl": "",
-   "googleCanonical": null
-  },
-  {
-   "url": "https://one1game.org/app/movie/",
-   "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "URL is unknown to Google",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-   "indexing": "INDEXING_STATE_UNSPECIFIED",
-   "lastCrawl": "",
-   "googleCanonical": null
-  },
-  {
-   "url": "https://one1game.org/app/games/",
+   "url": "https://one1game.org/games/",
    "group": "хабы и разделы",
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
