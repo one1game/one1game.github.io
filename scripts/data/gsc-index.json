@@ -2,7 +2,7 @@
  "site": "sc-domain:one1game.org",
  "total": 5,
  "states": {
-  "Page with redirect": 1,
+  "Submitted and indexed": 1,
   "Crawled - currently not indexed": 2,
   "URL is unknown to Google": 2
  },
@@ -10,12 +10,12 @@
   {
    "url": "https://one1game.org/",
    "group": "хабы и разделы",
-   "verdict": "NEUTRAL",
-   "coverage": "Page with redirect",
+   "verdict": "PASS",
+   "coverage": "Submitted and indexed",
    "robots": "ALLOWED",
    "indexing": "INDEXING_ALLOWED",
-   "lastCrawl": "2026-12-19",
-   "googleCanonical": "https://one1game.org/app/"
+   "lastCrawl": "2026-12-28",
+   "googleCanonical": "https://one1game.org/"
   },
   {
    "url": "https://one1game.org/music/",

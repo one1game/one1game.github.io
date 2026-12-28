@@ -1,10 +1,17 @@
 {
  "range": [
-  "2026-12-11",
-  "2026-12-18"
+  "2026-12-18",
+  "2026-12-25"
  ],
  "queries": [],
  "pages": [
+  {
+   "page": "https://one1game.org/",
+   "clicks": 1,
+   "impressions": 3,
+   "ctr": 0.3333,
+   "position": 6
+  },
   {
    "page": "https://one1game.org/app/",
    "clicks": 0,
